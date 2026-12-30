@@ -42,7 +42,7 @@
       "tip": "“Feel free to” + động từ là cứ tự nhiên làm gì.",
       "word": {
         "en": "feel free",
-        "ipa": "/fiːl friː/",
+        "ipa": "/ˌfiːl ˈfriː/",
         "vi": "cứ tự nhiên"
       }
     },
@@ -82,8 +82,8 @@
       "phrase": "thanks-coming"
     },
     {
-      "en": "Happy to be here. What's the plan for today?",
-      "vi": "Rất vui được đến. Hôm nay chúng ta có những gì?"
+      "en": "Happy to be here. We don't know much about this topic yet.",
+      "vi": "Rất vui được đến. Chúng tôi chưa biết nhiều về chủ đề này."
     },
     {
       "phrase": "three-parts"
@@ -120,18 +120,25 @@
       "vi": "Xin chào. Chúng tôi sẵn sàng, bạn bắt đầu lúc nào cũng được."
     },
     {
+      "phrase": "thanks-coming"
+    },
+    {
+      "en": "Thanks for inviting us.",
+      "vi": "Cảm ơn bạn đã mời."
+    },
+    {
       "phrase": "start-question"
     },
     {
-      "en": "Sure. What would you like to know?",
-      "vi": "Được chứ. Bạn muốn biết điều gì?"
+      "en": "Sure, go ahead.",
+      "vi": "Vâng, bạn cứ hỏi đi."
     },
     {
       "phrase": "raise-hand"
     },
     {
-      "en": "That's me, every week! So how is your talk organized?",
-      "vi": "Tôi đây, tuần nào cũng mua! Vậy bài nói của bạn được sắp xếp thế nào?"
+      "en": "That's me, every week! I hope this talk saves me some money.",
+      "vi": "Tôi đây, tuần nào cũng mua! Mong là nghe xong tôi tiết kiệm được ít tiền."
     },
     {
       "phrase": "three-parts"

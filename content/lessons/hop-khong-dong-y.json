@@ -51,7 +51,7 @@
       "cue": "Tranh luận mãi không xong. Đề nghị việc này cứ để mỗi người một ý.",
       "en": "Let's a*gree* to disa*gree* on this one.",
       "vi": "Việc này mình cứ để mỗi người một ý nhé.",
-      "tip": "Câu này kết thúc tranh luận mà vẫn giữ hòa khí. Dùng khi hai bên đã nói hết ý.",
+      "tip": "Chỉ dùng với đồng nghiệp ngang hàng, khi hai bên đã nói hết ý và chưa cần chốt ngay.",
       "word": {
         "en": "disagree",
         "ipa": "/ˌdɪsəˈɡriː/",
@@ -66,7 +66,7 @@
       "tip": "“Live with” ở đây là chấp nhận được, dù chưa phải điều mình thích nhất.",
       "word": {
         "en": "live with",
-        "ipa": "/lɪv wɪð/",
+        "ipa": "/ˈlɪv wɪð/",
         "vi": "chấp nhận được"
       }
     }

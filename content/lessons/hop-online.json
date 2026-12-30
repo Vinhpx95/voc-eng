@@ -55,7 +55,7 @@
       "tip": "“Breaking up” dùng khi đường truyền chập chờn.",
       "word": {
         "en": "break up",
-        "ipa": "/breɪk ʌp/",
+        "ipa": "/ˌbreɪk ˈʌp/",
         "vi": "(tiếng) bị ngắt quãng"
       }
     },
@@ -67,7 +67,7 @@
       "tip": "“Jump in” là xen vào cuộc nói chuyện. Câu này lịch sự hơn là cứ thế ngắt lời.",
       "word": {
         "en": "jump in",
-        "ipa": "/dʒʌmp ɪn/",
+        "ipa": "/ˌdʒʌmp ˈɪn/",
         "vi": "xen vào"
       }
     }
@@ -112,7 +112,7 @@
   "talk2": [
     {
       "en": "Welcome back. We lost you for a minute.",
-      "vi": "Chào mừng bạn trở lại. Vừa rồi mất kết nối với bạn một phút."
+      "vi": "Bạn vào lại được rồi. Vừa nãy mất kết nối với bạn một lúc."
     },
     {
       "phrase": "hear-me"
@@ -139,15 +139,15 @@
       "phrase": "breaking-up"
     },
     {
-      "en": "I asked if it's about the new page. Wait, Mai is talking, but I can't hear her.",
-      "vi": "Tôi hỏi có phải về trang mới không. Khoan, Mai đang nói mà tôi không nghe thấy."
+      "en": "I asked if it's about the new page. Nam, what do you think? Nam?",
+      "vi": "Tôi hỏi có phải về trang mới không. Nam, bạn thấy sao? Nam ơi?"
     },
     {
       "phrase": "on-mute"
     },
     {
-      "en": "She is. Mai, please turn on your mic.",
-      "vi": "Đúng rồi. Mai, bạn bật mic lên nhé."
+      "en": "That's right. Nam, please turn on your mic.",
+      "vi": "Đúng rồi. Nam, bạn bật mic lên nhé."
     }
   ]
 }

@@ -39,10 +39,10 @@
       "en": "I *called* fifty *cus*tomers and asked them what went *wrong*.",
       "vi": "Em gọi cho 50 khách và hỏi họ đã gặp vấn đề gì ạ.",
       "bad": "I called fifty customers and asked them what did go wrong.",
-      "tip": "Câu hỏi nằm trong câu kể thì không dùng “did”: “asked them what went wrong”.",
+      "tip": "“What” là chủ ngữ của “went” nên không thêm “did”. Hỏi thẳng cũng vậy: “What went wrong?”",
       "word": {
         "en": "go wrong",
-        "ipa": "/ɡoʊ rɔːŋ/",
+        "ipa": "/ˌɡoʊ ˈrɔːŋ/",
         "vi": "trục trặc, gặp vấn đề"
       }
     },

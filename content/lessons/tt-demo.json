@@ -16,7 +16,7 @@
       "tip": "Hướng dẫn ai: “walk you through it” hoặc “guide you”, không có “for”.",
       "word": {
         "en": "walk through",
-        "ipa": "/wɔːk θruː/",
+        "ipa": "/ˌwɔːk ˈθruː/",
         "vi": "hướng dẫn từng bước"
       }
     },
@@ -55,7 +55,7 @@
       "tip": "Dùng thử suốt hai tuần: “for two weeks”. “In two weeks” là hai tuần nữa.",
       "word": {
         "en": "free of charge",
-        "ipa": "/friː əv tʃɑːrdʒ/",
+        "ipa": "/ˌfriː əv ˈtʃɑːrdʒ/",
         "vi": "miễn phí"
       }
     },
@@ -68,7 +68,7 @@
       "tip": "“Call” ở đây đếm được, số ít cần “a”.",
       "word": {
         "en": "set up",
-        "ipa": "/set ʌp/",
+        "ipa": "/ˌset ˈʌp/",
         "vi": "sắp xếp, hẹn"
       }
     }
@@ -82,14 +82,14 @@
       "phrase": "tt-demo-1"
     },
     {
-      "en": "Thanks. How do I send a bill with it?",
+      "en": "Thanks. How do I send an invoice with it?",
       "vi": "Cảm ơn bạn. Tôi gửi hóa đơn bằng nó thế nào?"
     },
     {
       "phrase": "tt-demo-2"
     },
     {
-      "en": "That's it? We still write our bills by hand.",
+      "en": "That's it? We still write our invoices by hand.",
       "vi": "Chỉ vậy thôi à? Bên tôi vẫn viết hóa đơn bằng tay."
     },
     {
@@ -116,7 +116,7 @@
   ],
   "talk2": [
     {
-      "en": "We already have an app for bills. Why should we change?",
+      "en": "We already have an app for invoices. Why should we change?",
       "vi": "Bên tôi có ứng dụng làm hóa đơn rồi. Sao phải đổi?"
     },
     {
@@ -137,7 +137,7 @@
       "phrase": "tt-demo-4"
     },
     {
-      "en": "Good. I'll need some help with the first bill, though.",
+      "en": "Good. I'll need some help with the first invoice, though.",
       "vi": "Tốt. Nhưng hóa đơn đầu tiên thì tôi cần người giúp."
     },
     {

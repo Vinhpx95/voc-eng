@@ -16,7 +16,7 @@
       "tip": "Sau “didn’t” là động từ nguyên mẫu: “hear”.",
       "word": {
         "en": "in case",
-        "ipa": "/ɪn keɪs/",
+        "ipa": "/ɪn ˈkeɪs/",
         "vi": "phòng khi, nếu"
       }
     },
@@ -42,7 +42,7 @@
       "tip": "Tìm hiểu cho ra là “find out”. “Find” cần có thứ được tìm đi sau.",
       "word": {
         "en": "find out",
-        "ipa": "/faɪnd aʊt/",
+        "ipa": "/ˌfaɪnd ˈaʊt/",
         "vi": "tìm hiểu, tìm ra"
       }
     },
@@ -68,7 +68,7 @@
       "tip": "“One more” đi với danh từ số ít: “question”.",
       "word": {
         "en": "one more",
-        "ipa": "/wʌn mɔːr/",
+        "ipa": "/ˌwʌn ˈmɔːr/",
         "vi": "một … nữa"
       }
     }
@@ -82,8 +82,8 @@
       "phrase": "tt-hoi-dap-1"
     },
     {
-      "en": "Oh, I see it on the slide now. Small shops pay twenty dollars.",
-      "vi": "À, giờ tôi thấy trên trang chiếu rồi. Cửa hàng nhỏ trả 20 đô."
+      "en": "Oh, the price is on the slide you're showing now. Twenty dollars a month.",
+      "vi": "À, giá nằm trên trang chiếu bạn đang mở. 20 đô một tháng."
     },
     {
       "phrase": "tt-hoi-dap-4"
@@ -137,15 +137,15 @@
       "phrase": "tt-hoi-dap-5"
     },
     {
-      "en": "The woman in front asked something, but we couldn't hear it back here.",
-      "vi": "Chị ngồi phía trên vừa hỏi gì đó, nhưng ở dưới này chúng tôi không nghe thấy."
+      "en": "How much does it cost?",
+      "vi": "Giá bao nhiêu vậy bạn?"
     },
     {
       "phrase": "tt-hoi-dap-1"
     },
     {
-      "en": "Thanks. I wanted to ask that, too.",
-      "vi": "Cảm ơn bạn. Tôi cũng muốn hỏi câu đó."
+      "en": "Thanks. I couldn't hear that from back here.",
+      "vi": "Cảm ơn bạn. Ngồi dưới này tôi không nghe được."
     }
   ]
 }

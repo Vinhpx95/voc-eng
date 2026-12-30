@@ -10,13 +10,13 @@
     {
       "id": "pv-qua-mang-1",
       "cue": "Hỏi bên kia nghe tiếng bạn có ổn không.",
-      "en": "Is my *sound* OK on *your* end?",
+      "en": "Is my *au*dio OK on *your* end?",
       "vi": "Bên anh nghe tiếng em có ổn không ạ?",
-      "bad": "Does my sound OK on your end?",
+      "bad": "Does my audio OK on your end?",
       "tip": "“OK” ở đây là tính từ nên đi với “is”. “On your end” là ở phía bên bạn.",
       "word": {
         "en": "on your end",
-        "ipa": "/ɑːn jʊr end/",
+        "ipa": "/ɑːn ˈjʊr end/",
         "vi": "ở phía bên bạn"
       }
     },
@@ -55,7 +55,7 @@
       "tip": "Sau “if” nói chuyện sắp tới thì dùng hiện tại, không dùng “will”.",
       "word": {
         "en": "cut off",
-        "ipa": "/kʌt ɔːf/",
+        "ipa": "/ˌkʌt ˈɔːf/",
         "vi": "bị ngắt (cuộc gọi)"
       }
     },

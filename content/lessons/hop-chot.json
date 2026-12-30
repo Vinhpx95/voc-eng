@@ -28,7 +28,7 @@
       "tip": "“Take care of” + việc là nhận lo việc đó. Rất gọn khi nhận việc.",
       "word": {
         "en": "take care of",
-        "ipa": "/teɪk ker əv/",
+        "ipa": "/ˌteɪk ˈker əv/",
         "vi": "lo, phụ trách"
       }
     },
@@ -54,7 +54,7 @@
       "tip": "Thứ tự là “a few more” + danh từ số nhiều.",
       "word": {
         "en": "a few",
-        "ipa": "/ə fjuː/",
+        "ipa": "/ə ˈfjuː/",
         "vi": "một vài"
       }
     },
@@ -116,7 +116,7 @@
   "talk2": [
     {
       "en": "The client wants our plan tomorrow. Is it ready?",
-      "vi": "Mai khách muốn có kế hoạch của mình. Xong chưa?"
+      "vi": "Ngày mai khách cần bản kế hoạch bên mình. Xong chưa?"
     },
     {
       "phrase": "few-days"

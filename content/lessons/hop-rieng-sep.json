@@ -9,14 +9,14 @@
   "phrases": [
     {
       "id": "hop-rieng-sep-1",
-      "cue": "Mở lời: có một chuyện bạn muốn nêu ra.",
+      "cue": "Mở lời: bạn có một chuyện muốn trao đổi.",
       "en": "There's *some*thing I'd like to bring *up*.",
-      "vi": "Có một chuyện em muốn nêu ra ạ.",
+      "vi": "Em có chuyện này muốn trao đổi ạ.",
       "bad": "Have something I'd like to bring up.",
       "tip": "Câu “Có…” trong tiếng Anh cần “There’s”, không bắt đầu bằng “Have”.",
       "word": {
         "en": "bring up",
-        "ipa": "/brɪŋ ʌp/",
+        "ipa": "/ˌbrɪŋ ˈʌp/",
         "vi": "nêu ra (một chuyện)"
       }
     },
@@ -42,7 +42,7 @@
       "tip": "“Help” ở đây không đếm được, không thêm -s. “I could use” là cách nói nhẹ của “I need”.",
       "word": {
         "en": "could use",
-        "ipa": "/kʊd juːz/",
+        "ipa": "/kʊd ˈjuːz/",
         "vi": "đang cần"
       }
     },
@@ -76,7 +76,7 @@
   "talk": [
     {
       "en": "This is your time. What would you like to talk about?",
-      "vi": "Đây là thời gian của em. Em muốn nói chuyện gì?"
+      "vi": "Buổi này dành cho em. Em muốn nói chuyện gì?"
     },
     {
       "phrase": "hop-rieng-sep-1"
