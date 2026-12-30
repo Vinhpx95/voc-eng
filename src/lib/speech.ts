@@ -41,9 +41,10 @@ async function load(l?: Say) {
 let batch = 0;
 /** Tải trước các câu sắp đọc, để bấm là có tiếng ngay và mất mạng vẫn nghe được. Gọi lần nữa thì bỏ danh sách cũ. */
 export async function ready(lines: Say[]) {
-  const mine = ++batch;
+  const mine = ++batch, todo = [...lines];
   if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
-  for (const l of lines) { if (mine !== batch) return; await load(l); }
+  const some = async () => { while (mine === batch && todo.length) await load(todo.shift()); };
+  await Promise.all([some(), some(), some()]);
 }
 
 /* ---------- Giọng của máy ---------- */
