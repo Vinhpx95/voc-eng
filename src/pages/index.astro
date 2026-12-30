@@ -1,17 +1,13 @@
 ---
 import Page from './_Page.astro';
 import { base, site } from '../site';
-import { icons } from '../app/html';
+import Nav from './_Nav.astro';
 ---
 <Page title={site.name}>
+  <Nav app />
   <main id="app" tabindex="-1">
     <section class="hero"><h1>{site.name}</h1><p>{site.description}</p><noscript><p>Trang cần JavaScript để luyện nói. Bạn vẫn xem được <a href={`${base}bai/`} style="color:#fff">các bài dạng trang đọc</a>.</p></noscript></section>
   </main>
-  <nav aria-label="Trang chính"><div>
-    <a href="#hom-nay"><Fragment set:html={icons.today.s} />Hôm nay</a>
-    <a href="#bai-hoc"><Fragment set:html={icons.list.s} />Bài học</a>
-    <a href="#tien-do"><Fragment set:html={icons.chart.s} />Tiến độ</a>
-  </div></nav>
   <div id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
   <script>import '../app/main';</script>
 </Page>

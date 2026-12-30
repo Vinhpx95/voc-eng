@@ -1,14 +1,64 @@
 ---
+import Nav from '../_Nav.astro';
 import Page from '../_Page.astro';
-import { lessons, levels, packs } from '../../lib/catalog';
+import khen from '../../../linh-vat/svg/khen.svg?raw';
+import { lessons, levels, loadLesson, packs } from '../../lib/catalog';
+import { plain } from '../../lib/speech';
+import { topic } from '../../lib/topics';
 import { base, site } from '../../site';
 const parts = [
-  ...levels.map((l) => ({ name: `Cấp ${l.n} (${l.cefr}): ${l.name}`, list: lessons.filter((x) => x.level === l.n) })),
-  ...packs.map((p) => ({ name: p.name, list: lessons.filter((x) => x.pack === p.id) })),
+  ...levels.map((l) => ({ id: `cap-${l.n}`, tab: `Cấp ${l.n}`, over: `Cấp ${l.n} · ${l.cefr}`, name: l.name, list: lessons.filter((x) => x.level === l.n) })),
+  ...packs.map((p) => ({ id: p.id, tab: p.name.split(' ').slice(0, 2).join(' '), over: 'Chuyên đề đi làm', name: p.name, list: lessons.filter((x) => x.pack === p.id) })),
 ];
+const first = new Map(await Promise.all(lessons.map(async (l) => [l.id, plain((await loadLesson(l.id)).phrases[0].en)] as const)));
+/** Chữ để tìm: không dấu, nên gõ "goi mon" cũng ra "Gọi món". */
+const key = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
 ---
 <Page title={`Các tình huống giao tiếp tiếng Anh | ${site.name}`}>
-  <main class="read"><div class="stack"><a href={base}>{site.name}: về trang luyện nói</a><h1>Các tình huống giao tiếp tiếng Anh</h1></div>
-  {parts.map((p) => <section class="stack"><h2>{p.name}</h2><ul class="stack">{p.list.map((l) => <li><a href={`${base}bai/${l.id}/`}>{l.name}</a> <span class="mute">{l.place}</span></li>)}</ul></section>)}
+  <Nav />
+  <main class="lib">
+    <header class="top"><div class="wide">
+      <div class="row"><a class="brand" href={base}>{site.name}</a><a class="pill" href={base}>Luyện nói</a></div>
+      <div class="intro"><div><h1>Các tình huống giao tiếp tiếng Anh</h1><p>{lessons.length} tình huống. Chọn một để xem câu cần nói và hội thoại mẫu.</p></div>
+        <div class="guy" set:html={khen.replace('<svg ', '<svg aria-hidden="true" ')} /></div>
+      <label class="find" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500" /><path d="M16 16l4.500 4.500" /></svg>
+        <span class="sr">Tìm tình huống</span><input type="search" placeholder="Tìm: gọi món, sân bay, họp…" autocomplete="off" enterkeyhint="search" /></label>
+    </div></header>
+    <nav class="tabs" aria-label="Cấp độ và chuyên đề"><div class="wide">{parts.map((p) => <a href={`#${p.id}`}>{p.tab}</a>)}</div></nav>
+    <div class="wide">
+      <p class="found" role="status" hidden></p>
+      {parts.map((p, i) => <section class="part" id={p.id}>
+        <header><p class="over">{p.over}</p><h2>{p.name}</h2><p class="mute">{p.list.length} tình huống</p></header>
+        <ul class="cards">{p.list.map((l) => { const t = topic(l); return (
+          <li data-k={key(`${l.name} ${l.place} ${first.get(l.id)}`)}><a href={`${base}bai/${l.id}/`}>
+            <span class={`ico ${t.tint}`} set:html={t.svg} /><span class="what"><strong>{l.name}</strong><small>{l.place}</small></span>
+            <span class="say" lang="en">{first.get(l.id)}</span></a></li>); })}</ul>
+        {parts[i + 1] && <a class="btn next" href={`#${parts[i + 1].id}`}>Xem tiếp: {parts[i + 1].name}</a>}
+      </section>)}
+    </div>
   </main>
 </Page>
+<script>
+  // Không có JavaScript thì trang vẫn hiện đủ mọi bài; có thì xem từng nhóm và tìm được.
+  const $ = <T extends Element>(s: string) => [...document.querySelectorAll<T>(s)];
+  const parts = $<HTMLElement>('.part'), tabs = $<HTMLAnchorElement>('.tabs a'), cards = $<HTMLElement>('.cards li');
+  const lib = document.querySelector('.lib')!, find = document.querySelector<HTMLElement>('.find')!, input = find.querySelector('input')!, found = document.querySelector<HTMLElement>('.found')!, bar = document.querySelector<HTMLElement>('.tabs')!;
+  const key = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
+  find.hidden = false; lib.classList.add('js');
+  function show(jump: boolean) {
+    const words = key(input.value).split(/\s+/).filter(Boolean), q = words.length > 0, id = parts.some((p) => `#${p.id}` === location.hash) ? location.hash.slice(1) : parts[0].id;
+    let n = 0;
+    for (const c of cards) { const hit = words.every((w) => c.dataset.k!.includes(w)); c.hidden = !hit; if (hit) n++; }
+    for (const p of parts) p.hidden = q ? !p.querySelector('.cards li:not([hidden])') : p.id !== id;
+    for (const t of tabs) { const on = !q && t.hash === `#${id}`; if (on) { t.setAttribute('aria-current', 'true'); const r = t.parentElement!; r.scrollTo({ left: t.offsetLeft - (r.clientWidth - t.offsetWidth) / 2 }); } else t.removeAttribute('aria-current'); }
+    lib.classList.toggle('searching', q); found.hidden = !q;
+    found.textContent = !q ? '' : n ? `Tìm thấy ${n} tình huống` : 'Chưa có tình huống này. Thử một từ ngắn hơn, ví dụ “khách sạn”.';
+    if (jump) { scrollTo({ top: Math.min(scrollY, bar.previousElementSibling!.getBoundingClientRect().bottom + scrollY - parseFloat(getComputedStyle(bar).top)) }); }
+  }
+  addEventListener('hashchange', () => { input.value = ''; show(true); });
+  // Bấm lại đúng thẻ đang mở thì địa chỉ không đổi, vẫn phải thoát tìm kiếm.
+  for (const t of tabs) t.addEventListener('click', () => { if (t.hash === location.hash && input.value) { input.value = ''; show(true); } });
+  input.addEventListener('input', () => show(false));
+  addEventListener('pageshow', () => show(false));
+  show(false);
+</script>

@@ -3,6 +3,7 @@ import * as P from '../lib/progress';
 import { record, type Recording } from '../lib/recorder';
 import { Session } from '../lib/session';
 import { hush, plain, playClip, speak, type Say } from '../lib/speech';
+import { topic } from '../lib/topics';
 import type { LessonMeta, Track } from '../lib/types';
 import { base, preview, site } from '../site';
 import * as cloud from './cloud';
@@ -46,8 +47,8 @@ const gated = (l: LessonMeta) => cloud.enabled && !cloud.user() && !P.isTrial(l,
 /* ---------- Ba trang chính ---------- */
 function welcome() {
   const pick = (t: Track, name: string, sub: string) => html`<button class="pick" data-a="track" data-v="${t}"><strong>${name}</strong><span>${sub}</span></button>`;
-  return html`<section class="hero"><p class="brand">${site.name}</p><h1>Bạn cần nói tiếng Anh ở đâu?</h1><p>Chọn một, vào học thử luôn.</p>
-  <div class="picks">${pick('lam', 'Ở chỗ làm', 'Họp, báo việc, gặp khách')}${pick('hoc', 'Ở trường', 'Hỏi bài, làm nhóm, thuyết trình')}${pick('ca', 'Cả hai', 'Học hết mọi tình huống')}</div>${scene}</section>`;
+  return html`<section class="hero"><div class="lead"><p class="brand">${site.name}</p><h1>Bạn cần nói tiếng Anh ở đâu?</h1><p>Chọn một, vào học thử luôn.</p>
+  <div class="picks">${pick('lam', 'Ở chỗ làm', 'Họp, báo việc, gặp khách')}${pick('hoc', 'Ở trường', 'Hỏi bài, làm nhóm, thuyết trình')}${pick('ca', 'Cả hai', 'Học hết mọi tình huống')}</div></div>${scene}</section>`;
 }
 function today() {
   if (!state.track) return welcome();
@@ -57,18 +58,18 @@ function today() {
     up.kind === 'review' ? [`Ôn ${up.count} câu trước nhé`, `Khoảng ${up.minutes} phút, xong thì học tiếp bài mới.`, 'Ôn ngay', '#on']
     : up.kind === 'lesson' ? [up.lesson.name, `${up.lesson.place}. Khoảng ${up.minutes} phút.`, up.fresh ? 'Bắt đầu' : 'Học tiếp', `#hoc-${up.lesson.id}`]
     : ['Hôm nay bạn học xong rồi', 'Chưa có câu nào đến hạn. Muốn luyện thêm thì chọn một bài hoặc chuyên đề.', 'Xem các bài', '#bai-hoc'];
-  return html`<section class="hero"><p class="brand">${site.name}</p><p class="over">${up.kind === 'review' ? 'Đến hạn ôn' : up.kind === 'lesson' ? (up.fresh ? 'Bài tiếp theo' : 'Bài đang dở') : 'Nghỉ ngơi'}</p><h1>${h}</h1><p>${sub}</p>
-  <a class="btn me big" href="${href}">${cta}</a>${scene}</section>
-  <section class="pad stack">${noteBox()}
+  return html`<section class="hero"><div class="lead"><p class="brand">${site.name}</p><p class="over">${up.kind === 'review' ? 'Đến hạn ôn' : up.kind === 'lesson' ? (up.fresh ? 'Bài tiếp theo' : 'Bài đang dở') : 'Nghỉ ngơi'}</p><h1>${h}</h1><p>${sub}</p>
+  <a class="btn me big" href="${href}">${cta}</a></div>${scene}</section>
+  <section class="pad stack home">${noteBox()}
   <div class="stat"><div><strong>${day.n}/${P.GOAL}</strong><span>câu mới hôm nay</span></div><div><strong>${run}</strong><span>ngày liên tiếp</span></div></div>
   <a class="tile" href="#bai-hoc"><span class="split"><strong>Cấp ${lv.n}: ${lv.name}</strong><span>${lp.got}/${lp.total}</span></span>${bar(lp.got, lp.total)}
   <small>${state.open < levels.length ? (lp.left ? `Qua thêm ${lp.left} câu để mở cấp ${lv.n + 1}` : `Đã đủ để mở cấp ${lv.n + 1}`) : 'Cấp cao nhất hiện có'}</small></a></section>`;
 }
 
 function row(l: LessonMeta, locked = false) {
-  const n = P.countPassed(state, l.phrases), all = l.phrases.length, isOpen = opened === l.id, ok = P.finished(state, l), gate = gated(l), trial = cloud.enabled && !cloud.user() && !gate && !locked;
+  const n = P.countPassed(state, l.phrases), all = l.phrases.length, isOpen = opened === l.id, ok = P.finished(state, l), gate = gated(l), trial = cloud.enabled && !cloud.user() && !gate && !locked, icon = topic(l);
   return html`<li class="lesson"><div class="line">
-  <${new Safe(locked ? 'div' : 'a')} class="main" ${new Safe(locked ? 'aria-disabled="true"' : `href="#hoc-${l.id}"`)}><strong>${l.name}</strong>${(l.pack || l.group !== 'chung') && html`<small>${l.pack ? l.place : groupName[l.group]}</small>`}${trial && html`<small class="trial">Học thử</small>`}${n > 0 && n < all && bar(n, all)}</${new Safe(locked ? 'div' : 'a')}>
+  <${new Safe(locked ? 'div' : 'a')} class="main" ${new Safe(locked ? 'aria-disabled="true"' : `href="#hoc-${l.id}"`)}><span class="ico ${icon.tint}">${new Safe(icon.svg)}</span><span class="what"><strong>${l.name}</strong>${(l.pack || l.group !== 'chung') && html`<small>${l.pack ? l.place : groupName[l.group]}</small>`}${trial && html`<small class="trial">Học thử</small>`}${n > 0 && n < all && bar(n, all)}</span></${new Safe(locked ? 'div' : 'a')}>
   ${locked || gate ? html`<span class="more">${icons.lock}${gate && !locked && html`<span class="sr">Cần đăng nhập</span>`}</span>` : html`<button class="more" data-a="peek" data-v="${l.id}" aria-expanded="${isOpen}" aria-label="Xem các câu của bài ${l.name}">${ok ? icons.check : html`${n}/${all}`}</button>`}</div>
   ${isOpen && !locked && !gate && html`<ul class="marks" id="cau-${l.id}">${peek ? peek.map((p) => {
     const ok = P.passed(state, p.id), it = state.items[p.id];
@@ -84,11 +85,11 @@ function lessonsPage() {
   const list = pack ? lessons.filter((l) => l.pack === pack.id) : P.levelLessons(lessons, n, state.track);
   const locked = !pack && n > state.open, before = locked ? P.levelProgress(state, lessons, n - 1) : null;
   const head = pack ? [pack.name, 'Trình độ khoảng B1, mở sẵn cho người cần gấp.'] : [levels[n - 1].name, `Trình độ ${levels[n - 1].cefr}.`];
-  return html`<section class="pad stack"><h1>Bài học</h1>
+  return html`<section class="pad stack learn"><h1>Bài học</h1>
   <div class="chips" role="group" aria-label="Cấp và chuyên đề">${levels.map((l) => chip(String(l.n), `Cấp ${l.n}`, l.n > state.open))}${packs.map((p) => chip(p.id, p.name))}</div>
-  <div><h2>${head[0]}</h2><p class="mute">${head[1]}${before && ` Qua thêm ${before.left} câu ở cấp ${n - 1} để mở.`}</p></div>${noteBox()}
+  <div class="stack"><div><h2>${head[0]}</h2><p class="mute">${head[1]}${before && ` Qua thêm ${before.left} câu ở cấp ${n - 1} để mở.`}</p></div>${noteBox()}
   ${locked && html`<button class="btn" data-a="jump" data-v="${n}">Tôi đã có nền, mở cấp ${n}</button>`}
-  <ul class="lessons">${list.map((l) => row(l, locked))}</ul></section>`;
+  <ul class="lessons">${list.map((l) => row(l, locked))}</ul></div></section>`;
 }
 
 function progressPage() {
@@ -97,14 +98,14 @@ function progressPage() {
   const top = Math.max(P.GOAL, ...week.map((w) => w.n)), names = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   const num = (k: string, name: string, n: number) => html`<div><dt><i class="${k}"></i>${name}</dt><dd>${n}</dd></div>`;
   const tr = (v: Track, name: string) => html`<button data-a="track" data-v="${v}" aria-pressed="${state.track === v}">${name}</button>`;
-  return html`<section class="pad stack"><h1>Tiến độ</h1>${noteBox()}
-  <div class="mix" aria-hidden="true"><i class="m3" style="width:${pc(t.firm)}%"></i><i class="m2" style="width:${pc(t.passed)}%"></i><i class="m1" style="width:${pc(t.learning)}%"></i></div>
+  return html`<section class="pad stack stats"><h1>Tiến độ</h1>${noteBox()}
+  <div class="stack panel"><div class="mix" aria-hidden="true"><i class="m3" style="width:${pc(t.firm)}%"></i><i class="m2" style="width:${pc(t.passed)}%"></i><i class="m1" style="width:${pc(t.learning)}%"></i></div>
   <dl class="nums">${num('m3', 'Nhớ chắc', t.firm)}${num('m2', 'Đã qua', t.passed)}${num('m1', 'Đang học', t.learning)}${num('', 'Chưa học', t.fresh)}</dl>
-  <h2>7 ngày qua</h2><ol class="week">${week.map((w) => html`<li><span>${w.n || ''}</span><i style="height:${(w.n / top) * 72}px"></i><small>${names[w.d.getDay()]}</small></li>`)}</ol>
-  <h2>Bạn đang học để dùng ở</h2><div class="seg">${tr('lam', 'Chỗ làm')}${tr('hoc', 'Trường')}${tr('ca', 'Cả hai')}</div>
+  <h2>7 ngày qua</h2><ol class="week">${week.map((w) => html`<li><span>${w.n || ''}</span><i style="height:${(w.n / top) * 72}px"></i><small>${names[w.d.getDay()]}</small></li>`)}</ol></div>
+  <div class="stack"><h2>Bạn đang học để dùng ở</h2><div class="seg">${tr('lam', 'Chỗ làm')}${tr('hoc', 'Trường')}${tr('ca', 'Cả hai')}</div>
   ${account()}
   <div class="split wrap"><button class="btn quiet" data-a="reset">${sure === 'reset' ? 'Bấm lần nữa để xóa hết' : 'Xóa tiến độ'}</button>${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button>`}</div>
-  ${preview ? html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>` : html`<p><a href="${base}bai/">Xem mọi bài dạng trang đọc</a></p>`}</section>`;
+  ${preview ? html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>` : html`<p><a href="${base}bai/">Xem mọi bài dạng trang đọc</a></p>`}</div></section>`;
 }
 
 const google = () => html`<button class="google" data-a="login" ${new Safe(signing ? 'disabled' : '')}>${icons.google}<span>${signing ? 'Đang đăng nhập…' : 'Tiếp tục với Google'}</span></button>`;
@@ -118,11 +119,11 @@ function account() {
   <div class="split wrap"><button class="btn quiet" data-a="logout">Đăng xuất</button><button class="btn quiet" data-a="erase">${sure === 'erase' ? 'Bấm lần nữa để xóa tài khoản' : 'Xóa tài khoản'}</button></div></div>`;
 }
 function loginPage() {
-  return html`<section class="hero login"><p class="brand">${site.name}</p>${mascot}<h1>Đăng nhập để học tiếp</h1>
+  return html`<section class="hero login">${mascot}<div class="lead"><p class="brand">${site.name}</p><h1>Đăng nhập để học tiếp</h1>
   <p>${want ? `Bài “${want.name}” cần đăng nhập. ` : ''}Tiến độ của bạn được giữ lại và học tiếp được trên máy khác.</p>${noteBox()}
   ${cloud.inAppBrowser ? html`<p class="note">${OPEN_OUTSIDE}</p>` : google()}
   <p><small>Web chỉ nhận tên, email và ảnh đại diện từ Google. Bản thu âm không rời khỏi máy bạn.</small></p>
-  <a href="#bai-hoc">Xem các bài học thử</a></section>`;
+  <a href="#bai-hoc">Xem các bài học thử</a></div></section>`;
 }
 
 /* ---------- Màn học ---------- */
@@ -155,11 +156,11 @@ function card(s: Session): [Safe, Safe] {
   const p = s.card, fresh = !s.review && !s.again && !state.items[p.id];
   if (!s.flipped) return [html`<button class="face" data-a="flip"><span class="over">${s.again ? 'Gặp lại câu này' : 'Nói câu này bằng tiếng Anh'}</span><strong>${p.cue}</strong>
   ${fresh && html`<span class="mute">Bắt đầu bằng <b lang="en">${plain(p.en).split(' ').slice(0, 2).join(' ')}…</b></span>`}</button>`,
-  html`<button class="btn go big" data-a="flip">Nói xong, xem câu mẫu</button>`];
+  html`<button class="btn go big" data-a="flip">Nói xong, xem câu mẫu<kbd>phím cách</kbd></button>`];
   return [html`<div class="back"><p class="mute">${p.cue}</p><p class="en" lang="en">${stress(p.en)}</p><p>${p.vi}</p>${sayRow(p.id)}
   <div class="tip">${p.bad && html`<p>Đừng nói: <s lang="en">${p.bad}</s></p>`}<p>${p.tip}</p></div>
   <p class="word"><strong lang="en">${p.word.en}</strong> <span class="mute">${p.word.ipa}</span> ${p.word.vi}</p></div>`,
-  html`<div class="two"><button class="btn no big" data-a="rate" data-v="0">Chưa nhớ</button><button class="btn ok big" data-a="rate" data-v="1">Nhớ</button></div>`];
+  html`<div class="two"><button class="btn no big" data-a="rate" data-v="0">Chưa nhớ<kbd>1</kbd></button><button class="btn ok big" data-a="rate" data-v="1">Nhớ<kbd>2</kbd></button></div>`];
 }
 function role(s: Session): [Safe, Safe] {
   const end = s.turns[s.turn], p = s.reply;
@@ -167,8 +168,8 @@ function role(s: Session): [Safe, Safe] {
     ? html`<p class="bub b" lang="en">${plain(s.phrases.get(t.phrase)!.en)}</p>`
     : html`<button class="bub a ${playing === i ? 'now' : ''}" data-a="line" data-v="${i}"><span lang="en">${t.en}</span>${shown.has(i) && html`<small>${t.vi}</small>`}</button>`)}
   ${s.flipped ? html`<p class="bub b" lang="en">${stress(p.en)}</p>` : html`<p class="bub b ask"><small>Đến lượt bạn</small>${p.cue}</p>`}</div>`,
-  s.flipped ? html`<p class="hint">Bạn nói được chưa? Đủ ý là được, không cần giống từng chữ.</p><div class="two"><button class="btn no big" data-a="answer" data-v="0">Chưa trôi</button><button class="btn ok big" data-a="answer" data-v="1">Nói được</button></div>`
-    : html`<button class="btn go big" data-a="flip">Nói xong, xem câu mẫu</button>`];
+  s.flipped ? html`<p class="hint">Bạn nói được chưa? Đủ ý là được, không cần giống từng chữ.</p><div class="two"><button class="btn no big" data-a="answer" data-v="0">Chưa trôi<kbd>1</kbd></button><button class="btn ok big" data-a="answer" data-v="1">Nói được<kbd>2</kbd></button></div>`
+    : html`<button class="btn go big" data-a="flip">Nói xong, xem câu mẫu<kbd>phím cách</kbd></button>`];
 }
 function done(s: Session): [Safe, Safe] {
   const l = s.lesson && lessonById(s.lesson.id), up = P.nextUp(state, lessons, now());
