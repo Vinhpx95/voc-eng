@@ -9,6 +9,7 @@
     "types": "npm run check:content && astro check",
     "build": "npm run check:content && astro build",
     "build:preview": "npm run check:content && node scripts/build-preview.mjs",
+    "web:audio": "npm run check:content && python scripts/audio-web.py",
     "web:github": "npm run check:content && node scripts/web-github.mjs",
     "tai-lieu:pdf": "npm run check:content && node scripts/tai-lieu/pdf.mjs",
     "tai-lieu:audio": "npm run check:content && python scripts/tai-lieu/audio.py"

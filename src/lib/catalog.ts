@@ -1,5 +1,7 @@
 import raw from '../generated/index.json';
+import { cast } from './clip';
 import type { Lesson, LessonMeta } from './types';
+import type { LessonWord } from './words';
 
 export const lessons = raw as LessonMeta[];
 export const levels = [
@@ -23,5 +25,13 @@ const files = import.meta.glob<{ default: Lesson }>('../../content/lessons/*.jso
 export async function loadLesson(id: string): Promise<Lesson> {
   const get = files[`../../content/lessons/${id}.json`];
   if (!get) throw new Error(`Không có bài ${id}`);
-  return (await get()).default;
+  const { voice, clip } = lessonById(id)!;
+  return cast((await get()).default, voice, clip);
+}
+
+// Từ điển của từng bài, do scripts/check-content.mjs ghép từ content/words.
+const dicts = import.meta.glob<{ default: LessonWord[] }>('../generated/words/*.json');
+/** Bài chưa có từ điển, hoặc chưa tải được, thì vẫn học bình thường, chỉ không có từ để chạm. */
+export async function loadWords(id: string): Promise<LessonWord[]> {
+  try { return (await dicts[`../generated/words/${id}.json`]?.())?.default ?? []; } catch { return []; }
 }

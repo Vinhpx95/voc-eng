@@ -7,12 +7,12 @@ const T0 = new Date(2027, 0, 4, 20, 0);
 const at = (d: number, h = 0) => new Date(+T0 + d * DAY + h * 36e5);
 const ids = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${i}`);
 const all: LessonMeta[] = [
-  { id: 'a', level: 1, group: 'chung', name: 'a', place: '', phrases: ids('a', 5) },
-  { id: 'b', level: 1, group: 'lam', name: 'b', place: '', phrases: ids('b', 5) },
-  { id: 'c', level: 1, group: 'hoc', name: 'c', place: '', phrases: ids('c', 5) },
-  { id: 'd', level: 2, group: 'chung', name: 'd', place: '', phrases: ids('d', 5) },
-  { id: 'p', pack: 'phong-van', group: 'lam', name: 'p', place: '', phrases: ids('p', 5) },
-  { id: 'q', pack: 'phong-van', group: 'lam', name: 'q', place: '', phrases: ids('q', 5) },
+  { id: 'a', level: 1, group: 'chung', name: 'a', place: '', voice: '', phrases: ids('a', 5) },
+  { id: 'b', level: 1, group: 'lam', name: 'b', place: '', voice: '', phrases: ids('b', 5) },
+  { id: 'c', level: 1, group: 'hoc', name: 'c', place: '', voice: '', phrases: ids('c', 5) },
+  { id: 'd', level: 2, group: 'chung', name: 'd', place: '', voice: '', phrases: ids('d', 5) },
+  { id: 'p', pack: 'phong-van', group: 'lam', name: 'p', place: '', voice: '', phrases: ids('p', 5) },
+  { id: 'q', pack: 'phong-van', group: 'lam', name: 'q', place: '', voice: '', phrases: ids('q', 5) },
 ];
 const learn = (st: ReturnType<typeof emptyState>, list: string[], d = T0) => list.forEach((i) => grade(st, i, true, d, { first: true, review: false }));
 

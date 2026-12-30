@@ -1,8 +1,10 @@
 ---
 import Nav from '../_Nav.astro';
 import Page from '../_Page.astro';
-import { lessons, loadLesson } from '../../lib/catalog';
-import { plain } from '../../lib/speech';
+import { html, icons } from '../../app/html';
+import { allVi, line, sentence } from '../../app/line';
+import { lessons, loadLesson, loadWords } from '../../lib/catalog';
+import { plain } from '../../lib/clip';
 import { topic } from '../../lib/topics';
 import { base, site } from '../../site';
 import type { Line } from '../../lib/types';
@@ -12,7 +14,12 @@ export async function getStaticPaths() {
 const { l } = Astro.props;
 const t = topic(l);
 const by = new Map(l.phrases.map((p) => [p.id, p]));
-const lines = (talk: Line[]) => talk.map((t) => ('phrase' in t ? { who: 'Bạn', ...by.get(t.phrase)! } : { who: l.who, ...t }));
+// Trang này đọc được cả khi không có JavaScript: bản dịch có sẵn, từ tra được chỉ là chữ thường.
+const dict = { id: l.id, words: await loadWords(l.id) };
+const talkHtml = (talk: Line[], n: number) => talk.map((t, i) => {
+  const me = 'phrase' in t, p = me ? by.get(t.phrase)! : t;
+  return String(line({ id: `${n}-${i}`, me, who: me ? 'Bạn' : l.who, en: p.en, vi: p.vi, open: true, still: true, by: p.by, clip: p.clip }, dict));
+}).join('');
 ---
 <Page title={`${l.name} bằng tiếng Anh: ${l.phrases.length} câu nên biết | ${site.name}`} description={`${l.name} bằng tiếng Anh: ${l.phrases.slice(0, 3).map((p) => plain(p.en)).join(' ')} Có hội thoại mẫu, nghĩa và lỗi người Việt hay mắc.`}>
   <Nav />
@@ -23,10 +30,13 @@ const lines = (talk: Line[]) => talk.map((t) => ('phrase' in t ? { who: 'Bạn',
       <a class="btn me big" href={`${base}#hoc-${l.id}`}>Luyện nói bài này</a>
     </div></header>
     <div class="wide">
-    <section class="stack"><h2>Các câu nên biết</h2><ol class="lines">{l.phrases.map((p) => (
-      <li><h3 lang="en">{plain(p.en)}</h3><p>{p.vi}</p>{p.bad && <p class="bad">Đừng nói: <s lang="en">{p.bad}</s></p>}<p class="tip">{p.tip}</p></li>))}</ol></section>
-    {[l.talk, l.talk2].map((talk, i) => talk && <section class="stack"><h2>{i ? 'Phiên bản khác' : 'Hội thoại mẫu'}</h2><div class="talk">{lines(talk).map((t) => <p class={`bub ${t.who === 'Bạn' ? 'b' : 'a'}`}><span class="sr">{t.who}: </span><span lang="en">{plain(t.en)}</span><small>{t.vi}</small></p>)}</div></section>)}
+    <section class="stack"><h2>Các câu nên biết</h2><ol class="lines">{l.phrases.map((p, i) => (
+      <li data-by={p.by} data-clip={p.clip ? '' : undefined}><h3 lang="en" set:html={String(html`${sentence(p.en, dict, `p${i}`, { still: true })}`)} /><button type="button" class="ear" data-a="line" aria-label={`Nghe: ${plain(p.en)}`} set:html={icons.sound.s} /><p>{p.vi}</p>{p.bad && <p class="bad">Đừng nói: <s lang="en">{p.bad}</s></p>}<p class="tip">{p.tip}</p></li>))}</ol></section>
+    {[l.talk, l.talk2].map((talk, i) => talk && <section class="stack"><div class="split"><h2>{i ? 'Phiên bản khác' : 'Hội thoại mẫu'}</h2><Fragment set:html={String(allVi(true))} /></div>
+      {i === 0 && dict.words.length > 0 && <p class="guide">Chạm câu để nghe, chạm từ gạch chấm để tra từ.</p>}<div class="talk" set:html={talkHtml(talk, i)} /></section>)}
     {l.free && <section class="stack"><h2>Nói tự do một phút</h2><p class="note">{l.free}</p></section>}
     </div>
   </main>
+  {dict.words.length > 0 && <script type="application/json" id="tu" is:inline set:html={JSON.stringify(dict.words).replaceAll('<', '\\u003c')} />}
 </Page>
+<script>import '../../app/read';</script>

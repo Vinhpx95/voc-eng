@@ -4,8 +4,10 @@ export type Group = 'chung' | 'hoc' | 'lam';
 export interface Phrase {
   id: string; cue: string; en: string; vi: string; bad?: string; tip: string;
   word: { en: string; ipa: string; vi: string };
+  /** Giọng đọc, và đã có bản thu chưa. Ghi thêm lúc tải bài, xem clip.ts. */
+  by?: string; clip?: boolean;
 }
-export type Line = { phrase: string } | { en: string; vi: string };
+export type Line = { phrase: string } | { en: string; vi: string; by?: string; clip?: boolean };
 export interface Lesson {
   id: string; order: number; level?: number; pack?: string; group: Group;
   name: string; place: string; who: string; phrases: Phrase[]; talk: Line[];
@@ -17,6 +19,8 @@ export interface Lesson {
 /** Bản rút gọn của bài, đóng gói sẵn trong trang. Nội dung đầy đủ tải khi mở bài. */
 export interface LessonMeta {
   id: string; level?: number; pack?: string; group: Group; name: string; place: string; phrases: string[];
+  /** Bảng phân vai của bài, và đã thu đủ giọng chưa. */
+  voice: string; clip?: boolean;
 }
 /** 1 đang học, 2 đã qua, 3 nhớ chắc (nhớ lại được ở một buổi ôn sau). */
 export type Status = 1 | 2 | 3;

@@ -6,5 +6,9 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/', // GitHub Pages chạy ở đường dẫn con
   trailingSlash: 'always',
   devToolbar: { enabled: false },
-  vite: preview ? { build: { rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'lessons', test: /content[\\/]lessons/ }] } } } } } : {},
+  vite: { build: {
+    // iPhone 7, 8, X dừng ở iOS 15 và 16. Có mốc này thì màu light-dark() được viết lại thành cách cũ, không thì các máy đó mất hết màu.
+    cssTarget: ['ios15.4', 'safari15.4', 'chrome100', 'firefox100'],
+    ...(preview && { rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'lessons', test: /content[\\/]lessons/ }] } } } }),
+  } },
 });
