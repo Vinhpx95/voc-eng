@@ -1,7 +1,7 @@
 // Tên thương hiệu. PDF và audio cũng đọc tên từ đây; public/manifest.webmanifest phải sửa riêng.
 export const site = {
   name: 'Voc Lang Eng',
-  description: 'Học nói tiếng Anh theo tình huống cho người đi học và đi làm. Câu ngắn, dùng được ngay, vào là học, không cần đăng nhập.',
+  description: 'Học nói tiếng Anh theo tình huống cho người đi học và đi làm. Câu ngắn, dùng được ngay, vào là học thử được luôn.',
   /** Chưa ra mắt thì chặn máy tìm kiếm. Đổi thành true sau khi có người soát nội dung. */
   launched: false,
 };

@@ -44,7 +44,7 @@ const gated = (l: LessonMeta) => cloud.enabled && !cloud.user() && !P.isTrial(l,
 /* ---------- Ba trang chính ---------- */
 function welcome() {
   const pick = (t: Track, name: string, sub: string) => html`<button class="pick" data-a="track" data-v="${t}"><strong>${name}</strong><span>${sub}</span></button>`;
-  return html`<section class="hero"><p class="brand">${site.name}</p><h1>Bạn cần nói tiếng Anh ở đâu?</h1><p>Chọn một, vào học luôn. Không cần đăng nhập.</p>
+  return html`<section class="hero"><p class="brand">${site.name}</p><h1>Bạn cần nói tiếng Anh ở đâu?</h1><p>Chọn một, vào học thử luôn.</p>
   <div class="picks">${pick('lam', 'Ở chỗ làm', 'Họp, báo việc, gặp khách')}${pick('hoc', 'Ở trường', 'Hỏi bài, làm nhóm, thuyết trình')}${pick('ca', 'Cả hai', 'Học hết mọi tình huống')}</div>${scene}</section>`;
 }
 function today() {
@@ -157,7 +157,7 @@ function card(s: Session): [Safe, Safe] {
   return [html`<div class="back"><p class="mute">${p.cue}</p><p class="en" lang="en">${stress(p.en)}</p><p>${p.vi}</p>${sayRow(p.id)}
   <div class="tip">${p.bad && html`<p>Đừng nói: <s lang="en">${p.bad}</s></p>`}<p>${p.tip}</p></div>
   <p class="word"><strong lang="en">${p.word.en}</strong> <span class="mute">${p.word.ipa}</span> ${p.word.vi}</p></div>`,
-  html`<div class="two"><button class="btn quiet big" data-a="rate" data-v="0">Chưa nhớ</button><button class="btn go big" data-a="rate" data-v="1">Nhớ</button></div>`];
+  html`<div class="two"><button class="btn no big" data-a="rate" data-v="0">Chưa nhớ</button><button class="btn ok big" data-a="rate" data-v="1">Nhớ</button></div>`];
 }
 function role(s: Session): [Safe, Safe] {
   const end = s.turns[s.turn], p = s.reply;
@@ -165,7 +165,7 @@ function role(s: Session): [Safe, Safe] {
     ? html`<p class="bub b" lang="en">${plain(s.phrases.get(t.phrase)!.en)}</p>`
     : html`<button class="bub a ${playing === i ? 'now' : ''}" data-a="line" data-v="${i}"><span lang="en">${t.en}</span>${shown.has(i) && html`<small>${t.vi}</small>`}</button>`)}
   ${s.flipped ? html`<p class="bub b" lang="en">${stress(p.en)}</p>` : html`<p class="bub b ask"><small>Đến lượt bạn</small>${p.cue}</p>`}</div>`,
-  s.flipped ? html`<p class="hint">Bạn nói được chưa? Đủ ý là được, không cần giống từng chữ.</p><div class="two"><button class="btn quiet big" data-a="answer" data-v="0">Chưa trôi</button><button class="btn go big" data-a="answer" data-v="1">Nói được</button></div>`
+  s.flipped ? html`<p class="hint">Bạn nói được chưa? Đủ ý là được, không cần giống từng chữ.</p><div class="two"><button class="btn no big" data-a="answer" data-v="0">Chưa trôi</button><button class="btn ok big" data-a="answer" data-v="1">Nói được</button></div>`
     : html`<button class="btn go big" data-a="flip">Nói xong, xem câu mẫu</button>`];
 }
 function done(s: Session): [Safe, Safe] {
