@@ -5,4 +5,6 @@ export const site = {
   /** Chưa ra mắt thì chặn máy tìm kiếm. Đổi thành true sau khi có người soát nội dung. */
   launched: false,
 };
+/** '/' ở tên miền riêng, '/voc-eng/' trên GitHub Pages. */
+export const base = import.meta.env.BASE_URL;
 export const preview = import.meta.env.PUBLIC_PREVIEW === '1';

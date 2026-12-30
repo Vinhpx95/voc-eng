@@ -4,7 +4,7 @@ import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource-variable/lexend/wght.css';
 import '../styles/global.css';
-import { site } from '../site';
+import { base, site } from '../site';
 const { title, description = site.description } = Astro.props;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
@@ -20,8 +20,8 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#2450e6" />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href={`${base}icon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
   </head>
   <body><slot /></body>
 </html>

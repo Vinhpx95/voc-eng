@@ -1,11 +1,11 @@
 ---
 import Page from './_Page.astro';
-import { site } from '../site';
+import { base, site } from '../site';
 import { icons } from '../app/html';
 ---
 <Page title={site.name}>
   <main id="app" tabindex="-1">
-    <section class="hero"><h1>{site.name}</h1><p>{site.description}</p><noscript><p>Trang cần JavaScript để luyện nói. Bạn vẫn xem được <a href="/bai/" style="color:#fff">các bài dạng trang đọc</a>.</p></noscript></section>
+    <section class="hero"><h1>{site.name}</h1><p>{site.description}</p><noscript><p>Trang cần JavaScript để luyện nói. Bạn vẫn xem được <a href={`${base}bai/`} style="color:#fff">các bài dạng trang đọc</a>.</p></noscript></section>
   </main>
   <nav aria-label="Trang chính"><div>
     <a href="#hom-nay"><Fragment set:html={icons.today.s} />Hôm nay</a>

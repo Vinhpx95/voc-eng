@@ -1,1 +1,1 @@
-{"name":"Voc Lang Eng","short_name":"Voc Lang Eng","lang":"vi","start_url":"/","display":"standalone","background_color":"#2450e6","theme_color":"#2450e6","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{"name":"Voc Lang Eng","short_name":"Voc Lang Eng","lang":"vi","start_url":"./","display":"standalone","background_color":"#2450e6","theme_color":"#2450e6","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

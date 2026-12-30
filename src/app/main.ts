@@ -4,7 +4,7 @@ import { record, type Recording } from '../lib/recorder';
 import { Session } from '../lib/session';
 import { hush, plain, playClip, speak, type Say } from '../lib/speech';
 import type { LessonMeta, Track } from '../lib/types';
-import { preview, site } from '../site';
+import { base, preview, site } from '../site';
 import { html, icons, Safe, stress } from './html';
 import { scene } from './scene';
 import { now, onOtherTab, replace, reset, save, skipDay, state } from './store';
@@ -96,7 +96,7 @@ function progressPage() {
   <h2>Bạn đang học để dùng ở</h2><div class="seg">${tr('lam', 'Chỗ làm')}${tr('hoc', 'Trường')}${tr('ca', 'Cả hai')}</div>
   <p class="mute">Tiến độ chỉ lưu trên máy này. Xóa dữ liệu trình duyệt là mất.</p>
   <div class="split wrap"><button class="btn quiet" data-a="reset">${sure ? 'Bấm lần nữa để xóa hết' : 'Xóa tiến độ'}</button>${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button>`}</div>
-  ${preview ? html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>` : html`<p><a href="/bai/">Xem mọi bài dạng trang đọc</a></p>`}</section>`;
+  ${preview ? html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>` : html`<p><a href="${base}bai/">Xem mọi bài dạng trang đọc</a></p>`}</section>`;
 }
 
 /* ---------- Màn học ---------- */
@@ -347,4 +347,4 @@ onOtherTab(() => { if (view !== 'hoc') draw(); else void route(); });
 P.unlock(state, lessons, levels.length);
 void route();
 
-if (import.meta.env.PROD && !preview && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js');
+if (import.meta.env.PROD && !preview && 'serviceWorker' in navigator) navigator.serviceWorker.register(`${base}sw.js`).catch(() => {}); // không có cũng học được, chỉ mất phần dùng khi mất mạng
