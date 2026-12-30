@@ -36,4 +36,8 @@ export interface State {
   items: Record<string, Item>;
   done: Record<string, number>;
   days: Record<string, { n: number; r: number }>;
+  /** Lần chọn nhánh gần nhất. */
+  trackAt?: number;
+  /** Lần bấm "Xóa tiến độ" gần nhất: mọi thứ cũ hơn đều bỏ, ở mọi máy. */
+  wiped?: number;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAY, daysUntil, due, emptyState, grade, levelProgress, nextLesson, nextUp, passed, readState, reviewSoon, streak, totals, unlock, unmark } from '../src/lib/progress';
+import { DAY, daysUntil, due, emptyState, grade, isTrial, levelProgress, mergeStates, nextLesson, nextUp, passed, readState, reviewSoon, same, streak, totals, unlock, unmark } from '../src/lib/progress';
 import { Session } from '../src/lib/session';
 import type { Lesson, LessonMeta, Phrase } from '../src/lib/types';
 
@@ -150,4 +150,32 @@ describe('buổi học', () => {
     const back = s.snapshot(); s.rate(false, T0); back();
     expect(s.queue).toEqual(ids('a', 5)); expect(s.again).toBe(false);
   });
+});
+
+describe('gộp tiến độ nhiều máy', () => {
+  const two = () => { const a = emptyState(), b = emptyState(); learn(a, ids('a', 5)); learn(b, [...ids('a', 2), ...ids('d', 3)], at(1)); a.done.a = +T0; b.open = 2; return [a, b]; };
+  it('giữ câu của cả hai, câu trùng thì bản mới hơn thắng, gộp lại không đổi', () => {
+    const [a, b] = two(), m = mergeStates(a, b);
+    expect(Object.keys(m.items)).toHaveLength(8);
+    expect(m.items.a0.t).toBe(b.items.a0.t); expect(m.open).toBe(2); expect(m.done.a).toBe(+T0);
+    expect(same(mergeStates(m, a), m)).toBe(true); expect(same(mergeStates(b, m), m)).toBe(true);
+    expect(same(mergeStates(m, emptyState()), m)).toBe(true);
+  });
+  it('quên ở máy này sau khi nhớ ở máy kia thì là quên, vẫn nhớ là đã từng qua', () => {
+    const [a, b] = two(); grade(a, 'a0', false, at(2), { first: true, review: true });
+    const m = mergeStates(a, b); expect(m.items.a0.s).toBe(1); expect(m.items.a0.got).toBe(1);
+  });
+  it('xóa tiến độ ở một máy thì máy kia không làm sống lại, nhưng giữ phần học sau đó', () => {
+    const [, b] = two(), a = { ...emptyState(), wiped: +at(1, 1) };
+    expect(Object.keys(mergeStates(a, b).items)).toHaveLength(0); expect(mergeStates(b, a).open).toBe(1);
+    learn(b, ['a4'], at(2)); expect(Object.keys(mergeStates(b, a).items)).toEqual(['a4']);
+  });
+  it('nhánh chọn sau thắng, máy chưa chọn thì theo máy kia', () => {
+    const a = { ...emptyState(), track: 'lam' as const, trackAt: 1 }, b = { ...emptyState(), track: 'hoc' as const, trackAt: 2 };
+    expect(mergeStates(a, b).track).toBe('hoc'); expect(mergeStates(b, a).track).toBe('hoc'); expect(mergeStates(emptyState(), a).track).toBe('lam');
+  });
+});
+it('bài học thử: đầu cấp 1 theo nhánh và bài đầu mỗi chuyên đề', () => {
+  const trial = (t: 'hoc' | 'lam' | null) => all.filter((l) => isTrial(l, all, t)).map((l) => l.id);
+  expect(trial('lam')).toEqual(['a', 'b', 'p']); expect(trial('hoc')).toEqual(['a', 'c', 'p']); expect(trial(null)).toEqual(['a', 'b', 'c', 'p']);
 });

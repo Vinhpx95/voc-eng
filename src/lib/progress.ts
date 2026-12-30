@@ -129,3 +129,32 @@ export function totals(st: State, all: LessonMeta[]) {
   for (const i of ids) c[st.items[i]?.s ?? 0]++;
   return { fresh: c[0], learning: c[1], passed: c[2], firm: c[3], all: ids.length };
 }
+
+/** Bài học thử: 3 bài đầu cấp 1 theo nhánh đã chọn, và bài đầu mỗi chuyên đề. */
+export const TRIAL = 3;
+export const isTrial = (l: LessonMeta, all: LessonMeta[], track: Track | null) =>
+  l.pack ? all.find((x) => x.pack === l.pack) === l : levelLessons(all, 1, track).slice(0, TRIAL).includes(l);
+
+/** Gộp tiến độ hai máy. Gộp lại nhiều lần vẫn ra cùng kết quả. */
+export function mergeStates(a: State, b: State): State {
+  const wiped = Math.max(a.wiped ?? 0, b.wiped ?? 0), day = wiped ? dayKey(new Date(wiped)) : '';
+  // Máy chưa biết lần xóa mới nhất thì chỉ giữ phần học sau lần xóa đó.
+  const clean = (s: State): State => (s.wiped ?? 0) === wiped ? s : { ...s, open: 1,
+    items: Object.fromEntries(Object.entries(s.items).filter(([, i]) => i.t > wiped)),
+    done: Object.fromEntries(Object.entries(s.done).filter(([, t]) => t > wiped)),
+    days: Object.fromEntries(Object.entries(s.days).filter(([d]) => d > day)) };
+  const x = clean(a), y = clean(b), out: State = { ...emptyState(), open: Math.max(x.open, y.open) };
+  const newer = (p: Item, q: Item) => (p.t !== q.t ? p.t > q.t : JSON.stringify(p) >= JSON.stringify(q)) ? p : q;
+  for (const s of [x, y]) {
+    for (const [k, i] of Object.entries(s.items)) { const o = out.items[k], n = o ? newer(o, i) : i; out.items[k] = o?.got || i.got ? { ...n, got: 1 } : n; }
+    for (const [k, t] of Object.entries(s.done)) out.done[k] = Math.max(out.done[k] ?? 0, t);
+    for (const [k, d] of Object.entries(s.days)) { const o = out.days[k]; out.days[k] = { n: Math.max(o?.n ?? 0, d.n), r: Math.max(o?.r ?? 0, d.r) }; }
+  }
+  const pick = !a.track ? b : !b.track ? a : (a.trackAt ?? 0) >= (b.trackAt ?? 0) ? a : b;
+  out.track = pick.track;
+  if (pick.trackAt) out.trackAt = pick.trackAt;
+  if (wiped) out.wiped = wiped;
+  return out;
+}
+const sorted = (v: unknown): unknown => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, x]) => [k, sorted(x)])) : v;
+export const same = (a: State, b: State) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));

@@ -26,6 +26,14 @@ button:disabled{opacity:.3;cursor:default}
 .btn.go{background:var(--blue);color:#fff}.btn.me{background:var(--pink);color:var(--onpink)}
 .btn:active,.pick:active,.main:active{transform:translateY(1px)}
 
+.google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;border-radius:16px;background:#fff;color:#1f1f1f;border:1px solid #747775;font-size:18px;font-weight:600}
+.google:disabled{opacity:.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.trial{color:var(--link);font-weight:600}
+.login{min-height:calc(100dvh - var(--nav) - var(--safe));align-content:start;padding-bottom:28px}.login a{color:#fff;display:flex;align-items:center;min-height:48px}
+.account .btn.quiet{background:var(--bg)}
+.account{display:grid;gap:12px;background:var(--soft);border-radius:20px;padding:16px 18px;overflow-wrap:anywhere}
+
 .hero{background:var(--blue);color:#fff;padding:max(28px,env(safe-area-inset-top,0px)) 20px 0;display:grid;gap:12px;overflow:hidden}
 .hero h1{font-size:clamp(30px,8.500vw,38px)}.hero .btn{margin-top:8px}
 .scene{display:block;width:100%;max-height:200px;margin-top:6px}

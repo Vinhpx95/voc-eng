@@ -5,19 +5,22 @@ import { Session } from '../lib/session';
 import { hush, plain, playClip, speak, type Say } from '../lib/speech';
 import type { LessonMeta, Track } from '../lib/types';
 import { base, preview, site } from '../site';
+import * as cloud from './cloud';
 import { html, icons, Safe, stress } from './html';
 import { scene } from './scene';
 import { now, onOtherTab, replace, reset, save, skipDay, state } from './store';
 
 const app = document.getElementById('app')!;
 const live = document.getElementById('live')!;
-type View = 'hom-nay' | 'bai-hoc' | 'tien-do' | 'hoc';
+type View = 'hom-nay' | 'bai-hoc' | 'tien-do' | 'hoc' | 'dang-nhap';
 
 let view: View = 'hom-nay';
 let session: Session | null = null;
 let undo: (() => void) | null = null;
 let note = '';
-let sure = false;
+let sure = '';           // nút xóa vừa bấm lần đầu
+let want: LessonMeta | undefined; // bài đang chờ đăng nhập
+let signing = false;
 let tab = '';           // cấp hoặc chuyên đề đang xem ở trang Bài học
 let opened = '';        // bài đang mở danh sách câu
 let levelUp = 0;
@@ -34,6 +37,9 @@ const bar = (got: number, all: number) => html`<span class="bar"><i style="width
 const say = (m: string) => { note = m; live.textContent = m; };
 const noteBox = () => note && html`<p class="note">${note}</p>`;
 const NO_VOICE = 'Máy này chưa phát được giọng đọc. Hãy mở trang bằng Chrome hoặc Safari.';
+
+/** Bài cần đăng nhập mới học được. */
+const gated = (l: LessonMeta) => cloud.enabled && !cloud.user() && !P.isTrial(l, lessons, state.track);
 
 /* ---------- Ba trang chính ---------- */
 function welcome() {
@@ -58,11 +64,11 @@ function today() {
 }
 
 function row(l: LessonMeta, locked = false) {
-  const n = P.countPassed(state, l.phrases), all = l.phrases.length, isOpen = opened === l.id, ok = P.finished(state, l);
+  const n = P.countPassed(state, l.phrases), all = l.phrases.length, isOpen = opened === l.id, ok = P.finished(state, l), gate = gated(l), trial = cloud.enabled && !cloud.user() && !gate && !locked;
   return html`<li class="lesson"><div class="line">
-  <${new Safe(locked ? 'div' : 'a')} class="main" ${new Safe(locked ? 'aria-disabled="true"' : `href="#hoc-${l.id}"`)}><strong>${l.name}</strong>${(l.pack || l.group !== 'chung') && html`<small>${l.pack ? l.place : groupName[l.group]}</small>`}${n > 0 && n < all && bar(n, all)}</${new Safe(locked ? 'div' : 'a')}>
-  ${locked ? html`<span class="more">${icons.lock}</span>` : html`<button class="more" data-a="peek" data-v="${l.id}" aria-expanded="${isOpen}" aria-label="Xem các câu của bài ${l.name}">${ok ? icons.check : html`${n}/${all}`}</button>`}</div>
-  ${isOpen && !locked && html`<ul class="marks" id="cau-${l.id}">${peek ? peek.map((p) => {
+  <${new Safe(locked ? 'div' : 'a')} class="main" ${new Safe(locked ? 'aria-disabled="true"' : `href="#hoc-${l.id}"`)}><strong>${l.name}</strong>${(l.pack || l.group !== 'chung') && html`<small>${l.pack ? l.place : groupName[l.group]}</small>`}${trial && html`<small class="trial">Học thử</small>`}${n > 0 && n < all && bar(n, all)}</${new Safe(locked ? 'div' : 'a')}>
+  ${locked || gate ? html`<span class="more">${icons.lock}${gate && !locked && html`<span class="sr">Cần đăng nhập</span>`}</span>` : html`<button class="more" data-a="peek" data-v="${l.id}" aria-expanded="${isOpen}" aria-label="Xem các câu của bài ${l.name}">${ok ? icons.check : html`${n}/${all}`}</button>`}</div>
+  ${isOpen && !locked && !gate && html`<ul class="marks" id="cau-${l.id}">${peek ? peek.map((p) => {
     const ok = P.passed(state, p.id), it = state.items[p.id];
     return html`<li><button class="tick" data-a="mark" data-v="${p.id}" aria-pressed="${ok}" aria-label="${ok ? 'Bỏ dấu đã qua' : 'Đánh dấu đã qua'}: ${plain(p.en)}">${ok ? icons.check : ''}</button>
     <div><span lang="en">${plain(p.en)}</span><small>${p.vi}</small>${it && html`<small class="due">${it.s === 1 ? 'Đang học' : it.s === 3 ? 'Nhớ chắc' : 'Đã qua'}, ôn ${inDays(P.daysUntil(it.c.due, now()))}</small>`}</div></li>`;
@@ -94,9 +100,27 @@ function progressPage() {
   <dl class="nums">${num('m3', 'Nhớ chắc', t.firm)}${num('m2', 'Đã qua', t.passed)}${num('m1', 'Đang học', t.learning)}${num('', 'Chưa học', t.fresh)}</dl>
   <h2>7 ngày qua</h2><ol class="week">${week.map((w) => html`<li><span>${w.n || ''}</span><i style="height:${(w.n / top) * 72}px"></i><small>${names[w.d.getDay()]}</small></li>`)}</ol>
   <h2>Bạn đang học để dùng ở</h2><div class="seg">${tr('lam', 'Chỗ làm')}${tr('hoc', 'Trường')}${tr('ca', 'Cả hai')}</div>
-  <p class="mute">Tiến độ chỉ lưu trên máy này. Xóa dữ liệu trình duyệt là mất.</p>
-  <div class="split wrap"><button class="btn quiet" data-a="reset">${sure ? 'Bấm lần nữa để xóa hết' : 'Xóa tiến độ'}</button>${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button>`}</div>
+  ${account()}
+  <div class="split wrap"><button class="btn quiet" data-a="reset">${sure === 'reset' ? 'Bấm lần nữa để xóa hết' : 'Xóa tiến độ'}</button>${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button>`}</div>
   ${preview ? html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>` : html`<p><a href="${base}bai/">Xem mọi bài dạng trang đọc</a></p>`}</section>`;
+}
+
+const google = () => html`<button class="google" data-a="login" ${new Safe(signing ? 'disabled' : '')}>${icons.google}<span>${signing ? 'Đang đăng nhập…' : 'Tiếp tục với Google'}</span></button>`;
+const OPEN_OUTSIDE = 'Google không cho đăng nhập trong ứng dụng này. Hãy mở trang bằng Chrome hoặc Safari.';
+function account() {
+  const u = cloud.user();
+  if (!cloud.enabled) return html`<p class="mute">Tiến độ chỉ lưu trên máy này. Xóa dữ liệu trình duyệt là mất.</p>`;
+  if (!u) return html`<div class="account"><h2>Lưu tiến độ của bạn</h2><p>Đăng nhập để học mọi bài và học tiếp trên máy khác. Hiện tiến độ chỉ có ở máy này.</p>${cloud.inAppBrowser ? html`<p>${OPEN_OUTSIDE}</p>` : google()}</div>`;
+  const st = { idle: 'Tiến độ được lưu vào tài khoản này.', busy: 'Đang lưu…', ok: 'Đã lưu tiến độ.', fail: 'Chưa lưu được lên mạng. Tiến độ vẫn còn trên máy này.' }[cloud.status];
+  return html`<div class="account"><h2>Tài khoản</h2><p>${u.email}<br><span class="mute">${st}</span></p>${cloud.status === 'fail' && html`<button class="btn go" data-a="sync">Thử lưu lại</button>`}
+  <div class="split wrap"><button class="btn quiet" data-a="logout">Đăng xuất</button><button class="btn quiet" data-a="erase">${sure === 'erase' ? 'Bấm lần nữa để xóa tài khoản' : 'Xóa tài khoản'}</button></div></div>`;
+}
+function loginPage() {
+  return html`<section class="hero login"><p class="brand">${site.name}</p><h1>Đăng nhập để học tiếp</h1>
+  <p>${want ? `Bài “${want.name}” cần đăng nhập. ` : ''}Tiến độ của bạn được giữ lại và học tiếp được trên máy khác.</p>${noteBox()}
+  ${cloud.inAppBrowser ? html`<p class="note">${OPEN_OUTSIDE}</p>` : google()}
+  <p><small>Web chỉ nhận tên, email và ảnh đại diện từ Google. Bản thu âm không rời khỏi máy bạn.</small></p>
+  <a href="#bai-hoc">Xem các bài học thử</a></section>`;
 }
 
 /* ---------- Màn học ---------- */
@@ -170,7 +194,7 @@ function draw() {
   document.querySelectorAll('nav a').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === `#${view}`));
   document.querySelectorAll('nav a[aria-current]').forEach((a) => a.setAttribute('aria-current', 'page'));
   const focus = document.activeElement?.closest<HTMLElement>('[data-a]')?.dataset;
-  app.innerHTML = String(inPlayer ? player() : view === 'bai-hoc' ? lessonsPage() : view === 'tien-do' ? progressPage() : today());
+  app.innerHTML = String(inPlayer ? player() : view === 'bai-hoc' ? lessonsPage() : view === 'tien-do' ? progressPage() : view === 'dang-nhap' ? loginPage() : today());
   const chip = app.querySelector<HTMLElement>('.chips [aria-pressed=true]');
   if (chip) chip.parentElement!.scrollLeft = chip.offsetLeft - (chip.parentElement!.clientWidth - chip.offsetWidth) / 2;
   const s = session, key = inPlayer ? [s!.step, s!.queue.length, s!.queue[0], s!.turn, s!.flipped].join() : view;
@@ -185,12 +209,17 @@ function draw() {
 let ticket = 0;
 async function route() {
   const h = location.hash.slice(1), turn = ++ticket;
-  stopAll(); note = ''; sure = false; undo = null; shown = new Set(); heard = false; levelUp = 0; dropMine();
+  stopAll(); note = ''; sure = ''; undo = null; shown = new Set(); heard = false; levelUp = 0; dropMine();
   if (h === 'on' || h.startsWith('hoc-')) {
     try {
       const meta = h === 'on' ? undefined : lessonById(h.slice(4));
       const ids = P.due(state, lessons, now()).slice(0, P.REVIEW_MAX);
       if (h === 'on' ? !ids.length : !meta) { location.replace('#hom-nay'); return; }
+      if (meta && gated(meta)) {
+        session = null; want = meta; view = 'dang-nhap'; draw(); cloud.syncIfChanged();
+        if (!cloud.inAppBrowser) cloud.prepare().catch(() => {});
+        return;
+      }
       const need = meta ? [meta.id] : [...new Set(ids.map((i) => lessonOf(i)!.id))];
       const full = await Promise.all(need.map(loadLesson));
       if (turn !== ticket) return;
@@ -208,7 +237,8 @@ async function route() {
   }
   session = null;
   view = h === 'bai-hoc' || h === 'tien-do' ? h : 'hom-nay';
-  draw();
+  draw(); cloud.syncIfChanged();
+  if (view === 'tien-do' && cloud.enabled && !cloud.inAppBrowser) cloud.prepare().catch(() => {});
 }
 function dropMine() { if (mine) URL.revokeObjectURL(mine); mine = ''; }
 function stopAll() { hush(); playing = -1; rec?.stop(); }
@@ -274,7 +304,7 @@ function advanced() {
 const act: Record<string, (v: string) => void> = {
   track(v) {
     const first = !state.track;
-    state.track = v as Track; tab = ''; P.unlock(state, lessons, levels.length); save();
+    state.track = v as Track; state.trackAt = +now(); tab = ''; P.unlock(state, lessons, levels.length); save();
     const n = first && P.nextLesson(state, lessons);
     if (n) location.hash = `#hoc-${n.id}`; else draw();
   },
@@ -292,7 +322,25 @@ const act: Record<string, (v: string) => void> = {
     if (up) { tab ||= String(up - 1); say(`Đã mở cấp ${up}: ${levels[up - 1].name}.`); }
     draw();
   },
-  reset() { if (sure) { reset(); sure = false; say('Đã xóa tiến độ.'); } else sure = true; draw(); },
+  reset() { if (sure === 'reset') { reset(); sure = ''; say('Đã xóa tiến độ.'); cloud.syncIfChanged(); } else sure = 'reset'; draw(); },
+  async login() {
+    if (signing) return;
+    signing = true; note = ''; draw();
+    try { await cloud.signIn(); if (view === 'dang-nhap') { signing = false; await route(); return; } say('Đã đăng nhập.'); }
+    catch (e) {
+      const c = (e as { code?: string }).code ?? '';
+      if (!/popup-closed|cancelled-popup|user-cancelled/.test(c)) say(c === 'auth/popup-blocked' ? 'Trình duyệt chặn cửa sổ đăng nhập. Hãy cho phép rồi bấm lại.' : 'Chưa đăng nhập được. Kiểm tra mạng rồi thử lại.');
+    }
+    signing = false; draw();
+  },
+  sync() { void cloud.sync(); },
+  async logout() { say((await cloud.signOut().catch(() => false)) ? 'Đã đăng xuất. Tiến độ nằm trong tài khoản của bạn.' : 'Chưa lưu được tiến độ lên mạng nên chưa đăng xuất. Hãy thử lại khi có mạng.'); draw(); },
+  async erase() {
+    if (sure !== 'erase') { sure = 'erase'; draw(); return; }
+    sure = '';
+    try { await cloud.deleteAccount(); say('Đã xóa tài khoản và tiến độ.'); } catch { say('Chưa xóa được tài khoản. Hãy thử lại.'); }
+    draw();
+  },
   skip() { skipDay(); const n = P.due(state, lessons, now()).length; say(n ? `Đã sang ngày mới, có ${n} câu đến hạn.` : 'Đã sang ngày mới, chưa có câu nào đến hạn.'); draw(); },
 
   async play() {
@@ -321,14 +369,14 @@ const act: Record<string, (v: string) => void> = {
     s.rate(v === '1', now()); advanced(); draw();
     if (s.step === 'role') { shown = new Set(); partner(); }
   },
-  answer(v) { const s = session!; stopAll(); note = ''; remember(); s.answer(v === '1', now()); advanced(); draw(); partner(); },
+  answer(v) { const s = session!; stopAll(); note = ''; remember(); s.answer(v === '1', now()); advanced(); draw(); partner(); if (s.step === 'done') cloud.syncIfChanged(); },
   undo() { stopAll(); note = ''; undo?.(); undo = null; draw(); },
 };
 app.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-a]');
   if (!b) return;
   const a = b.dataset.a!;
-  if (a !== 'reset') sure = false;
+  if (a !== sure) sure = '';
   act[a]?.(b.dataset.v ?? '');
 });
 // Bàn phím trên máy tính: cách để lật, 1 chưa nhớ, 2 nhớ, R nghe lại.
@@ -343,6 +391,7 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('hashchange', () => void route());
 addEventListener('pagehide', stopAll);
+cloud.start(() => { if (view !== 'hoc') draw(); });
 onOtherTab(() => { if (view !== 'hoc') draw(); else void route(); });
 P.unlock(state, lessons, levels.length);
 void route();

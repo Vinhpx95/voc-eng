@@ -10,9 +10,14 @@ let offset = 0;
 export const now = () => new Date(Date.now() + offset);
 export const skipDay = () => { if (preview) offset += DAY; };
 
-export function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; } }
+/** Tăng mỗi lần người học đổi tiến độ, để biết còn gì chưa lưu lên mạng. */
+export let changes = 0;
+export function save() { changes++; return write(); }
+function write() { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; } }
 export function replace(next: State) { state = next; save(); }
-export function reset() { offset = 0; replace({ ...emptyState(), track: state.track }); }
+export function reset() { offset = 0; replace({ ...emptyState(), track: state.track, trackAt: state.trackAt, wiped: +now() }); }
+/** Nhận bản đã gộp với trên mạng. Sửa tại chỗ vì buổi học đang mở giữ đúng đối tượng này. */
+export function adopt(next: State) { for (const k of Object.keys(state)) delete (state as any)[k]; Object.assign(state, next); write(); }
 /** Tab khác vừa đổi tiến độ thì đọc lại. */
 export function onOtherTab(fn: () => void) {
   addEventListener('storage', (e) => { if (e.key === KEY) { state = readState(e.newValue); fn(); } });
