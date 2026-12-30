@@ -1,0 +1,151 @@
+{
+  "id": "hop-mo-dau",
+  "order": 913,
+  "pack": "hop-hanh",
+  "group": "lam",
+  "name": "Mở đầu cuộc họp",
+  "place": "Phòng họp lúc chín giờ sáng",
+  "who": "Đồng nghiệp",
+  "phrases": [
+    {
+      "id": "hop-mo-dau-1",
+      "cue": "Đã chín giờ. Đề nghị bắt đầu.",
+      "en": "It's *nine*, so let's get *start*ed.",
+      "vi": "Chín giờ rồi, mình bắt đầu thôi.",
+      "bad": "It's nine, so let's to get started.",
+      "tip": "Sau “let’s” là động từ nguyên mẫu, không có “to”.",
+      "word": {
+        "en": "get started",
+        "ipa": "/ɡet ˈstɑːrtɪd/",
+        "vi": "bắt đầu"
+      }
+    },
+    {
+      "id": "hop-mo-dau-2",
+      "cue": "Nói hôm nay có ba việc cần bàn.",
+      "en": "We have *three* things to *cov*er to*day*.",
+      "vi": "Hôm nay mình có ba việc cần bàn.",
+      "bad": "We have three things need to cover today.",
+      "tip": "Việc cần làm: “things to” + động từ, không chen “need”.",
+      "word": {
+        "en": "cover",
+        "ipa": "/ˈkʌvɚ/",
+        "vi": "bàn đến, đề cập"
+      }
+    },
+    {
+      "id": "hop-mo-dau-3",
+      "cue": "Nói mục tiêu là chọn ngày ra mắt.",
+      "en": "The *goal* is to pick a *date* for the *launch*.",
+      "vi": "Mục tiêu là chọn ngày ra mắt.",
+      "bad": "The goal is pick a date for the launch.",
+      "tip": "Sau “the goal is” cần “to” + động từ.",
+      "word": {
+        "en": "launch",
+        "ipa": "/lɔːntʃ/",
+        "vi": "sự ra mắt"
+      }
+    },
+    {
+      "id": "hop-mo-dau-4",
+      "cue": "Nhờ ai đó ghi chép.",
+      "en": "Could *some*one take *notes*?",
+      "vi": "Ai ghi chép giúp được không?",
+      "bad": "Could someone take note?",
+      "tip": "Ghi chép là “take notes”, có -s. “Take note” là lưu ý.",
+      "word": {
+        "en": "take notes",
+        "ipa": "/teɪk noʊts/",
+        "vi": "ghi chép"
+      }
+    },
+    {
+      "id": "hop-mo-dau-5",
+      "cue": "Mời Mai nói mở đầu.",
+      "en": "*Mai*, would you like to start us *off*?",
+      "vi": "Mai, bạn mở đầu nhé?",
+      "bad": "Mai, would you like start us off?",
+      "tip": "Sau “would like” cần “to” trước động từ.",
+      "word": {
+        "en": "start off",
+        "ipa": "/stɑːrt ɔːf/",
+        "vi": "mở đầu"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Nam is sick today, so I think everyone is here.",
+      "vi": "Hôm nay Nam ốm, nên chắc mọi người đủ rồi."
+    },
+    {
+      "phrase": "hop-mo-dau-1"
+    },
+    {
+      "en": "OK. What's on the list?",
+      "vi": "Được. Danh sách có những gì?"
+    },
+    {
+      "phrase": "hop-mo-dau-2"
+    },
+    {
+      "en": "And what do we need to decide?",
+      "vi": "Thế mình cần quyết định điều gì?"
+    },
+    {
+      "phrase": "hop-mo-dau-3"
+    },
+    {
+      "en": "Good. Last time, we forgot half of what we said.",
+      "vi": "Tốt. Lần trước mình quên mất một nửa những gì đã nói."
+    },
+    {
+      "phrase": "hop-mo-dau-4"
+    },
+    {
+      "en": "I can do it. Who goes first?",
+      "vi": "Để tôi. Ai nói trước đây?"
+    },
+    {
+      "phrase": "hop-mo-dau-5"
+    },
+    {
+      "en": "Sure. Let me show you the calendar.",
+      "vi": "Được. Để tôi cho mọi người xem lịch."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Sorry, I just got the invitation. What's this meeting for?",
+      "vi": "Xin lỗi, tôi vừa nhận được lời mời. Cuộc họp này để làm gì thế?"
+    },
+    {
+      "phrase": "hop-mo-dau-3"
+    },
+    {
+      "en": "Oh, good. Are we waiting for anyone?",
+      "vi": "Ồ, hay quá. Mình có chờ ai không?"
+    },
+    {
+      "phrase": "hop-mo-dau-1"
+    },
+    {
+      "en": "I'm ready. Is the date the only thing on the list?",
+      "vi": "Tôi sẵn sàng rồi. Chỉ có mỗi chuyện chọn ngày thôi à?"
+    },
+    {
+      "phrase": "hop-mo-dau-2"
+    },
+    {
+      "en": "OK. Mai knows the most about the first one.",
+      "vi": "Được. Việc thứ nhất thì Mai nắm rõ nhất."
+    },
+    {
+      "phrase": "hop-mo-dau-5"
+    },
+    {
+      "en": "Of course. The website is ready, so we can launch any day.",
+      "vi": "Tất nhiên rồi. Trang web xong rồi, nên ngày nào ra mắt cũng được."
+    }
+  ]
+}

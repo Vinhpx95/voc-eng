@@ -1,0 +1,147 @@
+{
+  "id": "gioi-thieu-viec",
+  "order": 107,
+  "level": 1,
+  "group": "lam",
+  "name": "Giới thiệu công việc",
+  "place": "Ở một buổi gặp đối tác",
+  "who": "Khách mới quen",
+  "phrases": [
+    {
+      "id": "accountant",
+      "cue": "Nói bạn là kế toán.",
+      "en": "I'm an ac*coun*tant.",
+      "vi": "Tôi là kế toán.",
+      "bad": "I'm accountant.",
+      "tip": "Trước tên nghề cần “a” hoặc “an”. “Accountant” bắt đầu bằng nguyên âm nên dùng “an”.",
+      "word": {
+        "en": "accountant",
+        "ipa": "/əˈkaʊntənt/",
+        "vi": "kế toán"
+      }
+    },
+    {
+      "id": "work-for",
+      "cue": "Nói bạn làm cho một công ty du lịch.",
+      "en": "I work for a *trav*el company.",
+      "vi": "Tôi làm cho một công ty du lịch.",
+      "bad": "I work company travel.",
+      "tip": "“Work for” + công ty. “Work in” + ngành hoặc bộ phận.",
+      "word": {
+        "en": "company",
+        "ipa": "/ˈkʌmpəni/",
+        "vi": "công ty"
+      }
+    },
+    {
+      "id": "two-years-ago",
+      "cue": "Nói bạn bắt đầu làm từ hai năm trước.",
+      "en": "I started *two* *years* ago.",
+      "vi": "Tôi bắt đầu làm từ hai năm trước.",
+      "bad": "I start before two years.",
+      "tip": "“Ago” đứng sau khoảng thời gian: “two years ago”.",
+      "word": {
+        "en": "ago",
+        "ipa": "/əˈɡoʊ/",
+        "vi": "trước đây"
+      }
+    },
+    {
+      "id": "like-job",
+      "cue": "Nói bạn thích công việc. Thêm một câu: mọi người ở đó dễ chịu.",
+      "en": "I *like* my job. The *peo*ple are *nice*.",
+      "vi": "Tôi thích công việc này. Mọi người rất dễ chịu.",
+      "bad": "I like my job. The people is nice.",
+      "tip": "“People” là số nhiều nên đi với “are”.",
+      "word": {
+        "en": "people",
+        "ipa": "/ˈpiːpəl/",
+        "vi": "mọi người"
+      }
+    },
+    {
+      "id": "what-do-you-do",
+      "cue": "Hỏi người kia làm nghề gì.",
+      "en": "What do you *do*?",
+      "vi": "Anh/chị làm nghề gì?",
+      "bad": "What your job?",
+      "tip": "Câu này hỏi nghề nghiệp, không phải hỏi đang làm gì.",
+      "word": {
+        "en": "job",
+        "ipa": "/dʒɑːb/",
+        "vi": "công việc, nghề"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi, I'm David. What do you do?",
+      "vi": "Xin chào, tôi là David. Bạn làm nghề gì?"
+    },
+    {
+      "phrase": "accountant"
+    },
+    {
+      "en": "Oh, where do you work?",
+      "vi": "Ồ, bạn làm ở đâu?"
+    },
+    {
+      "phrase": "work-for"
+    },
+    {
+      "en": "Is it a new job?",
+      "vi": "Công việc mới à?"
+    },
+    {
+      "phrase": "two-years-ago"
+    },
+    {
+      "en": "Do you like it?",
+      "vi": "Bạn có thích không?"
+    },
+    {
+      "phrase": "like-job"
+    },
+    {
+      "en": "That's good to hear.",
+      "vi": "Vậy thì tốt quá."
+    },
+    {
+      "phrase": "what-do-you-do"
+    },
+    {
+      "en": "I'm a designer.",
+      "vi": "Tôi là nhà thiết kế."
+    }
+  ],
+  "talk2": [
+    {
+      "phrase": "what-do-you-do"
+    },
+    {
+      "en": "I'm a teacher. And you?",
+      "vi": "Tôi là giáo viên. Còn bạn?"
+    },
+    {
+      "phrase": "accountant"
+    },
+    {
+      "en": "Nice. Do you work at a bank?",
+      "vi": "Hay đấy. Bạn làm ở ngân hàng à?"
+    },
+    {
+      "phrase": "work-for"
+    },
+    {
+      "en": "That sounds fun. Are you happy there?",
+      "vi": "Nghe thú vị đấy. Bạn làm ở đó vui không?"
+    },
+    {
+      "phrase": "like-job"
+    },
+    {
+      "en": "Lucky you!",
+      "vi": "Bạn may mắn thật!"
+    }
+  ]
+}

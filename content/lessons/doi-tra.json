@@ -1,0 +1,137 @@
+{
+  "id": "doi-tra",
+  "order": 234,
+  "level": 2,
+  "group": "chung",
+  "name": "Đổi và trả hàng",
+  "place": "Quầy chăm sóc khách hàng",
+  "who": "Nhân viên cửa hàng",
+  "phrases": [
+    {
+      "id": "return-this",
+      "cue": "Nói bạn muốn trả lại món này.",
+      "en": "I'd like to re*turn* this, please.",
+      "vi": "Tôi muốn trả lại món này.",
+      "bad": "I'd like to pay back this.",
+      "tip": "Trả lại hàng là “return”. “Pay back” là trả lại tiền đã vay.",
+      "word": {
+        "en": "return",
+        "ipa": "/rɪˈtɝːn/",
+        "vi": "trả lại"
+      }
+    },
+    {
+      "id": "doesnt-fit",
+      "cue": "Nói áo mặc không vừa.",
+      "en": "It doesn't *fit*.",
+      "vi": "Tôi mặc không vừa.",
+      "bad": "It doesn't fit with me.",
+      "tip": "“Fit” là vừa cỡ. Hợp dáng, hợp màu là “look good on”.",
+      "word": {
+        "en": "fit",
+        "ipa": "/fɪt/",
+        "vi": "vừa (cỡ)"
+      }
+    },
+    {
+      "id": "exchange-smaller",
+      "cue": "Hỏi đổi lấy cỡ nhỏ hơn được không.",
+      "en": "Can I ex*change* it for a *small*er one?",
+      "vi": "Tôi đổi cỡ nhỏ hơn được không?",
+      "bad": "Can I exchange it to smaller one?",
+      "tip": "“Exchange A for B”: đổi A lấy B.",
+      "word": {
+        "en": "exchange",
+        "ipa": "/ɪksˈtʃeɪndʒ/",
+        "vi": "đổi"
+      }
+    },
+    {
+      "id": "money-back",
+      "cue": "Hỏi có được hoàn tiền không.",
+      "en": "Can I get my *mon*ey back?",
+      "vi": "Tôi lấy lại tiền được không?",
+      "bad": "Can I take my money again?",
+      "tip": "Cách trang trọng hơn: “Can I get a refund?”.",
+      "word": {
+        "en": "money",
+        "ipa": "/ˈmʌni/",
+        "vi": "tiền"
+      }
+    },
+    {
+      "id": "stopped-working",
+      "cue": "Nói món đồ hỏng sau một ngày.",
+      "en": "It *stopped* *work*ing after *one* day.",
+      "vi": "Dùng được một ngày thì hỏng.",
+      "bad": "It stop work after one day.",
+      "tip": "“Stop” + động từ thêm -ing: ngừng làm gì.",
+      "word": {
+        "en": "stop",
+        "ipa": "/stɑːp/",
+        "vi": "dừng, ngừng"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hello. How can I help you?",
+      "vi": "Xin chào. Tôi giúp gì được ạ?"
+    },
+    {
+      "phrase": "return-this"
+    },
+    {
+      "en": "It's a nice jacket. What's wrong with it?",
+      "vi": "Cái áo khoác đẹp mà. Có vấn đề gì ạ?"
+    },
+    {
+      "phrase": "doesnt-fit"
+    },
+    {
+      "en": "Oh, is it too big?",
+      "vi": "Ồ, áo rộng quá ạ?"
+    },
+    {
+      "phrase": "exchange-smaller"
+    },
+    {
+      "en": "Sorry, we don't have any small ones left.",
+      "vi": "Xin lỗi, cỡ nhỏ hết rồi ạ."
+    },
+    {
+      "phrase": "money-back"
+    },
+    {
+      "en": "Yes. Can I see the receipt?",
+      "vi": "Được ạ. Cho tôi xem hóa đơn nhé?"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Next, please. Is there a problem with this lamp?",
+      "vi": "Mời người tiếp theo. Cái đèn này có vấn đề gì ạ?"
+    },
+    {
+      "phrase": "stopped-working"
+    },
+    {
+      "en": "I'm sorry about that. Do you want a new one?",
+      "vi": "Xin lỗi anh/chị. Anh/chị có muốn lấy cái mới không?"
+    },
+    {
+      "phrase": "money-back"
+    },
+    {
+      "en": "Yes, but then we need the lamp back.",
+      "vi": "Được ạ, nhưng anh/chị cần trả lại đèn."
+    },
+    {
+      "phrase": "return-this"
+    },
+    {
+      "en": "No problem. Here is your money.",
+      "vi": "Vâng ạ. Tiền của anh/chị đây."
+    }
+  ]
+}

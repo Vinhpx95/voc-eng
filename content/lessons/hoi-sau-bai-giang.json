@@ -1,0 +1,144 @@
+{
+  "id": "hoi-sau-bai-giang",
+  "order": 311,
+  "level": 3,
+  "group": "hoc",
+  "name": "Hỏi sau bài giảng",
+  "place": "Cuối giờ giảng ở đại học",
+  "who": "Giảng viên",
+  "phrases": [
+    {
+      "id": "part-about",
+      "cue": "Nói bạn chưa rõ phần về khí hậu.",
+      "en": "I'm still con*fused* about the part on *cli*mate.",
+      "vi": "Em vẫn chưa rõ phần về khí hậu ạ.",
+      "bad": "I'm still confusing about the part on climate.",
+      "tip": "Người thấy rối là “confused”. Thứ gây rối là “confusing”.",
+      "word": {
+        "en": "confused",
+        "ipa": "/kənˈfjuːzd/",
+        "vi": "bối rối, chưa rõ"
+      }
+    },
+    {
+      "id": "did-you-say",
+      "cue": "Hỏi lại xem có phải thầy/cô nói là nhiệt độ tăng không.",
+      "en": "Did you say the *tem*perature is *ris*ing?",
+      "vi": "Có phải thầy/cô nói nhiệt độ đang tăng không ạ?",
+      "bad": "Did you said the temperature is rising?",
+      "tip": "Hỏi lại để chắc mình nghe đúng, tốt hơn là đoán.",
+      "word": {
+        "en": "temperature",
+        "ipa": "/ˈtemprətʃɚ/",
+        "vi": "nhiệt độ"
+      }
+    },
+    {
+      "id": "how-does-relate",
+      "cue": "Hỏi điều đó liên quan thế nào đến bài tuần trước.",
+      "en": "How does that re*late* to last week's *top*ic?",
+      "vi": "Điều đó liên quan thế nào đến bài tuần trước ạ?",
+      "bad": "How is that relate to last week's topic?",
+      "tip": "“Relate” là động từ nên hỏi bằng “does”.",
+      "word": {
+        "en": "relate",
+        "ipa": "/rɪˈleɪt/",
+        "vi": "liên quan"
+      }
+    },
+    {
+      "id": "anything-to-read",
+      "cue": "Xin gợi ý tài liệu đọc thêm.",
+      "en": "Could you recom*mend* something to *read*?",
+      "vi": "Thầy/cô giới thiệu tài liệu đọc thêm được không ạ?",
+      "bad": "Could you recommend me something for read?",
+      "tip": "“Something to read” là cái gì đó để đọc.",
+      "word": {
+        "en": "read",
+        "ipa": "/riːd/",
+        "vi": "đọc"
+      }
+    },
+    {
+      "id": "clears-it-up",
+      "cue": "Nói giờ thì bạn rõ rồi.",
+      "en": "That clears it *up*. Thank you.",
+      "vi": "Giờ em rõ rồi ạ. Em cảm ơn.",
+      "bad": "That clear up it. Thank you.",
+      "tip": "“Clear up” là làm rõ. “It” đứng giữa.",
+      "word": {
+        "en": "clear up",
+        "ipa": "/klɪr ˈʌp/",
+        "vi": "làm sáng tỏ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "That's all for today. Any questions?",
+      "vi": "Hôm nay đến đây thôi. Có câu hỏi nào không?"
+    },
+    {
+      "phrase": "part-about"
+    },
+    {
+      "en": "No problem. What would you like to ask?",
+      "vi": "Không sao. Em muốn hỏi gì?"
+    },
+    {
+      "phrase": "did-you-say"
+    },
+    {
+      "en": "Yes, by about one degree in a hundred years.",
+      "vi": "Đúng, khoảng một độ trong một trăm năm."
+    },
+    {
+      "phrase": "how-does-relate"
+    },
+    {
+      "en": "Good question. Last week we talked about cars and factories. They cause it.",
+      "vi": "Câu hỏi hay. Tuần trước ta nói về xe cộ và nhà máy. Đó là nguyên nhân."
+    },
+    {
+      "phrase": "clears-it-up"
+    },
+    {
+      "en": "You're welcome.",
+      "vi": "Không có gì."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Yes? You have a question?",
+      "vi": "Sao em? Em có câu hỏi à?"
+    },
+    {
+      "phrase": "did-you-say"
+    },
+    {
+      "en": "That's right. It's getting warmer every year.",
+      "vi": "Đúng vậy. Mỗi năm một nóng hơn."
+    },
+    {
+      "phrase": "part-about"
+    },
+    {
+      "en": "Think of the air as a blanket. It keeps the heat in.",
+      "vi": "Em cứ hình dung không khí như cái chăn. Nó giữ nhiệt lại."
+    },
+    {
+      "phrase": "clears-it-up"
+    },
+    {
+      "en": "Good. I'm glad you asked. Would you like to learn more?",
+      "vi": "Tốt. Cô vui vì em đã hỏi. Em có muốn tìm hiểu thêm không?"
+    },
+    {
+      "phrase": "anything-to-read"
+    },
+    {
+      "en": "Yes, chapter five of the green book.",
+      "vi": "Có, chương 5 của cuốn màu xanh."
+    }
+  ]
+}

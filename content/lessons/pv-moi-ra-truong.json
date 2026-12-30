@@ -1,0 +1,151 @@
+{
+  "id": "pv-moi-ra-truong",
+  "order": 907,
+  "pack": "phong-van",
+  "group": "lam",
+  "name": "Mới ra trường, ít kinh nghiệm",
+  "place": "Buổi phỏng vấn đầu tiên trong đời",
+  "who": "Nhà tuyển dụng",
+  "phrases": [
+    {
+      "id": "pv-moi-ra-truong-1",
+      "cue": "Nói bạn tốt nghiệp hồi tháng Sáu, nên đây sẽ là công việc toàn thời gian đầu tiên.",
+      "en": "I *grad*uated in *June*, so this would be my first full-time *job*.",
+      "vi": "Em tốt nghiệp hồi tháng Sáu, nên đây sẽ là công việc toàn thời gian đầu tiên của em ạ.",
+      "bad": "I was graduate in June, so this would be my first full-time job.",
+      "tip": "“Graduate” là động từ: nói “I graduated”, không có “was”.",
+      "word": {
+        "en": "full-time",
+        "ipa": "/ˌfʊl ˈtaɪm/",
+        "vi": "toàn thời gian"
+      }
+    },
+    {
+      "id": "pv-moi-ra-truong-2",
+      "cue": "Nói bạn chưa có nhiều kinh nghiệm, nhưng bạn học nhanh.",
+      "en": "I don't have much ex*per*ience *yet*, but I learn *fast*.",
+      "vi": "Em chưa có nhiều kinh nghiệm, nhưng em học nhanh ạ.",
+      "bad": "I don't have many experience yet, but I learn fast.",
+      "tip": "“Experience” nghĩa là kinh nghiệm không đếm được, nên đi với “much”.",
+      "word": {
+        "en": "yet",
+        "ipa": "/jet/",
+        "vi": "chưa (trong câu phủ định)"
+      }
+    },
+    {
+      "id": "pv-moi-ra-truong-3",
+      "cue": "Kể hồi đại học bạn quản lý trang web của câu lạc bộ.",
+      "en": "In *col*lege, I *ran* our club's *web*site.",
+      "vi": "Hồi đại học, em quản lý trang web của câu lạc bộ ạ.",
+      "bad": "In college, I run our club's website.",
+      "tip": "Việc đã qua thì dùng quá khứ: “run” thành “ran”.",
+      "word": {
+        "en": "run",
+        "ipa": "/rʌn/",
+        "vi": "quản lý, điều hành"
+      }
+    },
+    {
+      "id": "pv-moi-ra-truong-4",
+      "cue": "Nói bạn sẵn sàng bắt đầu từ những việc cơ bản.",
+      "en": "I'm *hap*py to start with the *ba*sics.",
+      "vi": "Em sẵn sàng bắt đầu từ những việc cơ bản ạ.",
+      "bad": "I'm happy to start from basic.",
+      "tip": "Những điều cơ bản là “the basics”: có “the” và có -s.",
+      "word": {
+        "en": "the basics",
+        "ipa": "/ðə ˈbeɪsɪks/",
+        "vi": "những điều cơ bản"
+      }
+    },
+    {
+      "id": "pv-moi-ra-truong-5",
+      "cue": "Nói bạn thà hỏi một câu còn hơn làm sai.",
+      "en": "I'd *rath*er ask a *ques*tion than make a mis*take*.",
+      "vi": "Em thà hỏi một câu còn hơn làm sai ạ.",
+      "bad": "I'd rather to ask a question than make a mistake.",
+      "tip": "Sau “would rather” là động từ nguyên mẫu, không có “to”.",
+      "word": {
+        "en": "would rather",
+        "ipa": "/wʊd ˈræðɚ/",
+        "vi": "thà, thích hơn"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I don't see any past jobs on your résumé.",
+      "vi": "Anh không thấy công việc nào trước đây trong hồ sơ của em."
+    },
+    {
+      "phrase": "pv-moi-ra-truong-1"
+    },
+    {
+      "en": "I see. We usually look for two years of experience.",
+      "vi": "Anh hiểu. Bên anh thường tìm người có hai năm kinh nghiệm."
+    },
+    {
+      "phrase": "pv-moi-ra-truong-2"
+    },
+    {
+      "en": "That's good. Did you do anything outside your classes?",
+      "vi": "Thế thì tốt. Ngoài giờ học em có làm gì không?"
+    },
+    {
+      "phrase": "pv-moi-ra-truong-3"
+    },
+    {
+      "en": "Useful. But your first tasks here would be very simple.",
+      "vi": "Có ích đấy. Nhưng việc đầu tiên của em ở đây sẽ rất đơn giản."
+    },
+    {
+      "phrase": "pv-moi-ra-truong-4"
+    },
+    {
+      "en": "And what if you don't understand something?",
+      "vi": "Thế nếu có gì em không hiểu thì sao?"
+    },
+    {
+      "phrase": "pv-moi-ra-truong-5"
+    },
+    {
+      "en": "Good answer. Many new people are too shy to ask.",
+      "vi": "Trả lời tốt lắm. Nhiều người mới ngại không dám hỏi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Our team takes care of the company website. Have you done anything like that?",
+      "vi": "Nhóm anh phụ trách trang web công ty. Em đã làm gì tương tự chưa?"
+    },
+    {
+      "phrase": "pv-moi-ra-truong-3"
+    },
+    {
+      "en": "Nice. And have you worked anywhere since college?",
+      "vi": "Hay đấy. Thế ra trường rồi em đã đi làm ở đâu chưa?"
+    },
+    {
+      "phrase": "pv-moi-ra-truong-1"
+    },
+    {
+      "en": "Everyone has a first job. Our system is quite big, though. Can you learn it in a month?",
+      "vi": "Ai mà chẳng có công việc đầu tiên. Nhưng hệ thống bên anh khá lớn. Một tháng em học được không?"
+    },
+    {
+      "phrase": "pv-moi-ra-truong-2"
+    },
+    {
+      "en": "Good. People here are busy, but please don't be afraid to ask them.",
+      "vi": "Tốt. Mọi người ở đây bận, nhưng em đừng ngại hỏi nhé."
+    },
+    {
+      "phrase": "pv-moi-ra-truong-5"
+    },
+    {
+      "en": "That's the right attitude.",
+      "vi": "Thái độ như thế là đúng."
+    }
+  ]
+}

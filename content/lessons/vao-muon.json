@@ -1,0 +1,136 @@
+{
+  "id": "vao-muon",
+  "order": 120,
+  "level": 1,
+  "group": "hoc",
+  "name": "Xin vào lớp muộn",
+  "place": "Lớp đã bắt đầu học",
+  "who": "Giáo viên",
+  "phrases": [
+    {
+      "id": "sorry-late",
+      "cue": "Xin lỗi vì đến muộn.",
+      "en": "*Sor*ry I'm *late*.",
+      "vi": "Em xin lỗi vì đến muộn.",
+      "bad": "Sorry I late.",
+      "tip": "“Late” là tính từ nên cần “I’m”.",
+      "word": {
+        "en": "late",
+        "ipa": "/leɪt/",
+        "vi": "muộn, trễ"
+      }
+    },
+    {
+      "id": "come-in",
+      "cue": "Đứng ở cửa, xin phép vào lớp.",
+      "en": "May I come *in*?",
+      "vi": "Em vào lớp được không ạ?",
+      "bad": "Can I enter in the class?",
+      "tip": "“May I” trang trọng hơn “Can I”, hợp khi nói với giáo viên.",
+      "word": {
+        "en": "come in",
+        "ipa": "/kʌm ɪn/",
+        "vi": "đi vào"
+      }
+    },
+    {
+      "id": "missed-bus",
+      "cue": "Giải thích: bạn bị lỡ xe buýt.",
+      "en": "I *missed* the *bus*.",
+      "vi": "Em bị lỡ xe buýt ạ.",
+      "bad": "I was miss the bus.",
+      "tip": "“Missed” đọc là /mɪst/, một âm tiết, có âm “t” ở cuối.",
+      "word": {
+        "en": "bus",
+        "ipa": "/bʌs/",
+        "vi": "xe buýt"
+      }
+    },
+    {
+      "id": "wont-happen",
+      "cue": "Hứa không để xảy ra nữa.",
+      "en": "It *won't* happen a*gain*.",
+      "vi": "Em sẽ không để chuyện này xảy ra nữa.",
+      "bad": "It will not repeat again.",
+      "tip": "“Won’t” là “will not” nói gọn, đọc là /woʊnt/, khác “want”.",
+      "word": {
+        "en": "won't",
+        "ipa": "/woʊnt/",
+        "vi": "sẽ không"
+      }
+    },
+    {
+      "id": "what-miss",
+      "cue": "Hỏi bạn đã bỏ lỡ phần nào.",
+      "en": "What did I *miss*?",
+      "vi": "Em bỏ lỡ phần nào rồi ạ?",
+      "bad": "What I missed?",
+      "tip": "Đã có “did” thì “miss” trở về nguyên mẫu.",
+      "word": {
+        "en": "miss",
+        "ipa": "/mɪs/",
+        "vi": "bỏ lỡ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "sorry-late"
+    },
+    {
+      "en": "Class started ten minutes ago. What happened?",
+      "vi": "Lớp bắt đầu 10 phút rồi. Có chuyện gì vậy?"
+    },
+    {
+      "phrase": "missed-bus"
+    },
+    {
+      "en": "I see. Please be on time next week.",
+      "vi": "Cô hiểu rồi. Tuần sau em đến đúng giờ nhé."
+    },
+    {
+      "phrase": "wont-happen"
+    },
+    {
+      "en": "Good. Sit down, please.",
+      "vi": "Tốt. Em ngồi đi."
+    },
+    {
+      "phrase": "what-miss"
+    },
+    {
+      "en": "We read page twelve.",
+      "vi": "Cả lớp đã đọc trang 12."
+    }
+  ],
+  "talk2": [
+    {
+      "phrase": "come-in"
+    },
+    {
+      "en": "Yes. You're late today.",
+      "vi": "Được. Hôm nay em đến muộn đấy."
+    },
+    {
+      "phrase": "missed-bus"
+    },
+    {
+      "en": "Again? That's the second time.",
+      "vi": "Lại nữa à? Lần thứ hai rồi đấy."
+    },
+    {
+      "phrase": "wont-happen"
+    },
+    {
+      "en": "All right. Find a seat, please.",
+      "vi": "Được rồi. Em tìm chỗ ngồi đi."
+    },
+    {
+      "phrase": "what-miss"
+    },
+    {
+      "en": "Only the homework. It's on the board.",
+      "vi": "Chỉ có bài tập về nhà. Ở trên bảng ấy."
+    }
+  ]
+}

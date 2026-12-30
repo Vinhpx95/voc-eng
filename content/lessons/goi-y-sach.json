@@ -1,0 +1,151 @@
+{
+  "id": "goi-y-sach",
+  "order": 344,
+  "level": 3,
+  "group": "chung",
+  "name": "Giới thiệu sách hay",
+  "place": "Trong hiệu sách",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "cant-put-down",
+      "cue": "Nói cuốn này hay đến mức không dứt ra được.",
+      "en": "I couldn't put it *down*.",
+      "vi": "Mình đọc không dứt ra được.",
+      "bad": "I couldn't put down it.",
+      "tip": "“It” luôn đứng giữa: “put it down”.",
+      "word": {
+        "en": "put down",
+        "ipa": "/pʊt ˈdaʊn/",
+        "vi": "đặt xuống"
+      }
+    },
+    {
+      "id": "based-on",
+      "cue": "Nói truyện dựa trên một câu chuyện có thật.",
+      "en": "It's based on a *true* *sto*ry.",
+      "vi": "Truyện dựa trên một câu chuyện có thật.",
+      "bad": "It bases on a true story.",
+      "tip": "Truyện “được dựa trên” chuyện thật nên dùng bị động: “is based on”.",
+      "word": {
+        "en": "based on",
+        "ipa": "/ˈbeɪst ɑːn/",
+        "vi": "dựa trên"
+      }
+    },
+    {
+      "id": "main-character",
+      "cue": "Kể nhân vật chính là một cô gái bỏ học để đi thuyền buồm.",
+      "en": "The *main* character is a girl who *quits* school to go *sail*ing.",
+      "vi": "Nhân vật chính là một cô gái bỏ học để đi thuyền buồm.",
+      "bad": "The main character is a girl quits school to go sailing.",
+      "tip": "Thêm thông tin về người thì cần “who”.",
+      "word": {
+        "en": "character",
+        "ipa": "/ˈkerəktɚ/",
+        "vi": "nhân vật"
+      }
+    },
+    {
+      "id": "wont-spoil",
+      "cue": "Nói bạn sẽ không kể trước đoạn kết.",
+      "en": "I won't *spoil* the *end*ing.",
+      "vi": "Mình không kể trước đoạn kết đâu.",
+      "bad": "I won't say the ending before.",
+      "tip": "“Spoil” là làm lộ nội dung, làm mất hay.",
+      "word": {
+        "en": "spoil",
+        "ipa": "/spɔɪl/",
+        "vi": "làm lộ, làm hỏng"
+      }
+    },
+    {
+      "id": "into-that-kind",
+      "cue": "Hỏi bạn ấy có thích thể loại đó không.",
+      "en": "Are you *in*to that kind of thing?",
+      "vi": "Bạn có thích thể loại đó không?",
+      "bad": "Do you into that kind of thing?",
+      "tip": "“Be into” + thứ gì: thích, mê. Rất đời thường.",
+      "word": {
+        "en": "into",
+        "ipa": "/ˈɪntuː/",
+        "vi": "thích, mê"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I need something to read. Is this one good?",
+      "vi": "Mình cần cuốn gì để đọc. Cuốn này hay không?"
+    },
+    {
+      "phrase": "cant-put-down"
+    },
+    {
+      "en": "Wow! Who is it about?",
+      "vi": "Ồ! Truyện kể về ai?"
+    },
+    {
+      "phrase": "main-character"
+    },
+    {
+      "en": "That sounds like a movie, not real life!",
+      "vi": "Nghe như phim chứ chẳng giống đời thật!"
+    },
+    {
+      "phrase": "based-on"
+    },
+    {
+      "en": "Really? Does she come home at the end?",
+      "vi": "Thật à? Cuối cùng cô ấy có về không?"
+    },
+    {
+      "phrase": "wont-spoil"
+    },
+    {
+      "en": "OK, OK. I'll buy it!",
+      "vi": "Rồi, rồi. Mình mua!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Look, a new book about the sea.",
+      "vi": "Nhìn này, sách mới viết về biển."
+    },
+    {
+      "phrase": "into-that-kind"
+    },
+    {
+      "en": "Yes, I love adventures. Have you read it?",
+      "vi": "Có, mình mê phiêu lưu lắm. Bạn đọc chưa?"
+    },
+    {
+      "phrase": "cant-put-down"
+    },
+    {
+      "en": "Is it a real story?",
+      "vi": "Chuyện có thật à?"
+    },
+    {
+      "phrase": "based-on"
+    },
+    {
+      "en": "So tell me who's in it!",
+      "vi": "Kể xem truyện có ai đi!"
+    },
+    {
+      "phrase": "main-character"
+    },
+    {
+      "en": "And what happens to her?",
+      "vi": "Rồi cô ấy ra sao?"
+    },
+    {
+      "phrase": "wont-spoil"
+    },
+    {
+      "en": "That's not fair!",
+      "vi": "Không công bằng nhé!"
+    }
+  ]
+}

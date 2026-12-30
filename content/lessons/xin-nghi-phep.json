@@ -1,0 +1,158 @@
+{
+  "id": "xin-nghi-phep",
+  "order": 205,
+  "level": 2,
+  "group": "lam",
+  "name": "Xin nghỉ phép",
+  "place": "Phòng làm việc của sếp",
+  "who": "Sếp",
+  "phrases": [
+    {
+      "id": "day-off",
+      "cue": "Xin nghỉ thứ Sáu.",
+      "en": "Can I take *Fri*day *off*?",
+      "vi": "Em xin nghỉ thứ Sáu được không ạ?",
+      "bad": "Can I off Friday?",
+      "tip": "“Off” không phải động từ. Nghỉ một ngày là “take a day off”.",
+      "word": {
+        "en": "off",
+        "ipa": "/ɔːf/",
+        "vi": "nghỉ, không làm việc"
+      }
+    },
+    {
+      "id": "family-wedding",
+      "cue": "Nói lý do: nhà bạn có đám cưới.",
+      "en": "I have a family *wed*ding.",
+      "vi": "Nhà em có đám cưới ạ.",
+      "bad": "My family have wedding.",
+      "tip": "“Wedding” đếm được nên cần “a” ở trước cả cụm.",
+      "word": {
+        "en": "wedding",
+        "ipa": "/ˈwedɪŋ/",
+        "vi": "đám cưới"
+      }
+    },
+    {
+      "id": "finish-before",
+      "cue": "Hứa làm xong việc trước khi nghỉ.",
+      "en": "I'll *fin*ish my work be*fore* I *go*.",
+      "vi": "Em sẽ làm xong việc trước khi nghỉ.",
+      "bad": "I'll finish my work before I will go.",
+      "tip": "Nói việc sắp tới thì sau “before” dùng hiện tại đơn, không dùng “will”.",
+      "word": {
+        "en": "before",
+        "ipa": "/bɪˈfɔːr/",
+        "vi": "trước khi"
+      }
+    },
+    {
+      "id": "mai-cover",
+      "cue": "Nói Mai có thể làm thay bạn.",
+      "en": "*Mai* can *cov*er for me.",
+      "vi": "Mai có thể làm thay em ạ.",
+      "bad": "Mai can work instead me.",
+      "tip": "“Cover for” + người: làm thay khi người đó vắng mặt.",
+      "word": {
+        "en": "cover",
+        "ipa": "/ˈkʌvɚ/",
+        "vi": "làm thay"
+      }
+    },
+    {
+      "id": "back-monday",
+      "cue": "Nói thứ Hai bạn đi làm lại.",
+      "en": "I'll be *back* on *Mon*day.",
+      "vi": "Thứ Hai em đi làm lại ạ.",
+      "bad": "I'll back on Monday.",
+      "tip": "“Back” ở đây không phải động từ nên cần “be”.",
+      "word": {
+        "en": "back",
+        "ipa": "/bæk/",
+        "vi": "trở lại"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi. Do you need something?",
+      "vi": "Chào em. Em cần gì à?"
+    },
+    {
+      "phrase": "day-off"
+    },
+    {
+      "en": "This Friday? Is there something special?",
+      "vi": "Thứ Sáu này à? Có dịp gì đặc biệt không?"
+    },
+    {
+      "phrase": "family-wedding"
+    },
+    {
+      "en": "How nice! But what about your report?",
+      "vi": "Vui quá! Nhưng còn bản báo cáo của em?"
+    },
+    {
+      "phrase": "finish-before"
+    },
+    {
+      "en": "Good. And who can answer the phones?",
+      "vi": "Tốt. Thế ai trực điện thoại được?"
+    },
+    {
+      "phrase": "mai-cover"
+    },
+    {
+      "en": "Great. When will you be back?",
+      "vi": "Được. Khi nào em đi làm lại?"
+    },
+    {
+      "phrase": "back-monday"
+    },
+    {
+      "en": "OK. Enjoy the wedding!",
+      "vi": "Được rồi. Chúc em đi đám cưới vui!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Come in. What can I do for you?",
+      "vi": "Mời em vào. Em cần gì nào?"
+    },
+    {
+      "phrase": "day-off"
+    },
+    {
+      "en": "Friday is a busy day. Why do you need it?",
+      "vi": "Thứ Sáu nhiều việc lắm. Sao em cần nghỉ?"
+    },
+    {
+      "phrase": "family-wedding"
+    },
+    {
+      "en": "I see. Can someone help your customers that day?",
+      "vi": "Anh hiểu. Hôm đó có ai lo cho khách của em không?"
+    },
+    {
+      "phrase": "mai-cover"
+    },
+    {
+      "en": "All right. Is the price list ready?",
+      "vi": "Được. Bảng giá xong chưa?"
+    },
+    {
+      "phrase": "finish-before"
+    },
+    {
+      "en": "Good. Will you be here on Saturday?",
+      "vi": "Tốt. Thứ Bảy em có đi làm không?"
+    },
+    {
+      "phrase": "back-monday"
+    },
+    {
+      "en": "Fine. Have a good time!",
+      "vi": "Được. Chúc em đi vui nhé!"
+    }
+  ]
+}

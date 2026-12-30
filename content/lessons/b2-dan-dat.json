@@ -1,0 +1,145 @@
+{
+  "id": "b2-dan-dat",
+  "order": 418,
+  "level": 4,
+  "group": "hoc",
+  "name": "Dẫn dắt thảo luận nhóm",
+  "place": "Giờ thảo luận trên lớp",
+  "who": "Thành viên trong nhóm",
+  "free": "Bạn dẫn dắt nhóm bốn người bàn “Nên có robot trong lớp học không?”. Nói phần mở đầu một phút: đặt vấn đề, luật chơi, câu hỏi đầu tiên.",
+  "phrases": [
+    {
+      "id": "b2-dan-dat-1",
+      "cue": "Mở đầu: đề nghị lần lượt mỗi người nêu một ý.",
+      "en": "Let's go a*round* and each share *one* idea.",
+      "vi": "Lần lượt mỗi người chia sẻ một ý nhé.",
+      "bad": "Let's go around and each people share one idea.",
+      "tip": "“Each” đứng một mình là mỗi người. Không nói “each people”.",
+      "word": {
+        "en": "go around",
+        "ipa": "/ɡoʊ əˈraʊnd/",
+        "vi": "lần lượt từng người"
+      }
+    },
+    {
+      "id": "b2-dan-dat-2",
+      "cue": "Mời Hoa, người chưa nói gì, cho ý kiến.",
+      "en": "*Ho*a, what's *your* take?",
+      "vi": "Hoa ơi, ý bạn thế nào?",
+      "bad": "Hoa, how is your take?",
+      "tip": "“Your take” là cách nhìn của bạn. “Take” ở đây là danh từ và hỏi bằng “what”, không bằng “how”.",
+      "word": {
+        "en": "take",
+        "ipa": "/teɪk/",
+        "vi": "cách nhìn, ý kiến"
+      }
+    },
+    {
+      "id": "b2-dan-dat-3",
+      "cue": "Có người lạc đề: đề nghị để chuyện đó đến cuối buổi.",
+      "en": "Let's *save* that for the *end*.",
+      "vi": "Chuyện đó để đến cuối buổi nhé.",
+      "bad": "Let's save that for in the end.",
+      "tip": "“Save … for” là để dành đến lúc nào đó. Sau “for” là “the end”, không thêm “in”.",
+      "word": {
+        "en": "save for",
+        "ipa": "/ˈseɪv fɔːr/",
+        "vi": "để dành cho"
+      }
+    },
+    {
+      "id": "b2-dan-dat-4",
+      "cue": "Nối hai ý kiến: hai bạn đang nói cùng một điều.",
+      "en": "It *sounds* like you're both saying the *same* thing.",
+      "vi": "Nghe như hai bạn đang nói cùng một điều.",
+      "bad": "It sounds like you're both say the same thing.",
+      "tip": "“You’re … saying”: đừng bỏ -ing.",
+      "word": {
+        "en": "same",
+        "ipa": "/seɪm/",
+        "vi": "giống nhau"
+      }
+    },
+    {
+      "id": "b2-dan-dat-5",
+      "cue": "Tóm lại: điều cả nhóm thống nhất là gì.",
+      "en": "So what can we *all* a*gree* on?",
+      "vi": "Vậy cả nhóm thống nhất được điều gì?",
+      "bad": "So what we can all agree on?",
+      "tip": "Khi hỏi, “can” đứng trước “we”. “Agree on” + điều thống nhất.",
+      "word": {
+        "en": "agree on",
+        "ipa": "/əˈɡriː ɑːn/",
+        "vi": "thống nhất về"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "OK, everyone is here. How do we start?",
+      "vi": "Mọi người đến đủ rồi. Mình bắt đầu thế nào?"
+    },
+    {
+      "phrase": "b2-dan-dat-1"
+    },
+    {
+      "en": "I'll go first. Robots are fun. My brother has one that plays soccer!",
+      "vi": "Mình nói trước. Robot vui lắm. Em mình có con biết đá bóng!"
+    },
+    {
+      "phrase": "b2-dan-dat-3"
+    },
+    {
+      "en": "Sorry! OK, robots can help teachers.",
+      "vi": "Xin lỗi! Robot có thể giúp thầy cô."
+    },
+    {
+      "phrase": "b2-dan-dat-2"
+    },
+    {
+      "en": "Well, I think they can help students, too.",
+      "vi": "Ừm, mình nghĩ chúng cũng giúp được học sinh."
+    },
+    {
+      "phrase": "b2-dan-dat-4"
+    },
+    {
+      "en": "Yes, robots should help, not teach.",
+      "vi": "Đúng, robot nên hỗ trợ, không nên dạy."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I say robots are too expensive. Schools need books!",
+      "vi": "Mình thấy robot đắt quá. Trường cần sách hơn!"
+    },
+    {
+      "phrase": "b2-dan-dat-2"
+    },
+    {
+      "en": "I agree. We should spend money on books first.",
+      "vi": "Mình đồng ý. Nên chi tiền mua sách trước."
+    },
+    {
+      "phrase": "b2-dan-dat-4"
+    },
+    {
+      "en": "That's true! And did you see the soccer game last night?",
+      "vi": "Đúng thật! Mà tối qua các bạn có xem bóng đá không?"
+    },
+    {
+      "phrase": "b2-dan-dat-3"
+    },
+    {
+      "en": "Oops, sorry. We only have two minutes left.",
+      "vi": "Ôi, xin lỗi. Chỉ còn hai phút thôi."
+    },
+    {
+      "phrase": "b2-dan-dat-5"
+    },
+    {
+      "en": "Books first, robots later!",
+      "vi": "Sách trước, robot sau!"
+    }
+  ]
+}

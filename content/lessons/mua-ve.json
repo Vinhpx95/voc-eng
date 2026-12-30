@@ -1,0 +1,158 @@
+{
+  "id": "mua-ve",
+  "order": 219,
+  "level": 2,
+  "group": "chung",
+  "name": "Mua vé tàu",
+  "place": "Quầy vé ở nhà ga",
+  "who": "Người bán vé",
+  "phrases": [
+    {
+      "id": "ticket-to-hue",
+      "cue": "Mua một vé đi Huế.",
+      "en": "A *tick*et to *Hue*, please.",
+      "vi": "Cho tôi một vé đi Huế.",
+      "bad": "One ticket go Hue, please.",
+      "tip": "“A ticket to” + nơi đến.",
+      "word": {
+        "en": "ticket",
+        "ipa": "/ˈtɪkɪt/",
+        "vi": "vé"
+      }
+    },
+    {
+      "id": "round-trip",
+      "cue": "Nói bạn muốn vé khứ hồi.",
+      "en": "*Round* *trip*, please.",
+      "vi": "Cho tôi vé khứ hồi.",
+      "bad": "Go and come back, please.",
+      "tip": "Vé một chiều là “one way”. Người Anh gọi vé khứ hồi là “return”.",
+      "word": {
+        "en": "round trip",
+        "ipa": "/ˌraʊnd ˈtrɪp/",
+        "vi": "khứ hồi"
+      }
+    },
+    {
+      "id": "next-train",
+      "cue": "Hỏi mấy giờ chuyến tiếp theo chạy.",
+      "en": "When does the *next* train *leave*?",
+      "vi": "Mấy giờ chuyến tiếp theo chạy?",
+      "bad": "When the next train leave?",
+      "tip": "“Leave” là rời ga. Đến nơi là “arrive”.",
+      "word": {
+        "en": "train",
+        "ipa": "/treɪn/",
+        "vi": "tàu hỏa"
+      }
+    },
+    {
+      "id": "change-trains",
+      "cue": "Hỏi có phải đổi tàu không.",
+      "en": "Do I have to *change* *trains*?",
+      "vi": "Tôi có phải đổi tàu không?",
+      "bad": "Do I must change trains?",
+      "tip": "Hỏi “có phải … không” thì dùng “Do I have to…?”.",
+      "word": {
+        "en": "change",
+        "ipa": "/tʃeɪndʒ/",
+        "vi": "đổi"
+      }
+    },
+    {
+      "id": "which-platform",
+      "cue": "Hỏi tàu chạy từ sân ga nào.",
+      "en": "Which *plat*form does it *leave* from?",
+      "vi": "Tàu chạy từ sân ga nào?",
+      "bad": "Which platform it leaves?",
+      "tip": "Đừng quên “from” ở cuối.",
+      "word": {
+        "en": "platform",
+        "ipa": "/ˈplætfɔːrm/",
+        "vi": "sân ga"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hello. Where to?",
+      "vi": "Xin chào. Đi đâu ạ?"
+    },
+    {
+      "phrase": "ticket-to-hue"
+    },
+    {
+      "en": "One way or round trip?",
+      "vi": "Một chiều hay khứ hồi ạ?"
+    },
+    {
+      "phrase": "round-trip"
+    },
+    {
+      "en": "That's forty dollars.",
+      "vi": "40 đô ạ."
+    },
+    {
+      "phrase": "next-train"
+    },
+    {
+      "en": "At ten fifteen.",
+      "vi": "10 giờ 15 ạ."
+    },
+    {
+      "phrase": "which-platform"
+    },
+    {
+      "en": "Platform two.",
+      "vi": "Sân ga số 2."
+    },
+    {
+      "phrase": "change-trains"
+    },
+    {
+      "en": "No, it goes straight to Hue.",
+      "vi": "Không ạ, tàu chạy thẳng đến Huế."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Can I help you?",
+      "vi": "Tôi giúp gì được ạ?"
+    },
+    {
+      "phrase": "ticket-to-hue"
+    },
+    {
+      "en": "There are three trains today.",
+      "vi": "Hôm nay có ba chuyến ạ."
+    },
+    {
+      "phrase": "next-train"
+    },
+    {
+      "en": "In twenty minutes.",
+      "vi": "20 phút nữa ạ."
+    },
+    {
+      "phrase": "change-trains"
+    },
+    {
+      "en": "Yes, once, in Da Nang. Is it a one-way ticket?",
+      "vi": "Có, một lần, ở Đà Nẵng. Vé một chiều phải không ạ?"
+    },
+    {
+      "phrase": "round-trip"
+    },
+    {
+      "en": "OK. Here are your tickets.",
+      "vi": "Vâng. Vé của quý khách đây."
+    },
+    {
+      "phrase": "which-platform"
+    },
+    {
+      "en": "Platform five. It's over there.",
+      "vi": "Sân ga số 5, ở đằng kia ạ."
+    }
+  ]
+}

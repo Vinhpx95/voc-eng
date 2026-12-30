@@ -1,0 +1,144 @@
+{
+  "id": "khieu-nai-online",
+  "order": 336,
+  "level": 3,
+  "group": "chung",
+  "name": "Khiếu nại đơn hàng trên mạng",
+  "place": "Gọi tổng đài cửa hàng trên mạng",
+  "who": "Nhân viên tổng đài",
+  "phrases": [
+    {
+      "id": "order-hasnt",
+      "cue": "Nói đơn hàng của bạn vẫn chưa đến.",
+      "en": "My order still hasn't ar*rived*.",
+      "vi": "Đơn hàng của tôi vẫn chưa đến.",
+      "bad": "My order still didn't arrived yet.",
+      "tip": "Đến giờ vẫn chưa xảy ra: “still hasn’t” + quá khứ phân từ.",
+      "word": {
+        "en": "arrive",
+        "ipa": "/əˈraɪv/",
+        "vi": "đến nơi"
+      }
+    },
+    {
+      "id": "was-supposed",
+      "cue": "Nói đáng lẽ hàng phải đến từ thứ Hai.",
+      "en": "It was sup*posed* to come on *Mon*day.",
+      "vi": "Đáng lẽ thứ Hai hàng phải đến rồi.",
+      "bad": "It supposed to come on Monday.",
+      "tip": "“Was supposed to” là đáng lẽ phải. Đừng bỏ “was”.",
+      "word": {
+        "en": "supposed",
+        "ipa": "/səˈpoʊzd/",
+        "vi": "đáng lẽ, được cho là"
+      }
+    },
+    {
+      "id": "tracking-says",
+      "cue": "Nói trang theo dõi báo là đã giao.",
+      "en": "The *track*ing says it was de*liv*ered.",
+      "vi": "Trang theo dõi báo là đã giao rồi.",
+      "bad": "The tracking says it is delivered yesterday.",
+      "tip": "Hàng “được giao” là bị động: “was delivered”.",
+      "word": {
+        "en": "tracking",
+        "ipa": "/ˈtrækɪŋ/",
+        "vi": "theo dõi đơn"
+      }
+    },
+    {
+      "id": "like-refund",
+      "cue": "Nói nếu vậy thì bạn muốn được hoàn tiền.",
+      "en": "In that *case*, I'd like a *re*fund.",
+      "vi": "Vậy thì tôi muốn được hoàn tiền.",
+      "bad": "In that case, I like refund.",
+      "tip": "“In that case” là nếu vậy thì. “Refund” đếm được nên có “a”.",
+      "word": {
+        "en": "refund",
+        "ipa": "/ˈriːfʌnd/",
+        "vi": "khoản hoàn tiền"
+      }
+    },
+    {
+      "id": "confirm-by-email",
+      "cue": "Nhờ họ xác nhận qua email.",
+      "en": "Could you con*firm* that by *e*mail?",
+      "vi": "Xác nhận qua email giúp tôi được không ạ?",
+      "bad": "Could you confirm me that by email?",
+      "tip": "“Confirm” + điều cần xác nhận, không nói “confirm me that”.",
+      "word": {
+        "en": "confirm",
+        "ipa": "/kənˈfɝːm/",
+        "vi": "xác nhận"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Thank you for calling. How can I help you?",
+      "vi": "Cảm ơn quý khách đã gọi. Tôi giúp gì được ạ?"
+    },
+    {
+      "phrase": "order-hasnt"
+    },
+    {
+      "en": "I'm sorry about that. When did you expect it?",
+      "vi": "Tôi rất tiếc. Quý khách dự kiến nhận khi nào ạ?"
+    },
+    {
+      "phrase": "was-supposed"
+    },
+    {
+      "en": "I see. It looks like the package is lost, and we have no more of that item.",
+      "vi": "Tôi hiểu. Có vẻ gói hàng bị thất lạc, mà món đó cũng hết rồi ạ."
+    },
+    {
+      "phrase": "like-refund"
+    },
+    {
+      "en": "Of course. You will get the money in three days.",
+      "vi": "Tất nhiên ạ. Ba ngày nữa quý khách sẽ nhận được tiền."
+    },
+    {
+      "phrase": "confirm-by-email"
+    },
+    {
+      "en": "Yes, I'll send it right away.",
+      "vi": "Vâng, tôi gửi ngay ạ."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hello, customer service.",
+      "vi": "Chăm sóc khách hàng xin nghe."
+    },
+    {
+      "phrase": "order-hasnt"
+    },
+    {
+      "en": "Let me look. Did you check the website?",
+      "vi": "Để tôi xem. Quý khách đã xem trên trang web chưa ạ?"
+    },
+    {
+      "phrase": "tracking-says"
+    },
+    {
+      "en": "That's strange. Our driver left it at the wrong house. We can send a new one next month.",
+      "vi": "Lạ thật. Tài xế để nhầm nhà rồi ạ. Tháng sau chúng tôi mới gửi được cái mới."
+    },
+    {
+      "phrase": "like-refund"
+    },
+    {
+      "en": "No problem. I've just done it.",
+      "vi": "Vâng ạ. Tôi vừa làm xong."
+    },
+    {
+      "phrase": "confirm-by-email"
+    },
+    {
+      "en": "Certainly.",
+      "vi": "Vâng ạ."
+    }
+  ]
+}

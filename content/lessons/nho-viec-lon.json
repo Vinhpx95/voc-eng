@@ -1,0 +1,147 @@
+{
+  "id": "nho-viec-lon",
+  "order": 310,
+  "level": 3,
+  "group": "chung",
+  "name": "Nhờ một việc lớn",
+  "place": "Gọi cho bạn trước chuyến đi",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "do-a-favor",
+      "cue": "Mở lời: nhờ bạn ấy giúp một việc.",
+      "en": "Could you do me a *fa*vor?",
+      "vi": "Bạn giúp mình một việc được không?",
+      "bad": "Could you make me a favor?",
+      "tip": "“Favor” đi với “do”, không đi với “make”.",
+      "word": {
+        "en": "favor",
+        "ipa": "/ˈfeɪvɚ/",
+        "vi": "việc giúp đỡ"
+      }
+    },
+    {
+      "id": "was-wondering",
+      "cue": "Hỏi khéo xem bạn ấy trông giúp con mèo được không.",
+      "en": "I was *won*dering if you could look after my *cat*.",
+      "vi": "Không biết bạn trông giúp con mèo của mình được không.",
+      "bad": "I was wondering could you look after my cat?",
+      "tip": "“I was wondering if…” rất lịch sự, hợp với việc lớn. Sau “if” không đảo ngữ.",
+      "word": {
+        "en": "look after",
+        "ipa": "/lʊk ˈæftɚ/",
+        "vi": "trông nom"
+      }
+    },
+    {
+      "id": "only-for-few",
+      "cue": "Nói chỉ mấy ngày thôi.",
+      "en": "It's only for a few *days*.",
+      "vi": "Chỉ mấy ngày thôi.",
+      "bad": "It's only few days.",
+      "tip": "“A few” là một vài. Bỏ “a” thì “few” nghĩa là rất ít.",
+      "word": {
+        "en": "few",
+        "ipa": "/fjuː/",
+        "vi": "một vài"
+      }
+    },
+    {
+      "id": "if-its-trouble",
+      "cue": "Nói nếu phiền quá thì thôi, không sao.",
+      "en": "If it's too much *trou*ble, don't *wor*ry.",
+      "vi": "Nếu phiền quá thì thôi, không sao đâu.",
+      "bad": "If it too much trouble, don't worry.",
+      "tip": "Đừng bỏ “is”: “if it’s”. Câu này mở đường cho người kia từ chối.",
+      "word": {
+        "en": "trouble",
+        "ipa": "/ˈtrʌbəl/",
+        "vi": "sự phiền phức"
+      }
+    },
+    {
+      "id": "owe-you",
+      "cue": "Cảm ơn: bạn nợ bạn ấy một lần.",
+      "en": "Thanks a *mil*lion. I *owe* you one.",
+      "vi": "Cảm ơn nhiều lắm. Mình nợ bạn lần này.",
+      "bad": "Thanks a million. I debt you one.",
+      "tip": "“I owe you one” là hứa sẽ giúp lại, dùng giữa bạn bè.",
+      "word": {
+        "en": "owe",
+        "ipa": "/oʊ/",
+        "vi": "nợ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "do-a-favor"
+    },
+    {
+      "en": "Sure, what is it?",
+      "vi": "Được chứ, việc gì thế?"
+    },
+    {
+      "phrase": "was-wondering"
+    },
+    {
+      "en": "Your cat? I've never had one. How long is it for?",
+      "vi": "Con mèo à? Mình chưa nuôi mèo bao giờ. Trong bao lâu?"
+    },
+    {
+      "phrase": "only-for-few"
+    },
+    {
+      "en": "Hmm, let me think.",
+      "vi": "Ừm, để mình nghĩ đã."
+    },
+    {
+      "phrase": "if-its-trouble"
+    },
+    {
+      "en": "No, no. It's fine. I'd love to!",
+      "vi": "Không, không. Được mà. Mình thích lắm!"
+    },
+    {
+      "phrase": "owe-you"
+    },
+    {
+      "en": "Just bring me something nice!",
+      "vi": "Mang quà về cho mình là được!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I heard you're going to Da Nang. Do you need anything?",
+      "vi": "Nghe nói bạn sắp đi Đà Nẵng. Bạn cần gì không?"
+    },
+    {
+      "phrase": "was-wondering"
+    },
+    {
+      "en": "Oh! Well, I'm quite busy this month.",
+      "vi": "Ồ! Ờ, tháng này mình khá bận."
+    },
+    {
+      "phrase": "if-its-trouble"
+    },
+    {
+      "en": "It's OK. How long will you be away?",
+      "vi": "Không sao. Bạn đi bao lâu?"
+    },
+    {
+      "phrase": "only-for-few"
+    },
+    {
+      "en": "Then it's no problem at all.",
+      "vi": "Thế thì không vấn đề gì."
+    },
+    {
+      "phrase": "owe-you"
+    },
+    {
+      "en": "Don't mention it.",
+      "vi": "Có gì đâu."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "thue-nha",
+  "order": 314,
+  "level": 3,
+  "group": "chung",
+  "name": "Đi xem nhà thuê",
+  "place": "Trong căn hộ cho thuê",
+  "who": "Chủ nhà",
+  "phrases": [
+    {
+      "id": "still-available",
+      "cue": "Hỏi căn hộ còn cho thuê không.",
+      "en": "Is the a*part*ment still a*vail*able?",
+      "vi": "Căn hộ còn cho thuê không ạ?",
+      "bad": "Does the apartment still available?",
+      "tip": "“Available” là tính từ nên đi với “be”.",
+      "word": {
+        "en": "available",
+        "ipa": "/əˈveɪləbəl/",
+        "vi": "còn trống, còn sẵn"
+      }
+    },
+    {
+      "id": "bills-included",
+      "cue": "Hỏi tiền thuê có gồm điện nước không.",
+      "en": "Does the *rent* include u*til*ities?",
+      "vi": "Tiền thuê có gồm điện nước không ạ?",
+      "bad": "Is the rent include utilities?",
+      "tip": "“Include” là động từ nên hỏi bằng “Does”. “Utilities” là điện, nước, gas nói chung.",
+      "word": {
+        "en": "rent",
+        "ipa": "/rent/",
+        "vi": "tiền thuê nhà"
+      }
+    },
+    {
+      "id": "how-much-deposit",
+      "cue": "Hỏi tiền cọc bao nhiêu.",
+      "en": "How much is the de*pos*it?",
+      "vi": "Tiền cọc bao nhiêu ạ?",
+      "bad": "How much the deposit?",
+      "tip": "Đừng bỏ “is”: “How much is the…?”. Số nhiều thì dùng “are”.",
+      "word": {
+        "en": "deposit",
+        "ipa": "/dɪˈpɑːzɪt/",
+        "vi": "tiền đặt cọc"
+      }
+    },
+    {
+      "id": "mind-if-pets",
+      "cue": "Hỏi nuôi thú cưng có được không.",
+      "en": "Are *pets* al*lowed*?",
+      "vi": "Có được nuôi thú cưng không ạ?",
+      "bad": "Do pets allow?",
+      "tip": "“Be allowed” là được phép. Thú cưng không tự cho phép.",
+      "word": {
+        "en": "allow",
+        "ipa": "/əˈlaʊ/",
+        "vi": "cho phép"
+      }
+    },
+    {
+      "id": "get-back-to-you",
+      "cue": "Nói chậm nhất thứ Sáu bạn sẽ trả lời.",
+      "en": "I'll get *back* to you by *Fri*day.",
+      "vi": "Chậm nhất thứ Sáu tôi trả lời ạ.",
+      "bad": "I'll reply back you until Friday.",
+      "tip": "“Get back to” + người: trả lời lại sau. “By Friday” là chậm nhất thứ Sáu, không dùng “until”.",
+      "word": {
+        "en": "get back to",
+        "ipa": "/ɡet ˈbæk tuː/",
+        "vi": "trả lời lại"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hello, I'm Mr. Lee. Please come in.",
+      "vi": "Xin chào, tôi là Lee. Mời vào."
+    },
+    {
+      "phrase": "still-available"
+    },
+    {
+      "en": "Yes, it is. It's four hundred dollars a month.",
+      "vi": "Còn. Giá 400 đô một tháng."
+    },
+    {
+      "phrase": "bills-included"
+    },
+    {
+      "en": "Water, yes. Electricity, no.",
+      "vi": "Nước thì có. Điện thì không."
+    },
+    {
+      "phrase": "how-much-deposit"
+    },
+    {
+      "en": "One month's rent.",
+      "vi": "Bằng một tháng tiền thuê."
+    },
+    {
+      "phrase": "mind-if-pets"
+    },
+    {
+      "en": "Small ones are fine. So, are you interested?",
+      "vi": "Loại nhỏ thì được. Vậy bạn có thích không?"
+    },
+    {
+      "phrase": "get-back-to-you"
+    },
+    {
+      "en": "Sounds good.",
+      "vi": "Được nhé."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Come in! This is the living room.",
+      "vi": "Mời vào! Đây là phòng khách."
+    },
+    {
+      "phrase": "mind-if-pets"
+    },
+    {
+      "en": "Sorry, no animals. But look at this big kitchen!",
+      "vi": "Xin lỗi, không được. Nhưng nhìn căn bếp rộng này!"
+    },
+    {
+      "phrase": "bills-included"
+    },
+    {
+      "en": "Yes, everything is in the price.",
+      "vi": "Có, giá gồm hết rồi."
+    },
+    {
+      "phrase": "how-much-deposit"
+    },
+    {
+      "en": "Two months' rent. I have three more visitors today.",
+      "vi": "Hai tháng tiền thuê. Hôm nay tôi còn ba người đến xem nữa."
+    },
+    {
+      "phrase": "get-back-to-you"
+    },
+    {
+      "en": "OK, but I can't promise it will still be available.",
+      "vi": "Được, nhưng tôi không hứa là đến lúc đó vẫn còn."
+    }
+  ]
+}

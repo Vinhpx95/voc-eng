@@ -1,0 +1,143 @@
+{
+  "id": "chao-hoi",
+  "order": 101,
+  "level": 1,
+  "group": "chung",
+  "name": "Chào hỏi và giới thiệu",
+  "place": "Ở một buổi gặp mặt",
+  "who": "Người mới quen",
+  "phrases": [
+    {
+      "id": "im-good",
+      "cue": "Người ta hỏi “How are you?”. Nói bạn ổn và hỏi lại.",
+      "en": "I'm *good*, thanks. And *you*?",
+      "vi": "Mình ổn, cảm ơn bạn. Còn bạn?",
+      "tip": "Hỏi lại “And you?” là phép lịch sự, đừng chỉ trả lời rồi im.",
+      "word": {
+        "en": "good",
+        "ipa": "/ɡʊd/",
+        "vi": "tốt, ổn"
+      }
+    },
+    {
+      "id": "my-name",
+      "cue": "Nói tên bạn là Linh.",
+      "en": "My *name* is *Linh*.",
+      "vi": "Tên mình là Linh.",
+      "bad": "My name Linh.",
+      "tip": "Tiếng Việt không cần “là” cũng hiểu, tiếng Anh luôn cần “is”.",
+      "word": {
+        "en": "name",
+        "ipa": "/neɪm/",
+        "vi": "tên"
+      }
+    },
+    {
+      "id": "your-name",
+      "cue": "Hỏi tên người kia.",
+      "en": "What's your *name*?",
+      "vi": "Bạn tên là gì?",
+      "bad": "What your name?",
+      "tip": "“What’s” là “What is” nói gọn. Đừng bỏ âm “s”.",
+      "word": {
+        "en": "what",
+        "ipa": "/wʌt/",
+        "vi": "cái gì, gì"
+      }
+    },
+    {
+      "id": "where-from",
+      "cue": "Hỏi người kia đến từ đâu.",
+      "en": "Where are you *from*?",
+      "vi": "Bạn đến từ đâu?",
+      "bad": "Where you from?",
+      "tip": "Cần “are” trước “you” khi hỏi.",
+      "word": {
+        "en": "from",
+        "ipa": "/frʌm/",
+        "vi": "từ, đến từ"
+      }
+    },
+    {
+      "id": "im-from",
+      "cue": "Nói bạn đến từ Đà Nẵng, Việt Nam.",
+      "en": "I'm from Da *Nang*, in Viet*nam*.",
+      "vi": "Mình đến từ Đà Nẵng, Việt Nam.",
+      "bad": "I'm come from Da Nang.",
+      "tip": "Nói “I’m from” hoặc “I come from”, không ghép cả hai.",
+      "word": {
+        "en": "Vietnam",
+        "ipa": "/ˌviːetˈnɑːm/",
+        "vi": "Việt Nam"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi! How are you?",
+      "vi": "Chào bạn! Bạn khỏe không?"
+    },
+    {
+      "phrase": "im-good"
+    },
+    {
+      "en": "I'm great! I'm Tom. What's your name?",
+      "vi": "Mình rất khỏe! Mình là Tom. Bạn tên gì?"
+    },
+    {
+      "phrase": "my-name"
+    },
+    {
+      "en": "Nice to meet you, Linh. Where are you from?",
+      "vi": "Rất vui được gặp bạn, Linh. Bạn đến từ đâu?"
+    },
+    {
+      "phrase": "im-from"
+    },
+    {
+      "en": "Oh, nice! I love the beach there.",
+      "vi": "Ồ, hay quá! Mình thích bãi biển ở đó."
+    },
+    {
+      "phrase": "where-from"
+    },
+    {
+      "en": "I'm from Canada.",
+      "vi": "Mình đến từ Canada."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hello! I don't think we've met.",
+      "vi": "Xin chào! Hình như mình chưa gặp nhau."
+    },
+    {
+      "phrase": "my-name"
+    },
+    {
+      "en": "Nice to meet you, Linh.",
+      "vi": "Rất vui được gặp bạn, Linh."
+    },
+    {
+      "phrase": "your-name"
+    },
+    {
+      "en": "I'm Anna. I'm from Australia. How about you?",
+      "vi": "Mình là Anna. Mình đến từ Úc. Còn bạn?"
+    },
+    {
+      "phrase": "im-from"
+    },
+    {
+      "en": "Great! How are you today?",
+      "vi": "Hay quá! Hôm nay bạn thế nào?"
+    },
+    {
+      "phrase": "im-good"
+    },
+    {
+      "en": "I'm good too.",
+      "vi": "Mình cũng ổn."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-preview/
+.astro/
+.wrangler/
+.env*
+src/generated/
+tai-lieu/
+# File soát nội bộ, tạo lại bằng scripts/export-review.py
+soat/
+__pycache__/

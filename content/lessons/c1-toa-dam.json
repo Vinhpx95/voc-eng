@@ -1,0 +1,145 @@
+{
+  "id": "c1-toa-dam",
+  "order": 514,
+  "level": 5,
+  "group": "hoc",
+  "name": "Tham gia tọa đàm",
+  "place": "Tọa đàm về công nghệ trong lớp học",
+  "who": "Người dẫn tọa đàm",
+  "free": "Bạn ngồi trong một buổi tọa đàm, mọi người đều nói nên bỏ hết bài tập về nhà. Nói một phút để xin vào lời, đưa ra một góc nhìn khác và kéo cuộc bàn luận về đúng câu hỏi.",
+  "phrases": [
+    {
+      "id": "c1-toa-dam-1",
+      "cue": "Nối lời: bạn muốn phát triển thêm ý người vừa nói.",
+      "en": "I'd like to *build* on what the last speaker *said*.",
+      "vi": "Tôi muốn phát triển thêm ý của người vừa nói.",
+      "bad": "I'd like to build what the last speaker said.",
+      "tip": "“Build on” là phát triển từ một ý có sẵn, thiếu “on” thì thành xây nên. Câu này nối lời mà vẫn ghi công người trước.",
+      "word": {
+        "en": "build on",
+        "ipa": "/ˈbɪld ɑːn/",
+        "vi": "phát triển thêm từ"
+      }
+    },
+    {
+      "id": "c1-toa-dam-2",
+      "cue": "Xin chen vào: vấn đề này còn một mặt khác.",
+      "en": "If I could just jump *in* here, there's an*oth*er side to this.",
+      "vi": "Cho tôi xin chen vào một chút, vấn đề này còn một mặt khác.",
+      "bad": "If I could just jump here, there's another side to this.",
+      "tip": "“Jump in” là chen lời, thiếu “in” thì thành nhảy. Mở bằng “If I could just” cho lịch sự khi ngắt lời.",
+      "word": {
+        "en": "jump in",
+        "ipa": "/dʒʌmp ˈɪn/",
+        "vi": "chen vào nói"
+      }
+    },
+    {
+      "id": "c1-toa-dam-3",
+      "cue": "Phản biện nhẹ: không phải ai cũng có máy tính xách tay.",
+      "en": "I'd push *back* on that a little. Not *every*one has a laptop.",
+      "vi": "Tôi xin phản biện ý đó một chút. Không phải ai cũng có máy tính xách tay.",
+      "bad": "I'd push back that a little. Not everyone has a laptop.",
+      "tip": "“Push back on” + ý kiến, không bỏ “on”. “A little” giữ cho lời phản biện thân thiện.",
+      "word": {
+        "en": "push back",
+        "ipa": "/pʊʃ ˈbæk/",
+        "vi": "phản biện"
+      }
+    },
+    {
+      "id": "c1-toa-dam-4",
+      "cue": "Gỡ rối: thật ra mọi người đang nói về hai chuyện khác nhau.",
+      "en": "I think we're *real*ly talking about two different *things* here.",
+      "vi": "Tôi nghĩ thật ra ta đang nói về hai chuyện khác nhau.",
+      "bad": "I think we're really talking two different things here.",
+      "tip": "“Talk about” + chủ đề, không bỏ “about”. Câu này gỡ tranh cãi mà không nói ai sai.",
+      "word": {
+        "en": "different",
+        "ipa": "/ˈdɪfrənt/",
+        "vi": "khác nhau"
+      }
+    },
+    {
+      "id": "c1-toa-dam-5",
+      "cue": "Đưa về câu hỏi chính: rốt cuộc là vấn đề lòng tin.",
+      "en": "To bring it back to the *ques*tion, it comes down to *trust*.",
+      "vi": "Quay lại câu hỏi, rốt cuộc là vấn đề lòng tin.",
+      "bad": "To bring it back to the question, it comes down trust.",
+      "tip": "“Come down to” là rốt cuộc nằm ở, không bỏ “to”. Dùng khi cuộc bàn luận đã đi xa chủ đề.",
+      "word": {
+        "en": "come down to",
+        "ipa": "/kʌm ˈdaʊn tə/",
+        "vi": "rốt cuộc là do"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "We've just heard that online classes give students more freedom. Who's next?",
+      "vi": "Chúng ta vừa nghe rằng lớp học trực tuyến cho sinh viên nhiều tự do hơn. Ai tiếp theo nào?"
+    },
+    {
+      "phrase": "c1-toa-dam-1"
+    },
+    {
+      "en": "Please do. She said anyone can study from home now.",
+      "vi": "Xin mời. Chị ấy nói giờ ai cũng học ở nhà được."
+    },
+    {
+      "phrase": "c1-toa-dam-3"
+    },
+    {
+      "en": "Fair point. But the talk was about freedom, not money.",
+      "vi": "Có lý. Nhưng bài nói bàn về tự do, không phải tiền bạc."
+    },
+    {
+      "phrase": "c1-toa-dam-4"
+    },
+    {
+      "en": "Yes, and we've drifted from today's question: should exams be online?",
+      "vi": "Đúng, mà ta đã đi hơi xa câu hỏi hôm nay: có nên thi trực tuyến không?"
+    },
+    {
+      "phrase": "c1-toa-dam-5"
+    },
+    {
+      "en": "Trust between teachers and students. That's a good place to end.",
+      "vi": "Lòng tin giữa thầy và trò. Kết ở đây là rất hay."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "So it seems we all agree. Computers make learning better.",
+      "vi": "Vậy có vẻ ai cũng đồng ý. Máy tính giúp việc học tốt hơn."
+    },
+    {
+      "phrase": "c1-toa-dam-2"
+    },
+    {
+      "en": "Go ahead. I thought it was good news for every student.",
+      "vi": "Mời bạn. Tôi cứ tưởng đó là tin tốt cho mọi sinh viên."
+    },
+    {
+      "phrase": "c1-toa-dam-3"
+    },
+    {
+      "en": "That's true, even today. But some say computers just help people cheat.",
+      "vi": "Đúng thế, kể cả bây giờ. Nhưng có người nói máy tính chỉ giúp người ta gian lận."
+    },
+    {
+      "phrase": "c1-toa-dam-4"
+    },
+    {
+      "en": "Yes, learning and cheating aren't the same. But we've drifted from our question: should we allow computers in class?",
+      "vi": "Đúng, học và gian lận không phải là một. Nhưng ta đã đi hơi xa câu hỏi chính: có nên cho dùng máy tính trong lớp không?"
+    },
+    {
+      "phrase": "c1-toa-dam-5"
+    },
+    {
+      "en": "So the rules depend on how much we trust our students. Thank you.",
+      "vi": "Vậy quy định phụ thuộc vào việc ta tin sinh viên đến đâu. Cảm ơn bạn."
+    }
+  ]
+}

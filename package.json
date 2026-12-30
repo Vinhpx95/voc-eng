@@ -1,0 +1,27 @@
+{
+  "name": "noi-tieng-anh",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run check:content && astro dev --port 4321",
+    "check:content": "node scripts/check-content.mjs",
+    "test": "npm run check:content && vitest run",
+    "types": "npm run check:content && astro check",
+    "build": "npm run check:content && astro build",
+    "build:preview": "npm run check:content && node scripts/build-preview.mjs",
+    "tai-lieu:pdf": "npm run check:content && node scripts/tai-lieu/pdf.mjs",
+    "tai-lieu:audio": "npm run check:content && python scripts/tai-lieu/audio.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "^6.0.1",
+    "@fontsource/be-vietnam-pro": "^6.0.1",
+    "astro": "^7.5.5",
+    "ts-fsrs": "^6.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

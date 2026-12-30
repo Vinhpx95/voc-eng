@@ -1,0 +1,145 @@
+{
+  "id": "b2-dam-phan",
+  "order": 402,
+  "level": 4,
+  "group": "lam",
+  "name": "Đàm phán hợp đồng",
+  "place": "Phòng họp với đối tác",
+  "who": "Đối tác",
+  "free": "Đối tác muốn giảm giá 20 phần trăm, bạn chỉ giảm được 10. Nói một phút để đề nghị một phương án đôi bên cùng có lợi.",
+  "phrases": [
+    {
+      "id": "b2-dam-phan-1",
+      "cue": "Nói bạn sẵn sàng linh hoạt về thời gian giao hàng.",
+      "en": "We're willing to be *flex*ible on de*liv*ery.",
+      "vi": "Chúng tôi sẵn sàng linh hoạt về thời gian giao hàng.",
+      "bad": "We're willing be flexible on delivery.",
+      "tip": "“Willing to” + động từ. Nêu chỗ mình nhượng được trước khi đòi hỏi.",
+      "word": {
+        "en": "flexible",
+        "ipa": "/ˈfleksəbəl/",
+        "vi": "linh hoạt"
+      }
+    },
+    {
+      "id": "b2-dam-phan-2",
+      "cue": "Nói đổi lại, bạn cần hợp đồng dài hơn.",
+      "en": "In re*turn*, we'd need a *long*er contract.",
+      "vi": "Đổi lại, chúng tôi cần hợp đồng dài hơn.",
+      "bad": "In return back, we'd need a contract longer.",
+      "tip": "“In return” là đổi lại. Tính từ đứng trước danh từ: “a longer contract”.",
+      "word": {
+        "en": "in return",
+        "ipa": "/ɪn rɪˈtɝːn/",
+        "vi": "đổi lại"
+      }
+    },
+    {
+      "id": "b2-dam-phan-3",
+      "cue": "Nói điểm đó thì không thương lượng được.",
+      "en": "I'm afraid *that* part isn't ne*go*tiable.",
+      "vi": "Tôi e là điểm đó không thương lượng được.",
+      "bad": "I'm afraid that part isn't negotiate.",
+      "tip": "“Negotiable” là tính từ. “Negotiate” là động từ.",
+      "word": {
+        "en": "negotiable",
+        "ipa": "/nəˈɡoʊʃəbəl/",
+        "vi": "thương lượng được"
+      }
+    },
+    {
+      "id": "b2-dam-phan-4",
+      "cue": "Hỏi cần có điều gì thì họ sẽ ký.",
+      "en": "What would it *take* for you to *sign*?",
+      "vi": "Cần có điều gì thì bên anh/chị sẽ ký?",
+      "bad": "What would it take for you sign?",
+      "tip": "“What would it take for you to…?”: đừng bỏ “to”.",
+      "word": {
+        "en": "sign",
+        "ipa": "/saɪn/",
+        "vi": "ký"
+      }
+    },
+    {
+      "id": "b2-dam-phan-5",
+      "cue": "Đề nghị ghi lại những gì đã thống nhất.",
+      "en": "Let's put what we've a*greed* on in *writ*ing.",
+      "vi": "Mình ghi lại những gì đã thống nhất nhé.",
+      "bad": "Let's put what we've agreed in write.",
+      "tip": "“Agree on” + điều thống nhất. “In writing” là bằng văn bản.",
+      "word": {
+        "en": "agree on",
+        "ipa": "/əˈɡriː ɑːn/",
+        "vi": "thống nhất về"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "We like your product, but we need the first boxes in June.",
+      "vi": "Chúng tôi thích sản phẩm, nhưng tháng 6 chúng tôi cần lô đầu tiên."
+    },
+    {
+      "phrase": "b2-dam-phan-1"
+    },
+    {
+      "en": "That's good to hear. What do you want from us?",
+      "vi": "Vậy thì tốt. Bên bạn muốn gì ở chúng tôi?"
+    },
+    {
+      "phrase": "b2-dam-phan-2"
+    },
+    {
+      "en": "Two years instead of one? We could do that. And could you lower the price, too?",
+      "vi": "Hai năm thay vì một à? Được. Thế giá có giảm thêm được không?"
+    },
+    {
+      "phrase": "b2-dam-phan-3"
+    },
+    {
+      "en": "Fair enough. I think we're close.",
+      "vi": "Cũng hợp lý. Tôi nghĩ mình sắp thống nhất được rồi."
+    },
+    {
+      "phrase": "b2-dam-phan-5"
+    },
+    {
+      "en": "Good idea. I'll ask my assistant to type it.",
+      "vi": "Ý hay. Để tôi nhờ trợ lý gõ lại."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "It's a good offer, but I'm not ready to say yes.",
+      "vi": "Đề nghị tốt đấy, nhưng tôi chưa sẵn sàng đồng ý."
+    },
+    {
+      "phrase": "b2-dam-phan-4"
+    },
+    {
+      "en": "Faster delivery, and a free trial.",
+      "vi": "Giao hàng nhanh hơn, và cho dùng thử miễn phí."
+    },
+    {
+      "phrase": "b2-dam-phan-1"
+    },
+    {
+      "en": "Great. And the free trial?",
+      "vi": "Tốt quá. Còn dùng thử miễn phí?"
+    },
+    {
+      "phrase": "b2-dam-phan-3"
+    },
+    {
+      "en": "OK, no trial. But we need your best people on this.",
+      "vi": "Được, bỏ dùng thử. Nhưng chúng tôi cần người giỏi nhất của bên bạn."
+    },
+    {
+      "phrase": "b2-dam-phan-2"
+    },
+    {
+      "en": "Three years, then. I can accept that.",
+      "vi": "Vậy ba năm. Tôi chấp nhận được."
+    }
+  ]
+}

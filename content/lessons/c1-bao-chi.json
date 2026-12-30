@@ -1,0 +1,145 @@
+{
+  "id": "c1-bao-chi",
+  "order": 513,
+  "level": 5,
+  "group": "lam",
+  "name": "Trả lời phóng viên",
+  "place": "Cuộc phỏng vấn về sản phẩm lỗi",
+  "who": "Phóng viên",
+  "free": "Báo đăng tin công ty bạn sắp đóng cửa, thật ra công ty đang chuyển văn phòng. Nói một phút trước phóng viên để đính chính mà không hứa hẹn hay nói hớ.",
+  "phrases": [
+    {
+      "id": "c1-bao-chi-1",
+      "cue": "Nói không thể đi vào chi tiết khi còn đang tìm hiểu.",
+      "en": "I can't go into *de*tail while we're still *look*ing into it.",
+      "vi": "Tôi không thể nói chi tiết khi chúng tôi còn đang tìm hiểu.",
+      "bad": "I can't go to detail while we're still looking into it.",
+      "tip": "“Go into detail” dùng “into”, không phải “to”. Nêu lý do thì nghe cởi mở hơn “No comment”.",
+      "word": {
+        "en": "go into detail",
+        "ipa": "/ˌɡoʊ ˌɪntə ˈdiːteɪl/",
+        "vi": "nói chi tiết"
+      }
+    },
+    {
+      "id": "c1-bao-chi-2",
+      "cue": "Chuyển sang điều nói được: không ai bị thương.",
+      "en": "What I *can* tell you is that no one was *hurt*.",
+      "vi": "Điều tôi có thể nói là không ai bị thương.",
+      "bad": "What I can tell you is that no one was hurted.",
+      "tip": "“Hurt” giữ nguyên ở cả ba dạng, không có “hurted”. Nhấn “can” để chuyển từ điều không nói được sang điều nói được.",
+      "word": {
+        "en": "hurt",
+        "ipa": "/hɝːt/",
+        "vi": "bị thương"
+      }
+    },
+    {
+      "id": "c1-bao-chi-3",
+      "cue": "Không nhận cách diễn đạt của phóng viên: bên bạn tạm ngừng bán cho an toàn.",
+      "en": "I wouldn't put it *that* way. We *paused* sales to be safe.",
+      "vi": "Tôi sẽ không diễn đạt như vậy. Chúng tôi tạm ngừng bán cho an toàn.",
+      "bad": "I wouldn't put that way. We paused sales to be safe.",
+      "tip": "“Put it that way” phải có “it”. Từ chối cách nói của người hỏi, rồi nói lại bằng lời của mình.",
+      "word": {
+        "en": "put it",
+        "ipa": "/ˈpʊt ɪt/",
+        "vi": "diễn đạt"
+      }
+    },
+    {
+      "id": "c1-bao-chi-4",
+      "cue": "Đính chính: điều đó chưa hẳn chính xác, để bạn làm rõ.",
+      "en": "That's not *quite* accurate, so let me clear it *up*.",
+      "vi": "Điều đó chưa hẳn chính xác, để tôi làm rõ.",
+      "bad": "That's not quite accurate, so let me clear up it.",
+      "tip": "“It” đứng giữa cụm: “clear it up”. “Not quite accurate” lịch sự hơn “That’s false”.",
+      "word": {
+        "en": "accurate",
+        "ipa": "/ˈækjərət/",
+        "vi": "chính xác"
+      }
+    },
+    {
+      "id": "c1-bao-chi-5",
+      "cue": "Xin không suy đoán cho đến khi có đủ thông tin.",
+      "en": "I'd rather not *spec*ulate until we have all the *facts*.",
+      "vi": "Tôi xin không suy đoán cho đến khi có đủ thông tin.",
+      "bad": "I'd rather not to speculate until we have all the facts.",
+      "tip": "“I’d rather not” + động từ không “to”. Dùng khi bị hỏi nguyên nhân hay chuyện sắp tới mà bạn chưa chắc.",
+      "word": {
+        "en": "speculate",
+        "ipa": "/ˈspekjəleɪt/",
+        "vi": "suy đoán"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Two of your heaters caught fire last week. How many people were injured?",
+      "vi": "Tuần trước hai máy sưởi của công ty bị cháy. Có bao nhiêu người bị thương?"
+    },
+    {
+      "phrase": "c1-bao-chi-2"
+    },
+    {
+      "en": "Good. So what caused the fires? Cheap parts?",
+      "vi": "May quá. Vậy nguyên nhân cháy là gì? Linh kiện rẻ tiền à?"
+    },
+    {
+      "phrase": "c1-bao-chi-5"
+    },
+    {
+      "en": "But you've stopped selling them. So you admit they're dangerous?",
+      "vi": "Nhưng công ty đã ngừng bán. Vậy là công ty thừa nhận chúng nguy hiểm?"
+    },
+    {
+      "phrase": "c1-bao-chi-3"
+    },
+    {
+      "en": "Some people say you've known about this for a year.",
+      "vi": "Có người nói công ty biết chuyện này cả năm nay rồi."
+    },
+    {
+      "phrase": "c1-bao-chi-4"
+    },
+    {
+      "en": "Please do. Our readers want to hear your side.",
+      "vi": "Mời anh. Độc giả của chúng tôi muốn nghe phía công ty."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "People are saying your new phone is a failure. Is that why it's gone from stores?",
+      "vi": "Người ta nói điện thoại mới của công ty thất bại. Có phải vì thế mà nó biến mất khỏi cửa hàng?"
+    },
+    {
+      "phrase": "c1-bao-chi-3"
+    },
+    {
+      "en": "Safe from what? What did your tests find?",
+      "vi": "An toàn khỏi điều gì? Kết quả kiểm tra của công ty cho thấy gì?"
+    },
+    {
+      "phrase": "c1-bao-chi-1"
+    },
+    {
+      "en": "There must be something you can share. People are worried.",
+      "vi": "Chắc phải có điều gì chia sẻ được chứ. Mọi người đang lo."
+    },
+    {
+      "phrase": "c1-bao-chi-2"
+    },
+    {
+      "en": "That's good to hear. Do you think other models have the same problem?",
+      "vi": "Thế thì tốt. Anh có nghĩ các mẫu khác cũng gặp vấn đề tương tự không?"
+    },
+    {
+      "phrase": "c1-bao-chi-5"
+    },
+    {
+      "en": "Understood. I'll call you again next week.",
+      "vi": "Tôi hiểu. Tuần sau tôi sẽ gọi lại."
+    }
+  ]
+}

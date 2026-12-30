@@ -1,0 +1,1 @@
+{ "extends": "astro/tsconfigs/strict", "include": [".astro/types.d.ts", "src", "tests"], "compilerOptions": { "types": ["node", "astro/client"] }, "exclude": ["dist", "dist-preview", "ban-mau"] }

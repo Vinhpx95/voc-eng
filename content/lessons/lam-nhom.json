@@ -1,0 +1,151 @@
+{
+  "id": "lam-nhom",
+  "order": 203,
+  "level": 2,
+  "group": "hoc",
+  "name": "Làm bài nhóm",
+  "place": "Trong thư viện trường",
+  "who": "Bạn cùng nhóm",
+  "phrases": [
+    {
+      "id": "which-part",
+      "cue": "Hỏi bạn cùng nhóm muốn làm phần nào.",
+      "en": "Which *part* do you want to *do*?",
+      "vi": "Bạn muốn làm phần nào?",
+      "bad": "Which part you want to do?",
+      "tip": "Cần “do” trước “you” khi hỏi.",
+      "word": {
+        "en": "part",
+        "ipa": "/pɑːrt/",
+        "vi": "phần"
+      }
+    },
+    {
+      "id": "make-slides",
+      "cue": "Nhận làm phần trình chiếu.",
+      "en": "I can *make* the *slides*.",
+      "vi": "Mình làm phần trình chiếu được.",
+      "bad": "I can do slide.",
+      "tip": "Nói “make the slides”, có “the” và âm “z” ở cuối.",
+      "word": {
+        "en": "slide",
+        "ipa": "/slaɪd/",
+        "vi": "trang trình chiếu"
+      }
+    },
+    {
+      "id": "good-at",
+      "cue": "Nói bạn vẽ không giỏi lắm.",
+      "en": "I'm not very *good* at *draw*ing.",
+      "vi": "Mình vẽ không giỏi lắm.",
+      "bad": "I'm not good in draw.",
+      "tip": "“Good at” + danh từ hoặc động từ thêm -ing.",
+      "word": {
+        "en": "draw",
+        "ipa": "/drɔː/",
+        "vi": "vẽ"
+      }
+    },
+    {
+      "id": "lets-finish",
+      "cue": "Rủ cả nhóm làm xong muộn nhất vào thứ Năm.",
+      "en": "Let's *fin*ish it by *Thurs*day.",
+      "vi": "Mình làm xong chậm nhất thứ Năm nhé.",
+      "bad": "Let's to finish it by Thursday.",
+      "tip": "Sau “let’s” là động từ nguyên mẫu, không có “to”.",
+      "word": {
+        "en": "let's",
+        "ipa": "/lets/",
+        "vi": "(chúng ta) hãy"
+      }
+    },
+    {
+      "id": "check-part",
+      "cue": "Nhờ bạn xem lại phần của mình.",
+      "en": "Could you *check* my *part*?",
+      "vi": "Bạn xem lại phần của mình được không?",
+      "bad": "Could you check for me my part?",
+      "tip": "“Check” đi thẳng với thứ cần xem, không cần “for me” ở giữa.",
+      "word": {
+        "en": "check",
+        "ipa": "/tʃek/",
+        "vi": "kiểm tra"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "OK, our topic is Vietnamese food.",
+      "vi": "Rồi, chủ đề của mình là ẩm thực Việt Nam."
+    },
+    {
+      "phrase": "which-part"
+    },
+    {
+      "en": "I can write the text. And you?",
+      "vi": "Mình viết nội dung được. Còn bạn?"
+    },
+    {
+      "phrase": "make-slides"
+    },
+    {
+      "en": "Great. Can you draw a picture too?",
+      "vi": "Tuyệt. Bạn vẽ thêm một bức tranh được không?"
+    },
+    {
+      "phrase": "good-at"
+    },
+    {
+      "en": "That's OK. We can use a photo.",
+      "vi": "Không sao. Mình dùng ảnh cũng được."
+    },
+    {
+      "phrase": "lets-finish"
+    },
+    {
+      "en": "Thursday works for me.",
+      "vi": "Thứ Năm thì mình ổn."
+    },
+    {
+      "phrase": "check-part"
+    },
+    {
+      "en": "Sure. Send it to me.",
+      "vi": "Được chứ. Gửi mình nhé."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "We need some pictures. Can you draw them?",
+      "vi": "Mình cần vài bức tranh. Bạn vẽ được không?"
+    },
+    {
+      "phrase": "good-at"
+    },
+    {
+      "en": "That's OK. I'll draw. What can you do?",
+      "vi": "Không sao. Để mình vẽ. Bạn làm được gì?"
+    },
+    {
+      "phrase": "make-slides"
+    },
+    {
+      "en": "Great. We have to show it next Friday.",
+      "vi": "Tuyệt. Thứ Sáu tuần sau mình phải trình bày."
+    },
+    {
+      "phrase": "lets-finish"
+    },
+    {
+      "en": "Good idea. Then we can practice.",
+      "vi": "Ý hay. Như vậy còn kịp luyện tập."
+    },
+    {
+      "phrase": "check-part"
+    },
+    {
+      "en": "Sure. And you can check mine.",
+      "vi": "Được chứ. Còn bạn xem phần của mình nhé."
+    }
+  ]
+}

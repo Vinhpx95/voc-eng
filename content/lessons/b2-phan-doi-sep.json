@@ -1,0 +1,145 @@
+{
+  "id": "b2-phan-doi-sep",
+  "order": 426,
+  "level": 4,
+  "group": "lam",
+  "name": "Không đồng ý với sếp",
+  "place": "Phòng làm việc của sếp",
+  "who": "Sếp",
+  "free": "Sếp muốn cả nhóm làm thêm thứ Bảy suốt một tháng. Nói một phút: tôn trọng, nêu lý do và đưa phương án khác.",
+  "phrases": [
+    {
+      "id": "b2-phan-doi-sep-1",
+      "cue": "Xin phép nói thẳng.",
+      "en": "Can I be *frank* with you?",
+      "vi": "Em nói thẳng được không ạ?",
+      "bad": "Can I be frankly with you?",
+      "tip": "“Frank” là tính từ, đi sau “be”. “Frankly” là trạng từ.",
+      "word": {
+        "en": "frank",
+        "ipa": "/fræŋk/",
+        "vi": "thẳng thắn"
+      }
+    },
+    {
+      "id": "b2-phan-doi-sep-2",
+      "cue": "Nói bạn không chắc đó là cách tốt nhất.",
+      "en": "I'm not con*vinced* that's the *best* way.",
+      "vi": "Em chưa tin đó là cách tốt nhất ạ.",
+      "bad": "I'm not convince that's the best way.",
+      "tip": "“Convinced” là tính từ: thấy bị thuyết phục. Đi với “be”.",
+      "word": {
+        "en": "convinced",
+        "ipa": "/kənˈvɪnst/",
+        "vi": "bị thuyết phục, tin"
+      }
+    },
+    {
+      "id": "b2-phan-doi-sep-3",
+      "cue": "Nêu lý do: cả nhóm đã kiệt sức rồi.",
+      "en": "The *team* is already burned *out*.",
+      "vi": "Cả nhóm đã kiệt sức rồi ạ.",
+      "bad": "The team is already burn out.",
+      "tip": "“Be burned out” là kiệt sức vì làm quá nhiều.",
+      "word": {
+        "en": "burned out",
+        "ipa": "/ˌbɝːnd ˈaʊt/",
+        "vi": "kiệt sức"
+      }
+    },
+    {
+      "id": "b2-phan-doi-sep-4",
+      "cue": "Đề nghị một cách khác: thuê thêm người tạm thời.",
+      "en": "Could we hire some *tem*porary help in*stead*?",
+      "vi": "Thay vào đó mình thuê thêm người tạm thời được không ạ?",
+      "bad": "Could we instead of hire some temporary help?",
+      "tip": "“Instead” đứng cuối câu là thay vào đó. “Instead of” cần có thứ theo sau.",
+      "word": {
+        "en": "temporary",
+        "ipa": "/ˈtempəreri/",
+        "vi": "tạm thời"
+      }
+    },
+    {
+      "id": "b2-phan-doi-sep-5",
+      "cue": "Nói dù sếp quyết thế nào, bạn cũng sẽ ủng hộ.",
+      "en": "What*ev*er you decide, I'll sup*port* it.",
+      "vi": "Anh quyết thế nào em cũng ủng hộ ạ.",
+      "bad": "Whatever do you decide, I'll support it.",
+      "tip": "Sau “whatever” không đảo ngữ.",
+      "word": {
+        "en": "whatever",
+        "ipa": "/wətˈevɚ/",
+        "vi": "dù điều gì"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I want everyone to work on Saturdays this month.",
+      "vi": "Tháng này anh muốn mọi người đi làm thứ Bảy."
+    },
+    {
+      "phrase": "b2-phan-doi-sep-1"
+    },
+    {
+      "en": "Always. What do you think?",
+      "vi": "Lúc nào cũng được. Em nghĩ sao?"
+    },
+    {
+      "phrase": "b2-phan-doi-sep-2"
+    },
+    {
+      "en": "Why not? We have to finish on time.",
+      "vi": "Sao lại không? Mình phải xong đúng hạn."
+    },
+    {
+      "phrase": "b2-phan-doi-sep-3"
+    },
+    {
+      "en": "I didn't know it was that bad. But the work has to be done.",
+      "vi": "Anh không biết là đến mức đó. Nhưng việc thì vẫn phải xong."
+    },
+    {
+      "phrase": "b2-phan-doi-sep-4"
+    },
+    {
+      "en": "That might work. I'll check the budget.",
+      "vi": "Có thể được đấy. Để anh xem ngân sách."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I'm going to move your team to the night shift.",
+      "vi": "Anh định chuyển nhóm em sang ca đêm."
+    },
+    {
+      "phrase": "b2-phan-doi-sep-2"
+    },
+    {
+      "en": "Our customers in America need us at night.",
+      "vi": "Khách bên Mỹ cần mình ban đêm."
+    },
+    {
+      "phrase": "b2-phan-doi-sep-4"
+    },
+    {
+      "en": "Hmm. New people need training, and that takes time.",
+      "vi": "Ừm. Người mới phải đào tạo, mất thời gian lắm."
+    },
+    {
+      "phrase": "b2-phan-doi-sep-3"
+    },
+    {
+      "en": "I hear you. I'll think about it and decide on Monday.",
+      "vi": "Anh hiểu rồi. Anh sẽ nghĩ thêm, thứ Hai quyết định."
+    },
+    {
+      "phrase": "b2-phan-doi-sep-5"
+    },
+    {
+      "en": "I appreciate that.",
+      "vi": "Cảm ơn em."
+    }
+  ]
+}

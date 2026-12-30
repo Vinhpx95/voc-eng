@@ -1,0 +1,145 @@
+{
+  "id": "b2-tien-coc",
+  "order": 435,
+  "level": 4,
+  "group": "chung",
+  "name": "Đòi lại tiền cọc",
+  "place": "Trả nhà cho chủ cũ",
+  "who": "Chủ nhà",
+  "free": "Chủ nhà trừ nửa tiền cọc vì bức tường cũ kỹ. Nói một phút để lấy lại tiền: nêu hợp đồng, bằng chứng và điều bạn muốn.",
+  "phrases": [
+    {
+      "id": "b2-tien-coc-1",
+      "cue": "Nói bạn muốn nói về việc lấy lại tiền cọc.",
+      "en": "I'd like to talk about getting my de*pos*it back.",
+      "vi": "Tôi muốn nói về việc lấy lại tiền cọc.",
+      "bad": "I'd like to talk about get my deposit back.",
+      "tip": "Sau “about” dùng -ing: “getting”.",
+      "word": {
+        "en": "deposit",
+        "ipa": "/dɪˈpɑːzɪt/",
+        "vi": "tiền cọc"
+      }
+    },
+    {
+      "id": "b2-tien-coc-2",
+      "cue": "Nói vết đó đã có sẵn khi bạn chuyển đến.",
+      "en": "That mark was *there* when I moved *in*.",
+      "vi": "Vết đó đã có sẵn khi tôi chuyển đến.",
+      "bad": "That mark has there when I move in.",
+      "tip": "Kể chuyện đã qua: “was” và “moved”. “Move in” là dọn đến.",
+      "word": {
+        "en": "move in",
+        "ipa": "/muːv ˈɪn/",
+        "vi": "dọn đến"
+      }
+    },
+    {
+      "id": "b2-tien-coc-3",
+      "cue": "Nói bạn có ảnh từ ngày đầu tiên.",
+      "en": "I have *pho*tos from the *first* day.",
+      "vi": "Tôi có ảnh từ ngày đầu tiên.",
+      "bad": "I have photos of first day.",
+      "tip": "“The first day” cần “the”. Chụp ảnh ngày dọn đến là cách tự bảo vệ tốt.",
+      "word": {
+        "en": "photo",
+        "ipa": "/ˈfoʊtoʊ/",
+        "vi": "ảnh"
+      }
+    },
+    {
+      "id": "b2-tien-coc-4",
+      "cue": "Nói theo hợp đồng thì chủ nhà có 30 ngày.",
+      "en": "Ac*cord*ing to the *con*tract, you have *thir*ty days.",
+      "vi": "Theo hợp đồng thì anh/chị có 30 ngày.",
+      "bad": "According the contract, you have thirty days.",
+      "tip": "“According to” + nguồn. Đừng bỏ “to”.",
+      "word": {
+        "en": "contract",
+        "ipa": "/ˈkɑːntrækt/",
+        "vi": "hợp đồng"
+      }
+    },
+    {
+      "id": "b2-tien-coc-5",
+      "cue": "Nói bạn muốn hai bên tự giải quyết với nhau hơn.",
+      "en": "I'd *rath*er settle this be*tween* us.",
+      "vi": "Tôi muốn hai bên tự giải quyết với nhau hơn.",
+      "bad": "I'd rather to settle this between us.",
+      "tip": "“I’d rather” + động từ nguyên mẫu, không có “to”.",
+      "word": {
+        "en": "settle",
+        "ipa": "/ˈsetəl/",
+        "vi": "giải quyết"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi. Do you have the keys for me?",
+      "vi": "Chào bạn. Bạn mang chìa khóa cho tôi à?"
+    },
+    {
+      "phrase": "b2-tien-coc-1"
+    },
+    {
+      "en": "Well, there's a big mark on the wall. I have to keep some of it.",
+      "vi": "À, trên tường có một vết lớn. Tôi phải giữ lại một phần."
+    },
+    {
+      "phrase": "b2-tien-coc-2"
+    },
+    {
+      "en": "I don't remember that.",
+      "vi": "Tôi không nhớ chuyện đó."
+    },
+    {
+      "phrase": "b2-tien-coc-3"
+    },
+    {
+      "en": "Hmm, I see. But I can't pay you today.",
+      "vi": "Ừm, tôi thấy rồi. Nhưng hôm nay tôi chưa trả được."
+    },
+    {
+      "phrase": "b2-tien-coc-4"
+    },
+    {
+      "en": "All right. You'll have it by the end of the month.",
+      "vi": "Được rồi. Cuối tháng bạn sẽ nhận được."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I'm keeping your deposit. There's a big mark on the kitchen floor.",
+      "vi": "Tôi giữ tiền cọc của bạn. Sàn bếp có một vết lớn."
+    },
+    {
+      "phrase": "b2-tien-coc-2"
+    },
+    {
+      "en": "Can you prove it?",
+      "vi": "Bạn chứng minh được không?"
+    },
+    {
+      "phrase": "b2-tien-coc-3"
+    },
+    {
+      "en": "OK, but the money will take some time. Maybe three months.",
+      "vi": "Được, nhưng tiền thì phải chờ. Có thể ba tháng."
+    },
+    {
+      "phrase": "b2-tien-coc-4"
+    },
+    {
+      "en": "And if I don't agree? Will you call a lawyer?",
+      "vi": "Nếu tôi không đồng ý thì sao? Bạn gọi luật sư à?"
+    },
+    {
+      "phrase": "b2-tien-coc-5"
+    },
+    {
+      "en": "So would I. Let me look at the papers again.",
+      "vi": "Tôi cũng vậy. Để tôi xem lại giấy tờ."
+    }
+  ]
+}

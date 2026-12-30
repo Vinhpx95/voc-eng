@@ -1,0 +1,145 @@
+{
+  "id": "b2-tuyen-dung",
+  "order": 432,
+  "level": 4,
+  "group": "lam",
+  "name": "Phỏng vấn một ứng viên",
+  "place": "Bạn là người tuyển dụng",
+  "who": "Ứng viên",
+  "free": "Bạn tìm người cho vị trí của chính mình. Nói một phút giới thiệu công việc và công ty sao cho ứng viên giỏi muốn vào làm.",
+  "phrases": [
+    {
+      "id": "b2-tuyen-dung-1",
+      "cue": "Mời ứng viên kể qua về quá trình làm việc của họ.",
+      "en": "Could you walk me through your *back*ground?",
+      "vi": "Bạn kể qua về quá trình làm việc của bạn được không?",
+      "bad": "Could you walk through me your background?",
+      "tip": "“Walk me through”: người đứng giữa.",
+      "word": {
+        "en": "background",
+        "ipa": "/ˈbækɡraʊnd/",
+        "vi": "quá trình học tập, làm việc"
+      }
+    },
+    {
+      "id": "b2-tuyen-dung-2",
+      "cue": "Hỏi vì sao họ quan tâm đến vị trí này.",
+      "en": "What at*tract*ed you to this *po*sition?",
+      "vi": "Điều gì khiến bạn quan tâm đến vị trí này?",
+      "bad": "What did attract you to this position?",
+      "tip": "“What” là chủ ngữ nên không cần “did”: “What attracted…”.",
+      "word": {
+        "en": "attract",
+        "ipa": "/əˈtrækt/",
+        "vi": "thu hút"
+      }
+    },
+    {
+      "id": "b2-tuyen-dung-3",
+      "cue": "Hỏi họ xử lý áp lực thế nào.",
+      "en": "How do you *han*dle *pres*sure?",
+      "vi": "Bạn xử lý áp lực thế nào?",
+      "bad": "How do you handle with pressure?",
+      "tip": "“Handle” + việc, không có “with”.",
+      "word": {
+        "en": "pressure",
+        "ipa": "/ˈpreʃɚ/",
+        "vi": "áp lực"
+      }
+    },
+    {
+      "id": "b2-tuyen-dung-4",
+      "cue": "Cho biết công việc có đi công tác.",
+      "en": "The job in*volves* some *trav*el.",
+      "vi": "Công việc này có đi công tác.",
+      "bad": "The job is involve some travel.",
+      "tip": "“Involve” là động từ: bao gồm, đòi hỏi.",
+      "word": {
+        "en": "involve",
+        "ipa": "/ɪnˈvɑːlv/",
+        "vi": "bao gồm, đòi hỏi"
+      }
+    },
+    {
+      "id": "b2-tuyen-dung-5",
+      "cue": "Nói chậm nhất tuần sau họ sẽ nhận được tin của bên bạn.",
+      "en": "You'll *hear* from us by next *week*.",
+      "vi": "Chậm nhất tuần sau bạn sẽ nhận được tin của chúng tôi.",
+      "bad": "You'll hear us until next week.",
+      "tip": "“Hear from” là nhận được tin của ai. “Hear” là nghe thấy.",
+      "word": {
+        "en": "hear from",
+        "ipa": "/ˈhɪr frʌm/",
+        "vi": "nhận được tin của"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Thank you for meeting me today.",
+      "vi": "Cảm ơn anh/chị đã gặp tôi hôm nay."
+    },
+    {
+      "phrase": "b2-tuyen-dung-1"
+    },
+    {
+      "en": "Sure. I studied marketing, and I've worked in sales for four years.",
+      "vi": "Vâng. Tôi học tiếp thị và làm bán hàng bốn năm rồi."
+    },
+    {
+      "phrase": "b2-tuyen-dung-2"
+    },
+    {
+      "en": "I love your products, and I want to meet more customers.",
+      "vi": "Tôi rất thích sản phẩm của công ty và muốn gặp nhiều khách hơn."
+    },
+    {
+      "phrase": "b2-tuyen-dung-4"
+    },
+    {
+      "en": "That's fine. I like seeing new places.",
+      "vi": "Không sao ạ. Tôi thích đến những nơi mới."
+    },
+    {
+      "phrase": "b2-tuyen-dung-5"
+    },
+    {
+      "en": "Thank you. I look forward to it.",
+      "vi": "Cảm ơn anh/chị. Tôi rất mong."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I've brought my résumé. My last job was in a busy call center.",
+      "vi": "Tôi có mang hồ sơ. Việc gần nhất của tôi là ở một tổng đài rất bận."
+    },
+    {
+      "phrase": "b2-tuyen-dung-3"
+    },
+    {
+      "en": "I make a list, and I do one thing at a time.",
+      "vi": "Tôi lập danh sách rồi làm từng việc một."
+    },
+    {
+      "phrase": "b2-tuyen-dung-2"
+    },
+    {
+      "en": "It's a chance to lead a team.",
+      "vi": "Đây là cơ hội để dẫn dắt một nhóm."
+    },
+    {
+      "phrase": "b2-tuyen-dung-4"
+    },
+    {
+      "en": "I like that. When will you decide?",
+      "vi": "Tôi thích thế. Bao giờ bên mình quyết định ạ?"
+    },
+    {
+      "phrase": "b2-tuyen-dung-5"
+    },
+    {
+      "en": "Great. Thank you for your time.",
+      "vi": "Tốt quá. Cảm ơn anh/chị đã dành thời gian."
+    }
+  ]
+}

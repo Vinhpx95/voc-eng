@@ -1,0 +1,22 @@
+---
+import Page from '../_Page.astro';
+import { lessons, loadLesson } from '../../lib/catalog';
+import { plain } from '../../lib/speech';
+import { site } from '../../site';
+import type { Line } from '../../lib/types';
+export async function getStaticPaths() {
+  return Promise.all(lessons.map(async (l) => ({ params: { id: l.id }, props: { l: await loadLesson(l.id) } })));
+}
+const { l } = Astro.props;
+const by = new Map(l.phrases.map((p) => [p.id, p]));
+const lines = (talk: Line[]) => talk.map((t) => ('phrase' in t ? { who: 'Bạn', ...by.get(t.phrase)! } : { who: l.who, ...t }));
+---
+<Page title={`${l.name} bằng tiếng Anh: ${l.phrases.length} câu nên biết | ${site.name}`} description={`${l.name} bằng tiếng Anh: ${l.phrases.slice(0, 3).map((p) => plain(p.en)).join(' ')} Có hội thoại mẫu, nghĩa và lỗi người Việt hay mắc.`}>
+  <main class="read">
+    <div class="stack"><a href="/bai/">Các tình huống</a><h1>{l.name} bằng tiếng Anh</h1><p class="mute">{l.place}</p><a class="btn go big" href={`/#hoc-${l.id}`}>Luyện nói bài này</a></div>
+    <section class="stack"><h2>Các câu nên biết</h2>{l.phrases.map((p) => (
+      <article><h3 lang="en">{plain(p.en)}</h3><p>{p.vi}</p>{p.bad && <p>Đừng nói: <s lang="en">{p.bad}</s></p>}<p class="mute">{p.tip}</p></article>))}</section>
+    {[l.talk, l.talk2].map((talk, i) => talk && <section class="stack"><h2>{i ? 'Phiên bản khác' : 'Hội thoại mẫu'}</h2>{lines(talk).map((t) => <p><strong>{t.who}:</strong> <span lang="en">{plain(t.en)}</span><br /><span class="mute">{t.vi}</span></p>)}</section>)}
+    {l.free && <section class="stack"><h2>Nói tự do một phút</h2><p>{l.free}</p></section>}
+  </main>
+</Page>

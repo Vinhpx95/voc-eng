@@ -1,0 +1,144 @@
+{
+  "id": "lam-them",
+  "order": 339,
+  "level": 3,
+  "group": "hoc",
+  "name": "Cân bằng học và làm thêm",
+  "place": "Sau giờ làm thêm",
+  "who": "Bạn cùng lớp",
+  "phrases": [
+    {
+      "id": "balance-both",
+      "cue": "Nói bạn đang cố cân bằng việc học và việc làm.",
+      "en": "I'm trying to *bal*ance work and *school*.",
+      "vi": "Mình đang cố cân bằng việc làm và việc học.",
+      "bad": "I'm trying balance between work with school.",
+      "tip": "“Balance A and B”, không cần “between”.",
+      "word": {
+        "en": "balance",
+        "ipa": "/ˈbæləns/",
+        "vi": "cân bằng"
+      }
+    },
+    {
+      "id": "falling-behind",
+      "cue": "Nói bạn đang bị đuối môn toán.",
+      "en": "I'm falling be*hind* in *math*.",
+      "vi": "Mình đang bị đuối môn toán.",
+      "bad": "I'm falling behind math subject.",
+      "tip": "“Fall behind in” + môn học.",
+      "word": {
+        "en": "fall behind",
+        "ipa": "/fɔːl bɪˈhaɪnd/",
+        "vi": "tụt lại, bị đuối"
+      }
+    },
+    {
+      "id": "cut-my-hours",
+      "cue": "Nói bạn định xin làm ít giờ hơn.",
+      "en": "I'm going to ask for *few*er *hours*.",
+      "vi": "Mình định xin làm ít giờ hơn.",
+      "bad": "I'm going to ask less hour.",
+      "tip": "“Fewer” + danh từ đếm được. “Less” + không đếm được.",
+      "word": {
+        "en": "fewer",
+        "ipa": "/ˈfjuːɚ/",
+        "vi": "ít hơn"
+      }
+    },
+    {
+      "id": "worth-it",
+      "cue": "Nói dù mệt nhưng đáng.",
+      "en": "It's *tir*ing, but it's *worth* it.",
+      "vi": "Mệt nhưng đáng.",
+      "bad": "It's tired, but it worth.",
+      "tip": "Việc gây mệt là “tiring”. “Worth it” đi với “be”.",
+      "word": {
+        "en": "worth",
+        "ipa": "/wɝːθ/",
+        "vi": "đáng"
+      }
+    },
+    {
+      "id": "saving-up-for",
+      "cue": "Nói bạn đang để dành tiền mua máy tính xách tay.",
+      "en": "I'm saving *up* for a *lap*top.",
+      "vi": "Mình đang để dành tiền mua máy tính xách tay.",
+      "bad": "I'm saving money up to a laptop.",
+      "tip": "“Save up for” + thứ muốn mua.",
+      "word": {
+        "en": "save up",
+        "ipa": "/seɪv ˈʌp/",
+        "vi": "để dành tiền"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "You look exhausted. Is it your new job?",
+      "vi": "Trông bạn kiệt sức thế. Tại việc mới à?"
+    },
+    {
+      "phrase": "balance-both"
+    },
+    {
+      "en": "That must be hard. How are your classes?",
+      "vi": "Chắc khó lắm. Việc học thế nào?"
+    },
+    {
+      "phrase": "falling-behind"
+    },
+    {
+      "en": "The exam is next month! What will you do?",
+      "vi": "Tháng sau thi rồi! Bạn tính sao?"
+    },
+    {
+      "phrase": "cut-my-hours"
+    },
+    {
+      "en": "Good. But why do you need the money?",
+      "vi": "Tốt. Mà sao bạn cần tiền thế?"
+    },
+    {
+      "phrase": "saving-up-for"
+    },
+    {
+      "en": "I have an old one. You can borrow it!",
+      "vi": "Mình có cái cũ. Bạn mượn đi!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "You're working again tonight? Why?",
+      "vi": "Tối nay bạn lại đi làm à? Sao thế?"
+    },
+    {
+      "phrase": "saving-up-for"
+    },
+    {
+      "en": "I see. Do you like the job?",
+      "vi": "Ra vậy. Bạn có thích việc đó không?"
+    },
+    {
+      "phrase": "worth-it"
+    },
+    {
+      "en": "But we never see you now.",
+      "vi": "Nhưng giờ chẳng mấy khi gặp bạn."
+    },
+    {
+      "phrase": "balance-both"
+    },
+    {
+      "en": "Is your schoolwork OK?",
+      "vi": "Việc học của bạn vẫn ổn chứ?"
+    },
+    {
+      "phrase": "falling-behind"
+    },
+    {
+      "en": "Let's study together on Sunday.",
+      "vi": "Chủ nhật mình học cùng nhau đi."
+    }
+  ]
+}

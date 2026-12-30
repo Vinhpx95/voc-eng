@@ -1,0 +1,144 @@
+{
+  "id": "nhan-viec",
+  "order": 115,
+  "level": 1,
+  "group": "lam",
+  "name": "Nhận việc từ sếp",
+  "place": "Ở văn phòng",
+  "who": "Sếp",
+  "phrases": [
+    {
+      "id": "do-it-now",
+      "cue": "Đồng ý và nói bạn làm ngay.",
+      "en": "*Sure*, I'll do it *now*.",
+      "vi": "Vâng, em làm ngay.",
+      "bad": "OK, I do now.",
+      "tip": "Nhận việc thì dùng “I’ll do it”. Đừng bỏ “it”.",
+      "word": {
+        "en": "sure",
+        "ipa": "/ʃʊr/",
+        "vi": "chắc chắn, được chứ"
+      }
+    },
+    {
+      "id": "when-need",
+      "cue": "Hỏi khi nào sếp cần.",
+      "en": "When do you *need* it?",
+      "vi": "Khi nào anh/chị cần ạ?",
+      "bad": "When you need it?",
+      "tip": "Hỏi luôn hạn chót giúp tránh hiểu nhầm.",
+      "word": {
+        "en": "need",
+        "ipa": "/niːd/",
+        "vi": "cần"
+      }
+    },
+    {
+      "id": "send-email",
+      "cue": "Nói bạn sẽ gửi qua email.",
+      "en": "I'll *send* it by *e*mail.",
+      "vi": "Em sẽ gửi qua email.",
+      "bad": "I send it to email you.",
+      "tip": "“By email” là qua email. Hoặc nói “I’ll email it to you”.",
+      "word": {
+        "en": "email",
+        "ipa": "/ˈiːmeɪl/",
+        "vi": "thư điện tử"
+      }
+    },
+    {
+      "id": "its-done",
+      "cue": "Báo việc đã xong.",
+      "en": "It's *done*.",
+      "vi": "Xong rồi ạ.",
+      "bad": "It finish already.",
+      "tip": "“Done” đọc là /dʌn/, vần với “sun”.",
+      "word": {
+        "en": "done",
+        "ipa": "/dʌn/",
+        "vi": "xong"
+      }
+    },
+    {
+      "id": "little-busy",
+      "cue": "Nói lúc này bạn hơi bận.",
+      "en": "I'm a little *bus*y right now.",
+      "vi": "Lúc này em hơi bận ạ.",
+      "bad": "I'm a little busy in now.",
+      "tip": "“A little” làm câu nhẹ hơn “I'm busy”. Với sếp, nên nói thêm: “Can I do it after lunch?”",
+      "word": {
+        "en": "busy",
+        "ipa": "/ˈbɪzi/",
+        "vi": "bận"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Can you print this for me?",
+      "vi": "Em in cái này giúp anh được không?"
+    },
+    {
+      "phrase": "do-it-now"
+    },
+    {
+      "en": "Thank you. I also need the price list.",
+      "vi": "Cảm ơn em. Anh cũng cần bảng giá."
+    },
+    {
+      "phrase": "when-need"
+    },
+    {
+      "en": "Before lunch, please.",
+      "vi": "Trước giờ ăn trưa nhé."
+    },
+    {
+      "phrase": "send-email"
+    },
+    {
+      "en": "Perfect. And the printing?",
+      "vi": "Tốt. Còn bản in thì sao?"
+    },
+    {
+      "phrase": "its-done"
+    },
+    {
+      "en": "That was quick! Thank you.",
+      "vi": "Nhanh quá! Cảm ơn em."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hi, are you free now?",
+      "vi": "Chào em, giờ em rảnh không?"
+    },
+    {
+      "phrase": "little-busy"
+    },
+    {
+      "en": "No problem. I need a list of our customers.",
+      "vi": "Không sao. Anh cần danh sách khách hàng."
+    },
+    {
+      "phrase": "when-need"
+    },
+    {
+      "en": "This afternoon is fine.",
+      "vi": "Chiều nay là được."
+    },
+    {
+      "phrase": "send-email"
+    },
+    {
+      "en": "Good. And the hotel booking?",
+      "vi": "Tốt. Còn việc đặt khách sạn?"
+    },
+    {
+      "phrase": "its-done"
+    },
+    {
+      "en": "Excellent, thank you!",
+      "vi": "Tuyệt vời, cảm ơn em!"
+    }
+  ]
+}

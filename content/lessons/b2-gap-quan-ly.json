@@ -1,0 +1,145 @@
+{
+  "id": "b2-gap-quan-ly",
+  "order": 419,
+  "level": 4,
+  "group": "chung",
+  "name": "Khiếu nại đến cùng",
+  "place": "Quầy dịch vụ của cửa hàng điện máy",
+  "who": "Nhân viên cửa hàng",
+  "free": "Bạn mua tủ lạnh, ba lần sửa vẫn hỏng, cửa hàng cứ hẹn. Nói một phút với quản lý: kể sự việc và nêu rõ bạn muốn gì.",
+  "phrases": [
+    {
+      "id": "b2-gap-quan-ly-1",
+      "cue": "Nói đây là lần thứ ba bạn đến vì chuyện này.",
+      "en": "This is the *third* time I've come *in* about this.",
+      "vi": "Đây là lần thứ ba tôi đến vì chuyện này.",
+      "bad": "This is the third time I come in about this.",
+      "tip": "“This is the third time” đi với hiện tại hoàn thành: “I’ve come”.",
+      "word": {
+        "en": "third",
+        "ipa": "/θɝːd/",
+        "vi": "thứ ba"
+      }
+    },
+    {
+      "id": "b2-gap-quan-ly-2",
+      "cue": "Yêu cầu được nói chuyện với quản lý.",
+      "en": "I'd like to speak to the *man*ager, please.",
+      "vi": "Tôi muốn nói chuyện với quản lý.",
+      "bad": "I'd like to speak the manager, please.",
+      "tip": "“Speak to” + người. Nói bình tĩnh thì câu này rất có sức nặng.",
+      "word": {
+        "en": "manager",
+        "ipa": "/ˈmænɪdʒɚ/",
+        "vi": "quản lý"
+      }
+    },
+    {
+      "id": "b2-gap-quan-ly-3",
+      "cue": "Nói như vậy là không chấp nhận được.",
+      "en": "I'm afraid that's not ac*cept*able.",
+      "vi": "Tôi e là như vậy không chấp nhận được.",
+      "bad": "I'm afraid that's not accept.",
+      "tip": "“Acceptable” là tính từ. “Accept” là động từ.",
+      "word": {
+        "en": "acceptable",
+        "ipa": "/əkˈseptəbəl/",
+        "vi": "chấp nhận được"
+      }
+    },
+    {
+      "id": "b2-gap-quan-ly-4",
+      "cue": "Hỏi họ định giải quyết thế nào.",
+      "en": "What are you going to *do* about it?",
+      "vi": "Bên bạn định giải quyết thế nào?",
+      "bad": "What are you going to do with it about?",
+      "tip": "“Do about” + vấn đề: xử lý thế nào.",
+      "word": {
+        "en": "do about",
+        "ipa": "/ˈduː əˌbaʊt/",
+        "vi": "xử lý (việc gì)"
+      }
+    },
+    {
+      "id": "b2-gap-quan-ly-5",
+      "cue": "Yêu cầu có văn bản.",
+      "en": "I'd like to have that in *writ*ing.",
+      "vi": "Tôi muốn có văn bản về việc đó.",
+      "bad": "I'd like to have that by writing.",
+      "tip": "“In writing” là bằng văn bản. Có giấy tờ thì sau này dễ làm việc.",
+      "word": {
+        "en": "in writing",
+        "ipa": "/ɪn ˈraɪtɪŋ/",
+        "vi": "bằng văn bản"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hello. Is this your first visit about this TV?",
+      "vi": "Xin chào. Đây là lần đầu anh/chị đến vì cái tivi này ạ?"
+    },
+    {
+      "phrase": "b2-gap-quan-ly-1"
+    },
+    {
+      "en": "I'm sorry. I can only offer another repair, in six weeks.",
+      "vi": "Tôi rất tiếc. Tôi chỉ có thể nhận sửa lần nữa, sau sáu tuần."
+    },
+    {
+      "phrase": "b2-gap-quan-ly-3"
+    },
+    {
+      "en": "I understand, but I can't do any more than that.",
+      "vi": "Tôi hiểu, nhưng tôi không làm hơn được nữa."
+    },
+    {
+      "phrase": "b2-gap-quan-ly-2"
+    },
+    {
+      "en": "I'm the manager today. We'll give you a new one on Monday.",
+      "vi": "Hôm nay tôi là quản lý. Thứ Hai chúng tôi sẽ đổi cái mới."
+    },
+    {
+      "phrase": "b2-gap-quan-ly-5"
+    },
+    {
+      "en": "Of course. I'll print it for you now.",
+      "vi": "Vâng. Tôi in ngay cho anh/chị."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Your washing machine still isn't working?",
+      "vi": "Máy giặt của anh/chị vẫn chưa chạy ạ?"
+    },
+    {
+      "phrase": "b2-gap-quan-ly-1"
+    },
+    {
+      "en": "I see that. It's strange.",
+      "vi": "Tôi thấy rồi ạ. Lạ thật."
+    },
+    {
+      "phrase": "b2-gap-quan-ly-4"
+    },
+    {
+      "en": "We can send someone next month.",
+      "vi": "Tháng sau chúng tôi cho người đến được."
+    },
+    {
+      "phrase": "b2-gap-quan-ly-3"
+    },
+    {
+      "en": "Those are our rules. I can't change them.",
+      "vi": "Đó là quy định ạ. Tôi không thay đổi được."
+    },
+    {
+      "phrase": "b2-gap-quan-ly-2"
+    },
+    {
+      "en": "Certainly. Please wait here.",
+      "vi": "Vâng. Mời anh/chị chờ ở đây."
+    }
+  ]
+}

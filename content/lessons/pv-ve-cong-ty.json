@@ -1,0 +1,158 @@
+{
+  "id": "pv-ve-cong-ty",
+  "order": 906,
+  "pack": "phong-van",
+  "group": "lam",
+  "name": "Cho thấy đã tìm hiểu công ty",
+  "place": "Phần hỏi vì sao chọn công ty",
+  "who": "Nhà tuyển dụng",
+  "phrases": [
+    {
+      "id": "pv-ve-cong-ty-1",
+      "cue": "Nói bạn thấy trên trang web là công ty vừa mở văn phòng ở Đà Nẵng.",
+      "en": "I *saw* on your *web*site that you just opened an office in Da *Nang*.",
+      "vi": "Em thấy trên trang web là công ty vừa mở văn phòng ở Đà Nẵng ạ.",
+      "bad": "I saw in your website that you just opened an office in Da Nang.",
+      "tip": "Trên trang web là “on your website”, không dùng “in”.",
+      "word": {
+        "en": "office",
+        "ipa": "/ˈɔːfɪs/",
+        "vi": "văn phòng"
+      }
+    },
+    {
+      "id": "pv-ve-cong-ty-2",
+      "cue": "Nói bạn dùng ứng dụng của họ được khoảng một năm rồi.",
+      "en": "I've been *us*ing your app for about a *year*.",
+      "vi": "Em dùng ứng dụng của công ty được khoảng một năm rồi ạ.",
+      "bad": "I use your app since one year.",
+      "tip": "Việc kéo dài đến nay: “I’ve been using”. Khoảng thời gian đi với “for”.",
+      "word": {
+        "en": "app",
+        "ipa": "/æp/",
+        "vi": "ứng dụng"
+      }
+    },
+    {
+      "id": "pv-ve-cong-ty-3",
+      "cue": "Nói điều bạn thích nhất là nó rất đơn giản.",
+      "en": "What I like *most* is how *sim*ple it is.",
+      "vi": "Điều em thích nhất là nó rất đơn giản ạ.",
+      "bad": "What I like most is how simple is it.",
+      "tip": "Đây là câu kể nên không đảo: “how simple it is”.",
+      "word": {
+        "en": "simple",
+        "ipa": "/ˈsɪmpəl/",
+        "vi": "đơn giản"
+      }
+    },
+    {
+      "id": "pv-ve-cong-ty-4",
+      "cue": "Nói có vẻ công ty rất đầu tư cho nhân viên.",
+      "en": "It *seems* like you really in*vest* in your *peo*ple.",
+      "vi": "Có vẻ công ty rất đầu tư cho nhân viên ạ.",
+      "bad": "It seems like you really invest for your people.",
+      "tip": "Đầu tư vào ai, vào cái gì: “invest in”.",
+      "word": {
+        "en": "invest",
+        "ipa": "/ɪnˈvest/",
+        "vi": "đầu tư"
+      }
+    },
+    {
+      "id": "pv-ve-cong-ty-5",
+      "cue": "Nói đó đúng là kiểu chỗ làm mà bạn mong muốn.",
+      "en": "*That's* the kind of place I'd like to *work*.",
+      "vi": "Đó đúng là kiểu chỗ làm mà em mong muốn ạ.",
+      "bad": "That's the kind of place I'd like to work there.",
+      "tip": "Đã có “place” ở trước nên bỏ “there” ở cuối.",
+      "word": {
+        "en": "kind",
+        "ipa": "/kaɪnd/",
+        "vi": "loại, kiểu"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "So, what do you know about our company?",
+      "vi": "Vậy em biết gì về công ty anh?"
+    },
+    {
+      "phrase": "pv-ve-cong-ty-1"
+    },
+    {
+      "en": "That's right, last month. And do you know our products?",
+      "vi": "Đúng rồi, tháng trước. Thế em có biết sản phẩm của bên anh không?"
+    },
+    {
+      "phrase": "pv-ve-cong-ty-2"
+    },
+    {
+      "en": "Really? What do you think of it?",
+      "vi": "Thật à? Em thấy nó thế nào?"
+    },
+    {
+      "phrase": "pv-ve-cong-ty-3"
+    },
+    {
+      "en": "Thank you. And what do you think of us as a place to work?",
+      "vi": "Cảm ơn em. Còn về môi trường làm việc thì em thấy bên anh thế nào?"
+    },
+    {
+      "phrase": "pv-ve-cong-ty-4"
+    },
+    {
+      "en": "We try. Everyone here gets two weeks of training a year.",
+      "vi": "Bên anh luôn cố gắng như vậy. Ở đây ai cũng được đào tạo hai tuần mỗi năm."
+    },
+    {
+      "phrase": "pv-ve-cong-ty-5"
+    },
+    {
+      "en": "I'm happy to hear that.",
+      "vi": "Anh rất vui khi nghe vậy."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "There are many companies like ours. Why did you choose us?",
+      "vi": "Có nhiều công ty giống bên anh. Sao em lại chọn bên anh?"
+    },
+    {
+      "phrase": "pv-ve-cong-ty-4"
+    },
+    {
+      "en": "That's true. We also pay for English classes.",
+      "vi": "Đúng thế. Bên anh còn trả tiền cho nhân viên học tiếng Anh."
+    },
+    {
+      "phrase": "pv-ve-cong-ty-5"
+    },
+    {
+      "en": "Are you one of our customers, too?",
+      "vi": "Em cũng là khách hàng của bên anh à?"
+    },
+    {
+      "phrase": "pv-ve-cong-ty-2"
+    },
+    {
+      "en": "What makes you keep using it?",
+      "vi": "Điều gì khiến em dùng nó lâu thế?"
+    },
+    {
+      "phrase": "pv-ve-cong-ty-3"
+    },
+    {
+      "en": "Our designers will love that. Have you seen our latest news?",
+      "vi": "Nhóm thiết kế nghe chắc thích lắm. Em đã xem tin mới nhất của bên anh chưa?"
+    },
+    {
+      "phrase": "pv-ve-cong-ty-1"
+    },
+    {
+      "en": "You really did your homework!",
+      "vi": "Em tìm hiểu kỹ thật đấy!"
+    }
+  ]
+}

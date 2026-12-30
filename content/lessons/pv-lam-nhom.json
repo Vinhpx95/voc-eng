@@ -1,0 +1,151 @@
+{
+  "id": "pv-lam-nhom",
+  "order": 905,
+  "pack": "phong-van",
+  "group": "lam",
+  "name": "Làm việc nhóm và bất đồng",
+  "place": "Phần hỏi về cách làm việc với đồng nghiệp",
+  "who": "Nhà tuyển dụng",
+  "phrases": [
+    {
+      "id": "pv-lam-nhom-1",
+      "cue": "Kể bạn và một đồng nghiệp có ý tưởng khác nhau về thiết kế.",
+      "en": "My *co*worker and I had *dif*ferent ideas about the de*sign*.",
+      "vi": "Em và một đồng nghiệp có ý tưởng khác nhau về thiết kế ạ.",
+      "bad": "My coworker and I had different idea about the design.",
+      "tip": "Sau “different” ở đây là nhiều ý tưởng, nên “ideas” cần -s.",
+      "word": {
+        "en": "coworker",
+        "ipa": "/ˈkoʊwɝːkɚ/",
+        "vi": "đồng nghiệp"
+      }
+    },
+    {
+      "id": "pv-lam-nhom-2",
+      "cue": "Kể bạn nhờ cô ấy giải thích cách nhìn của cô ấy.",
+      "en": "I *asked* her to ex*plain* how she *saw* it.",
+      "vi": "Em nhờ chị ấy giải thích cách nhìn của chị ấy ạ.",
+      "bad": "I asked her explain how she saw it.",
+      "tip": "Nhờ ai làm gì: “ask” + người + “to” + động từ.",
+      "word": {
+        "en": "explain",
+        "ipa": "/ɪkˈspleɪn/",
+        "vi": "giải thích"
+      }
+    },
+    {
+      "id": "pv-lam-nhom-3",
+      "cue": "Nói cuối cùng hai người kết hợp phần hay nhất của cả hai.",
+      "en": "In the *end*, we com*bined* the best parts of *both*.",
+      "vi": "Cuối cùng bọn em kết hợp phần hay nhất của cả hai ạ.",
+      "bad": "In the end, we combined the best parts of both two.",
+      "tip": "“Both” đã có nghĩa là cả hai, không thêm “two”.",
+      "word": {
+        "en": "combine",
+        "ipa": "/kəmˈbaɪn/",
+        "vi": "kết hợp"
+      }
+    },
+    {
+      "id": "pv-lam-nhom-4",
+      "cue": "Nói hai người vẫn rất hợp nhau.",
+      "en": "We *still* get a*long* really *well*.",
+      "vi": "Bọn em vẫn rất hợp nhau ạ.",
+      "bad": "We still get along with really well.",
+      "tip": "Có người đi sau mới cần “with”: “get along with her”.",
+      "word": {
+        "en": "get along",
+        "ipa": "/ɡet əˈlɔːŋ/",
+        "vi": "hòa hợp, hợp nhau"
+      }
+    },
+    {
+      "id": "pv-lam-nhom-5",
+      "cue": "Nói bạn không để bụng khi người khác không đồng ý với mình.",
+      "en": "I don't take it *per*sonally when people disa*gree* with me.",
+      "vi": "Em không để bụng khi người khác không đồng ý với em ạ.",
+      "bad": "I don't take it personally when people are disagree with me.",
+      "tip": "“Disagree” là động từ, không đi sau “are”.",
+      "word": {
+        "en": "take it personally",
+        "ipa": "/teɪk ɪt ˈpɝːsənəli/",
+        "vi": "để bụng, tự ái"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Tell me about a time you disagreed with someone at work.",
+      "vi": "Em kể về một lần bất đồng với ai đó ở chỗ làm đi."
+    },
+    {
+      "phrase": "pv-lam-nhom-1"
+    },
+    {
+      "en": "What did you do about it?",
+      "vi": "Em xử lý thế nào?"
+    },
+    {
+      "phrase": "pv-lam-nhom-2"
+    },
+    {
+      "en": "And whose idea did you use?",
+      "vi": "Rồi hai người dùng ý tưởng của ai?"
+    },
+    {
+      "phrase": "pv-lam-nhom-3"
+    },
+    {
+      "en": "That's a nice result. How are things between you two now?",
+      "vi": "Kết quả đẹp đấy. Giờ quan hệ của hai người thế nào?"
+    },
+    {
+      "phrase": "pv-lam-nhom-4"
+    },
+    {
+      "en": "So disagreements don't bother you?",
+      "vi": "Vậy bất đồng không làm em khó chịu à?"
+    },
+    {
+      "phrase": "pv-lam-nhom-5"
+    },
+    {
+      "en": "Great. We need people like that.",
+      "vi": "Tuyệt. Bên anh cần người như thế."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Our team is very direct. Someone may tell you that you're wrong.",
+      "vi": "Nhóm anh rất thẳng tính. Có thể sẽ có người bảo em sai."
+    },
+    {
+      "phrase": "pv-lam-nhom-5"
+    },
+    {
+      "en": "Good. Can you give me an example from your last job?",
+      "vi": "Tốt. Em cho anh một ví dụ ở chỗ làm cũ được không?"
+    },
+    {
+      "phrase": "pv-lam-nhom-1"
+    },
+    {
+      "en": "That can be hard. Did you two stop talking?",
+      "vi": "Chuyện đó dễ căng lắm. Hai người có còn nói chuyện với nhau không?"
+    },
+    {
+      "phrase": "pv-lam-nhom-4"
+    },
+    {
+      "en": "I'm glad. So how did you choose the final design?",
+      "vi": "Thế thì mừng. Vậy hai người chọn thiết kế cuối cùng thế nào?"
+    },
+    {
+      "phrase": "pv-lam-nhom-3"
+    },
+    {
+      "en": "Smart. Nobody lost.",
+      "vi": "Khéo đấy. Không ai thua cả."
+    }
+  ]
+}

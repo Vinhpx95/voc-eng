@@ -1,0 +1,153 @@
+{
+  "id": "thuyet-trinh",
+  "order": 303,
+  "level": 3,
+  "group": "hoc",
+  "name": "Thuyết trình trước lớp",
+  "place": "Bài nói về rác thải nhựa",
+  "who": "Bạn trong lớp",
+  "phrases": [
+    {
+      "id": "talk-about",
+      "cue": "Mở đầu bài thuyết trình về rác thải nhựa.",
+      "en": "Today I'm going to *talk* about *plas*tic *waste*.",
+      "vi": "Hôm nay mình sẽ nói về rác thải nhựa.",
+      "bad": "Today I talk about the plastic waste.",
+      "tip": "Nói việc sắp làm cần “I'm going to” hoặc “I'll”. “Talk about” tự nhiên hơn “present about”.",
+      "word": {
+        "en": "waste",
+        "ipa": "/weɪst/",
+        "vi": "rác thải"
+      }
+    },
+    {
+      "id": "going-up",
+      "cue": "Chỉ vào biểu đồ và nói con số đang tăng.",
+      "en": "As you can *see*, the number is going *up*.",
+      "vi": "Như các bạn thấy, con số đang tăng.",
+      "bad": "As you can see, the number is increase.",
+      "tip": "Nói “is going up” hoặc “is increasing”.",
+      "word": {
+        "en": "increase",
+        "ipa": "/ɪnˈkriːs/",
+        "vi": "tăng"
+      }
+    },
+    {
+      "id": "move-on",
+      "cue": "Chuyển sang phần tiếp theo của bài.",
+      "en": "Let's move *on* to the *next* part.",
+      "vi": "Mình chuyển sang phần tiếp theo nhé.",
+      "bad": "Let's move to next part.",
+      "tip": "Học cả cụm “move on to”, và nhớ “the” trước “next part”.",
+      "word": {
+        "en": "next",
+        "ipa": "/nekst/",
+        "vi": "tiếp theo"
+      }
+    },
+    {
+      "id": "any-questions",
+      "cue": "Hỏi cả lớp có ai có câu hỏi không.",
+      "en": "Does *any*one have any *ques*tions?",
+      "vi": "Có ai có câu hỏi không?",
+      "bad": "Who have question?",
+      "tip": "“Anyone” đi với “does”, và “questions” ở số nhiều.",
+      "word": {
+        "en": "anyone",
+        "ipa": "/ˈeniwʌn/",
+        "vi": "bất kỳ ai"
+      }
+    },
+    {
+      "id": "let-me-think",
+      "cue": "Khen câu hỏi hay và xin vài giây suy nghĩ.",
+      "en": "That's a *good* question. Let me *think* for a second.",
+      "vi": "Câu hỏi hay đấy. Cho mình nghĩ một chút.",
+      "tip": "Câu này cho bạn thêm vài giây mà không phải im lặng.",
+      "word": {
+        "en": "second",
+        "ipa": "/ˈsekənd/",
+        "vi": "giây; một chút"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "We're ready. You can start.",
+      "vi": "Cả lớp sẵn sàng rồi. Bạn bắt đầu đi."
+    },
+    {
+      "phrase": "talk-about"
+    },
+    {
+      "en": "Is it a big problem here?",
+      "vi": "Đó có phải vấn đề lớn ở đây không?"
+    },
+    {
+      "phrase": "going-up"
+    },
+    {
+      "en": "Wow, that's a lot.",
+      "vi": "Ồ, nhiều thật."
+    },
+    {
+      "phrase": "move-on"
+    },
+    {
+      "en": "OK, we're listening.",
+      "vi": "Ừ, bọn mình đang nghe."
+    },
+    {
+      "phrase": "any-questions"
+    },
+    {
+      "en": "Yes. What can students do about it?",
+      "vi": "Có. Học sinh có thể làm gì?"
+    },
+    {
+      "phrase": "let-me-think"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hello! What's your topic?",
+      "vi": "Chào bạn! Đề tài của bạn là gì?"
+    },
+    {
+      "phrase": "talk-about"
+    },
+    {
+      "en": "Great. What does this chart show?",
+      "vi": "Hay quá. Biểu đồ này cho thấy gì?"
+    },
+    {
+      "phrase": "going-up"
+    },
+    {
+      "en": "Why are people using more plastic every year?",
+      "vi": "Vì sao mỗi năm mọi người dùng nhiều nhựa hơn?"
+    },
+    {
+      "phrase": "let-me-think"
+    },
+    {
+      "en": "Take your time. Maybe it's in your next slide?",
+      "vi": "Cứ từ từ. Hay là nó ở slide sau?"
+    },
+    {
+      "phrase": "move-on"
+    },
+    {
+      "en": "I see, it's because of food delivery. That was very clear.",
+      "vi": "Mình hiểu rồi, tại đồ ăn giao tận nơi. Bạn nói rất dễ hiểu."
+    },
+    {
+      "phrase": "any-questions"
+    },
+    {
+      "en": "No, thank you. Great job!",
+      "vi": "Không, cảm ơn bạn. Bạn làm tốt lắm!"
+    }
+  ]
+}

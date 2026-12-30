@@ -1,0 +1,157 @@
+{
+  "id": "hop",
+  "order": 302,
+  "level": 3,
+  "group": "lam",
+  "name": "Nêu ý kiến trong cuộc họp",
+  "place": "Họp nhóm về ứng dụng mới",
+  "who": "Trưởng nhóm",
+  "phrases": [
+    {
+      "id": "see-point",
+      "cue": "Bạn hiểu ý đồng nghiệp nhưng không chắc cách đó hiệu quả.",
+      "en": "I see your *point*, but I'm not sure it will *work*.",
+      "vi": "Tôi hiểu ý anh, nhưng tôi không chắc cách đó sẽ hiệu quả.",
+      "bad": "I'm not agree with you.",
+      "tip": "“Agree” là động từ: “I don’t agree”. Công nhận ý người kia trước thì nghe mềm hơn.",
+      "word": {
+        "en": "point",
+        "ipa": "/pɔɪnt/",
+        "vi": "ý, quan điểm"
+      }
+    },
+    {
+      "id": "main-concern",
+      "cue": "Nói điều bạn lo nhất là chi phí.",
+      "en": "My main con*cern* is the *cost*.",
+      "vi": "Điều tôi lo nhất là chi phí.",
+      "bad": "I concern about the cost.",
+      "tip": "Nói “my concern is…” hoặc “I’m concerned about…”.",
+      "word": {
+        "en": "concern",
+        "ipa": "/kənˈsɝːn/",
+        "vi": "điều lo ngại"
+      }
+    },
+    {
+      "id": "walk-through",
+      "cue": "Nhờ người kia giải thích số liệu từng bước cho cả nhóm.",
+      "en": "Could you *walk* us through the *num*bers?",
+      "vi": "Anh giải thích lần lượt các số liệu cho chúng tôi được không?",
+      "tip": "“Walk someone through” là giải thích từng bước, rất hay gặp trong cuộc họp.",
+      "word": {
+        "en": "through",
+        "ipa": "/θruː/",
+        "vi": "xuyên qua; từ đầu đến cuối"
+      }
+    },
+    {
+      "id": "what-if",
+      "cue": "Đề xuất bắt đầu bằng một thử nghiệm nhỏ.",
+      "en": "What if we *start* with a *small* test?",
+      "vi": "Hay là mình bắt đầu bằng một thử nghiệm nhỏ?",
+      "bad": "What if we will start with a small test?",
+      "tip": "“What if” + câu ở hiện tại, không thêm “will”. Đây là cách đề xuất nhẹ nhàng.",
+      "word": {
+        "en": "test",
+        "ipa": "/test/",
+        "vi": "thử nghiệm"
+      }
+    },
+    {
+      "id": "so-agree",
+      "cue": "Chốt lại: cả nhóm đồng ý thử vào tháng sau.",
+      "en": "So we've a*greed* to test it next *month*, right?",
+      "vi": "Vậy mình thống nhất tháng sau thử nhé?",
+      "bad": "So we are agree to test it.",
+      "tip": "“We've agreed” là đã thống nhất. Đừng nói “we are agree”. Chốt lại cuối buổi giúp tránh hiểu nhầm.",
+      "word": {
+        "en": "agree",
+        "ipa": "/əˈɡriː/",
+        "vi": "đồng ý"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I think we should launch the new app in all our stores next month.",
+      "vi": "Tôi nghĩ tháng sau nên ra mắt ứng dụng mới ở tất cả cửa hàng."
+    },
+    {
+      "phrase": "see-point"
+    },
+    {
+      "en": "Really? What are you worried about?",
+      "vi": "Vậy à? Bạn lo điều gì?"
+    },
+    {
+      "phrase": "main-concern"
+    },
+    {
+      "en": "I have the numbers here.",
+      "vi": "Tôi có số liệu đây."
+    },
+    {
+      "phrase": "walk-through"
+    },
+    {
+      "en": "Sure. It's about ten thousand dollars for all twenty stores.",
+      "vi": "Được. Khoảng 10.000 đô cho cả 20 cửa hàng."
+    },
+    {
+      "phrase": "what-if"
+    },
+    {
+      "en": "That's a good idea. We can try it in two stores.",
+      "vi": "Ý hay đấy. Mình thử ở hai cửa hàng."
+    },
+    {
+      "phrase": "so-agree"
+    },
+    {
+      "en": "Right. Let's do it.",
+      "vi": "Đúng vậy. Làm thôi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I want to buy new computers for everyone. I've made a table of all the prices.",
+      "vi": "Tôi muốn mua máy tính mới cho mọi người. Tôi lập bảng giá rồi đây."
+    },
+    {
+      "phrase": "walk-through"
+    },
+    {
+      "en": "Of course. It's thirty new computers, so thirty thousand dollars.",
+      "vi": "Tất nhiên. 30 máy mới, vậy là 30.000 đô."
+    },
+    {
+      "phrase": "main-concern"
+    },
+    {
+      "en": "But people will work faster. That will save money, too.",
+      "vi": "Nhưng mọi người sẽ làm nhanh hơn. Thế cũng tiết kiệm tiền."
+    },
+    {
+      "phrase": "see-point"
+    },
+    {
+      "en": "Then how can we find out?",
+      "vi": "Vậy làm sao để biết chắc?"
+    },
+    {
+      "phrase": "what-if"
+    },
+    {
+      "en": "Five computers first? That's fair. We'll need a few weeks to prepare.",
+      "vi": "Mua 5 máy trước à? Hợp lý. Cần vài tuần để chuẩn bị."
+    },
+    {
+      "phrase": "so-agree"
+    },
+    {
+      "en": "Yes. Thanks, everyone.",
+      "vi": "Đúng vậy. Cảm ơn mọi người."
+    }
+  ]
+}

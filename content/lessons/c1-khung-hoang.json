@@ -1,0 +1,152 @@
+{
+  "id": "c1-khung-hoang",
+  "order": 508,
+  "level": 5,
+  "group": "lam",
+  "name": "Xử lý khủng hoảng",
+  "place": "Cuộc gọi gấp với khách hàng lớn",
+  "who": "Khách hàng",
+  "free": "Hệ thống của công ty bạn sập đúng ngày khách mở bán lớn nhất năm. Gọi cho khách, nói một phút để họ bớt giận và biết chính xác điều gì sẽ xảy ra tiếp theo.",
+  "phrases": [
+    {
+      "id": "c1-khung-hoang-1",
+      "cue": "Nhận lỗi: khách hoàn toàn có quyền bực, bên bạn đã làm họ thất vọng.",
+      "en": "You have every *right* to be upset. We let you *down*.",
+      "vi": "Anh hoàn toàn có quyền bực. Chúng tôi đã làm anh thất vọng.",
+      "bad": "You have every rights to be upset. We let you down.",
+      "tip": "“Every” + danh từ số ít: “every right”. Công nhận cảm xúc trước khi giải thích thì khách dễ nghe hơn.",
+      "word": {
+        "en": "let down",
+        "ipa": "/let ˈdaʊn/",
+        "vi": "làm thất vọng"
+      }
+    },
+    {
+      "id": "c1-khung-hoang-2",
+      "cue": "Đưa bản tóm tắt: những gì đã biết đến giờ và những gì chưa biết.",
+      "en": "Here's what we *know* so far, and what we *don't*.",
+      "vi": "Đây là những gì đến giờ chúng tôi đã biết và chưa biết.",
+      "bad": "Here's what do we know so far, and what we don't.",
+      "tip": "Sau “here’s what” không đảo ngữ. Nói cả điều chưa biết khiến phần đã biết đáng tin hơn.",
+      "word": {
+        "en": "so far",
+        "ipa": "/soʊ ˈfɑːr/",
+        "vi": "cho đến giờ"
+      }
+    },
+    {
+      "id": "c1-khung-hoang-3",
+      "cue": "Không hứa suông: bạn không muốn hứa điều mình không làm được.",
+      "en": "I don't want to promise anything I can't de*liv*er.",
+      "vi": "Tôi không muốn hứa điều mà tôi không làm được.",
+      "bad": "I don't want to promise anything I can't deliver it.",
+      "tip": "“Anything” đã là tân ngữ của “deliver”, không thêm “it”. Câu này từ chối hứa mà vẫn giữ được chữ tín.",
+      "word": {
+        "en": "deliver",
+        "ipa": "/dɪˈlɪvɚ/",
+        "vi": "làm được điều đã hứa"
+      }
+    },
+    {
+      "id": "c1-khung-hoang-4",
+      "cue": "Hướng về ưu tiên: quan trọng nhất lúc này là đưa trang web của khách chạy lại.",
+      "en": "What matters *most* right now is getting your site back on*line*.",
+      "vi": "Quan trọng nhất lúc này là đưa trang web của anh chạy lại.",
+      "bad": "What matters most right now is get your site back online.",
+      "tip": "Sau “is” ở đây cần “getting” hoặc “to get”. Dùng khi cuộc nói chuyện sa vào chuyện đổ lỗi.",
+      "word": {
+        "en": "matter",
+        "ipa": "/ˈmætɚ/",
+        "vi": "quan trọng"
+      }
+    },
+    {
+      "id": "c1-khung-hoang-5",
+      "cue": "Hẹn giải thích: khắc phục xong, bạn sẽ trình bày rõ sai sót ở đâu.",
+      "en": "Once this is *fixed*, I'll walk you through what went *wrong*.",
+      "vi": "Khắc phục xong, tôi sẽ trình bày rõ với anh sai sót ở đâu.",
+      "bad": "Once this will be fixed, I'll walk you through what went wrong.",
+      "tip": "Sau “once” chỉ tương lai, dùng hiện tại: “is fixed”. Hẹn rõ như vậy để khách biết mình không né tránh.",
+      "word": {
+        "en": "walk through",
+        "ipa": "/ˌwɔːk ˈθruː/",
+        "vi": "trình bày từng bước"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Our online store has been down since six. We're losing sales every minute!",
+      "vi": "Cửa hàng trực tuyến của tôi sập từ sáu giờ rồi. Mỗi phút là mất thêm đơn!"
+    },
+    {
+      "phrase": "c1-khung-hoang-1"
+    },
+    {
+      "en": "Yes, you did. So what's going on?",
+      "vi": "Đúng là thế. Vậy chuyện gì đang xảy ra?"
+    },
+    {
+      "phrase": "c1-khung-hoang-2"
+    },
+    {
+      "en": "I'm reading your report now. You still don't know who made the mistake?",
+      "vi": "Tôi đang đọc báo cáo của bên anh. Vẫn chưa biết ai gây ra lỗi à?"
+    },
+    {
+      "phrase": "c1-khung-hoang-4"
+    },
+    {
+      "en": "Fine. Can you promise it will be up in an hour?",
+      "vi": "Được. Anh hứa một tiếng nữa sẽ chạy lại được không?"
+    },
+    {
+      "phrase": "c1-khung-hoang-3"
+    },
+    {
+      "en": "At least that's honest. But I'll want a full explanation.",
+      "vi": "Ít ra anh cũng thật thà. Nhưng tôi sẽ cần lời giải thích đầy đủ."
+    },
+    {
+      "phrase": "c1-khung-hoang-5"
+    },
+    {
+      "en": "Good. Call me every thirty minutes until then.",
+      "vi": "Tốt. Từ giờ đến lúc đó, cứ ba mươi phút gọi cho tôi một lần."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I just heard that some of our customers' details got out. What happened?",
+      "vi": "Tôi vừa nghe nói thông tin của một số khách bên tôi bị lộ. Đã có chuyện gì?"
+    },
+    {
+      "phrase": "c1-khung-hoang-2"
+    },
+    {
+      "en": "So it's names and emails, and maybe passwords. This is terrible.",
+      "vi": "Vậy là lộ tên và email, và có thể cả mật khẩu. Thật tệ hại."
+    },
+    {
+      "phrase": "c1-khung-hoang-1"
+    },
+    {
+      "en": "Can you promise me nothing else will get out?",
+      "vi": "Anh có hứa được là sẽ không lộ thêm gì nữa không?"
+    },
+    {
+      "phrase": "c1-khung-hoang-3"
+    },
+    {
+      "en": "I understand. But my boss will ask how this happened.",
+      "vi": "Tôi hiểu. Nhưng sếp tôi sẽ hỏi vì sao lại xảy ra chuyện này."
+    },
+    {
+      "phrase": "c1-khung-hoang-5"
+    },
+    {
+      "en": "OK. Let's talk again this evening.",
+      "vi": "Được. Tối nay ta nói chuyện lại nhé."
+    }
+  ]
+}

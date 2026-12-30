@@ -1,0 +1,149 @@
+{
+  "id": "hen-gio",
+  "order": 201,
+  "level": 2,
+  "group": "chung",
+  "name": "Hẹn giờ gặp",
+  "place": "Nhắn hẹn cà phê cuối tuần",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "are-free",
+      "cue": "Hỏi bạn mình thứ Bảy có rảnh không.",
+      "en": "Are you *free* on *Sat*urday?",
+      "vi": "Thứ Bảy bạn rảnh không?",
+      "bad": "Do you free on Saturday?",
+      "tip": "“Free” là tính từ nên đi với “are”, không đi với “do”.",
+      "word": {
+        "en": "free",
+        "ipa": "/friː/",
+        "vi": "rảnh"
+      }
+    },
+    {
+      "id": "cant-make",
+      "cue": "Từ chối: 12 giờ trưa bạn không đến được.",
+      "en": "Sorry, I can't *make* it at *noon*.",
+      "vi": "Tiếc quá, 12 giờ trưa mình không đến được.",
+      "tip": "“Make it” là đến được, kịp giờ. Nói rõ “can’t” để không bị nghe thành “can”.",
+      "word": {
+        "en": "noon",
+        "ipa": "/nuːn/",
+        "vi": "12 giờ trưa"
+      }
+    },
+    {
+      "id": "how-about",
+      "cue": "Đề xuất gặp lúc 3 giờ.",
+      "en": "How about *three* o'*clock*?",
+      "vi": "3 giờ thì sao?",
+      "bad": "How about in three o'clock?",
+      "tip": "Sau “how about” nói thẳng giờ. Đặt lưỡi giữa hai răng cho âm “th” trong “three”.",
+      "word": {
+        "en": "three",
+        "ipa": "/θriː/",
+        "vi": "số ba"
+      }
+    },
+    {
+      "id": "where-meet",
+      "cue": "Hỏi nên gặp nhau ở đâu.",
+      "en": "Where should we *meet*?",
+      "vi": "Mình nên gặp ở đâu?",
+      "bad": "Where we should meet?",
+      "tip": "Khi hỏi, “should” đứng trước “we”.",
+      "word": {
+        "en": "should",
+        "ipa": "/ʃʊd/",
+        "vi": "nên"
+      }
+    },
+    {
+      "id": "see-then",
+      "cue": "Đồng ý và hẹn gặp vào lúc đó.",
+      "en": "*Great*. See you *then*!",
+      "vi": "Tuyệt. Hẹn gặp bạn lúc đó nhé!",
+      "bad": "See you that time.",
+      "tip": "“Then” là lúc đó, dùng khi đã hẹn giờ xong.",
+      "word": {
+        "en": "then",
+        "ipa": "/ðen/",
+        "vi": "lúc đó"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "are-free"
+    },
+    {
+      "en": "Yes, I am. Do you want to get coffee at noon?",
+      "vi": "Có. Bạn muốn đi cà phê lúc 12 giờ trưa không?"
+    },
+    {
+      "phrase": "cant-make"
+    },
+    {
+      "en": "No problem. What time is good for you?",
+      "vi": "Không sao. Mấy giờ thì tiện cho bạn?"
+    },
+    {
+      "phrase": "how-about"
+    },
+    {
+      "en": "Three is perfect.",
+      "vi": "3 giờ là đẹp."
+    },
+    {
+      "phrase": "where-meet"
+    },
+    {
+      "en": "At the café near the park.",
+      "vi": "Ở quán cà phê gần công viên."
+    },
+    {
+      "phrase": "see-then"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hi! Let's have lunch this week.",
+      "vi": "Chào! Tuần này mình đi ăn trưa đi."
+    },
+    {
+      "phrase": "are-free"
+    },
+    {
+      "en": "Yes, I am. Is noon OK?",
+      "vi": "Có, mình rảnh. 12 giờ trưa được không?"
+    },
+    {
+      "phrase": "cant-make"
+    },
+    {
+      "en": "That's OK. What time is better for you?",
+      "vi": "Không sao. Mấy giờ thì tiện cho bạn?"
+    },
+    {
+      "phrase": "how-about"
+    },
+    {
+      "en": "Three is fine. Let's have coffee, then.",
+      "vi": "3 giờ cũng được. Vậy mình uống cà phê nhé."
+    },
+    {
+      "phrase": "where-meet"
+    },
+    {
+      "en": "At the bookstore café.",
+      "vi": "Ở quán cà phê trong hiệu sách."
+    },
+    {
+      "phrase": "see-then"
+    },
+    {
+      "en": "See you!",
+      "vi": "Hẹn gặp nhé!"
+    }
+  ]
+}

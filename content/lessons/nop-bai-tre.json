@@ -1,0 +1,158 @@
+{
+  "id": "nop-bai-tre",
+  "order": 206,
+  "level": 2,
+  "group": "hoc",
+  "name": "Xin nộp bài muộn",
+  "place": "Sau giờ học",
+  "who": "Giáo viên",
+  "phrases": [
+    {
+      "id": "more-days",
+      "cue": "Xin thêm hai ngày để làm bài.",
+      "en": "Could I have two more *days*, please?",
+      "vi": "Em xin thêm hai ngày được không ạ?",
+      "bad": "Could I have more two days?",
+      "tip": "Số đứng trước “more”: “two more days”.",
+      "word": {
+        "en": "day",
+        "ipa": "/deɪ/",
+        "vi": "ngày"
+      }
+    },
+    {
+      "id": "was-sick",
+      "cue": "Giải thích: tuần trước bạn bị ốm.",
+      "en": "I was *sick* last *week*.",
+      "vi": "Tuần trước em bị ốm ạ.",
+      "bad": "I was sick in last week.",
+      "tip": "Trước “last week”, “last night” không có “in” hay “on”.",
+      "word": {
+        "en": "sick",
+        "ipa": "/sɪk/",
+        "vi": "ốm"
+      }
+    },
+    {
+      "id": "almost-done",
+      "cue": "Nói bạn gần làm xong rồi.",
+      "en": "I'm *al*most *done*.",
+      "vi": "Em gần xong rồi ạ.",
+      "bad": "I almost done.",
+      "tip": "“Done” ở đây như một tính từ nên cần “I’m”.",
+      "word": {
+        "en": "almost",
+        "ipa": "/ˈɔːlmoʊst/",
+        "vi": "gần như"
+      }
+    },
+    {
+      "id": "hand-in",
+      "cue": "Hỏi xem thứ Hai nộp được không.",
+      "en": "Can I hand it *in* on *Mon*day?",
+      "vi": "Thứ Hai em nộp được không ạ?",
+      "bad": "Can I hand in it on Monday?",
+      "tip": "“It” đứng giữa: “hand it in”.",
+      "word": {
+        "en": "hand in",
+        "ipa": "/hænd ˈɪn/",
+        "vi": "nộp"
+      }
+    },
+    {
+      "id": "email-it",
+      "cue": "Hỏi có nên gửi bài qua email không.",
+      "en": "Should I *e*mail it to you?",
+      "vi": "Em có nên gửi qua email cho cô không ạ?",
+      "bad": "Should I email to you it?",
+      "tip": "Thứ tự là: email + bài + “to” + người nhận.",
+      "word": {
+        "en": "email",
+        "ipa": "/ˈiːmeɪl/",
+        "vi": "gửi email"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "The essay is due today. Do you have yours?",
+      "vi": "Hôm nay là hạn nộp bài viết. Bài của em đâu?"
+    },
+    {
+      "phrase": "more-days"
+    },
+    {
+      "en": "Why? What happened?",
+      "vi": "Sao vậy? Có chuyện gì à?"
+    },
+    {
+      "phrase": "was-sick"
+    },
+    {
+      "en": "Oh, I hope you're better now. How much is left?",
+      "vi": "Ồ, mong là em đỡ rồi. Còn nhiều không?"
+    },
+    {
+      "phrase": "almost-done"
+    },
+    {
+      "en": "Good. But I'm not here on Thursday or Friday.",
+      "vi": "Tốt. Nhưng thứ Năm, thứ Sáu cô không có ở trường."
+    },
+    {
+      "phrase": "hand-in"
+    },
+    {
+      "en": "Yes, Monday is fine.",
+      "vi": "Được, thứ Hai cũng được."
+    },
+    {
+      "phrase": "email-it"
+    },
+    {
+      "en": "No, please bring it to class.",
+      "vi": "Không, em mang đến lớp nhé."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I don't have your homework. What happened?",
+      "vi": "Cô chưa có bài tập của em. Có chuyện gì vậy?"
+    },
+    {
+      "phrase": "was-sick"
+    },
+    {
+      "en": "I'm sorry to hear that. Did you start it?",
+      "vi": "Cô rất tiếc. Em đã bắt đầu làm chưa?"
+    },
+    {
+      "phrase": "almost-done"
+    },
+    {
+      "en": "OK. When can I have it?",
+      "vi": "Được. Khi nào cô nhận được?"
+    },
+    {
+      "phrase": "hand-in"
+    },
+    {
+      "en": "Monday is too late. I need it this week.",
+      "vi": "Thứ Hai thì muộn quá. Cô cần trong tuần này."
+    },
+    {
+      "phrase": "more-days"
+    },
+    {
+      "en": "All right. Two days, but no more.",
+      "vi": "Được rồi. Hai ngày thôi nhé."
+    },
+    {
+      "phrase": "email-it"
+    },
+    {
+      "en": "Yes, please do.",
+      "vi": "Ừ, em gửi đi."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "b2-mo-quan-he",
+  "order": 438,
+  "level": 4,
+  "group": "lam",
+  "name": "Mở rộng quan hệ công việc",
+  "place": "Hội thảo ngành, giờ giải lao",
+  "who": "Người cùng ngành",
+  "free": "Bạn gặp đúng người mình ngưỡng mộ ở hội thảo và chỉ có một phút. Giới thiệu bản thân và xin một cái hẹn.",
+  "phrases": [
+    {
+      "id": "b2-mo-quan-he-1",
+      "cue": "Mở lời: khen bài nói của họ.",
+      "en": "I *real*ly enjoyed your *talk*.",
+      "vi": "Tôi rất thích bài nói của anh/chị.",
+      "bad": "I really enjoyed with your talk.",
+      "tip": "“Enjoy” + thứ mình thích, không có “with”.",
+      "word": {
+        "en": "enjoy",
+        "ipa": "/ɪnˈdʒɔɪ/",
+        "vi": "thích, thưởng thức"
+      }
+    },
+    {
+      "id": "b2-mo-quan-he-2",
+      "cue": "Nói bạn cũng đang làm về vấn đề tương tự.",
+      "en": "I'm working on something *sim*ilar.",
+      "vi": "Tôi cũng đang làm một thứ tương tự.",
+      "bad": "I'm working on something similarly.",
+      "tip": "Sau “something” dùng tính từ: “something similar”.",
+      "word": {
+        "en": "similar",
+        "ipa": "/ˈsɪmələr/",
+        "vi": "tương tự"
+      }
+    },
+    {
+      "id": "b2-mo-quan-he-3",
+      "cue": "Xin lời khuyên cho người mới bắt đầu.",
+      "en": "What ad*vice* would you give someone just starting *out*?",
+      "vi": "Anh/chị có lời khuyên gì cho người mới bắt đầu không?",
+      "bad": "What advices would you give someone just starting out?",
+      "tip": "“Advice” không đếm được nên không thêm “s”.",
+      "word": {
+        "en": "advice",
+        "ipa": "/ədˈvaɪs/",
+        "vi": "lời khuyên"
+      }
+    },
+    {
+      "id": "b2-mo-quan-he-4",
+      "cue": "Hỏi có thể kết nối trên mạng không.",
+      "en": "Would you mind if we con*nect*ed on*line*?",
+      "vi": "Mình kết nối trên mạng được không ạ?",
+      "bad": "Would you mind if we connecting online?",
+      "tip": "“Would you mind if” + quá khứ. Đồng ý thì họ đáp “Not at all”.",
+      "word": {
+        "en": "connect",
+        "ipa": "/kəˈnekt/",
+        "vi": "kết nối"
+      }
+    },
+    {
+      "id": "b2-mo-quan-he-5",
+      "cue": "Đề nghị hôm nào cà phê để học hỏi kinh nghiệm của họ.",
+      "en": "I'd love to pick your *brain* over *cof*fee sometime.",
+      "vi": "Hôm nào tôi mời anh/chị cà phê để học hỏi thêm nhé.",
+      "bad": "I'd love to pick up your brain over coffee sometime.",
+      "tip": "“Pick your brain” là hỏi để học kinh nghiệm. Không có “up”.",
+      "word": {
+        "en": "pick your brain",
+        "ipa": "/ˌpɪk jɚ ˈbreɪn/",
+        "vi": "học hỏi kinh nghiệm của bạn"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Is this seat free? I need to rest after all that speaking!",
+      "vi": "Ghế này trống không? Nói nhiều quá, tôi phải nghỉ chút!"
+    },
+    {
+      "phrase": "b2-mo-quan-he-1"
+    },
+    {
+      "en": "Thank you! Do you work with online learning, too?",
+      "vi": "Cảm ơn bạn! Bạn cũng làm về học trực tuyến à?"
+    },
+    {
+      "phrase": "b2-mo-quan-he-2"
+    },
+    {
+      "en": "How interesting! I'd love to hear more, but I have to go soon.",
+      "vi": "Thú vị quá! Tôi muốn nghe thêm lắm, mà sắp phải đi rồi."
+    },
+    {
+      "phrase": "b2-mo-quan-he-5"
+    },
+    {
+      "en": "Sure, but I'm flying home tonight.",
+      "vi": "Được chứ, nhưng tối nay tôi bay về rồi."
+    },
+    {
+      "phrase": "b2-mo-quan-he-4"
+    },
+    {
+      "en": "Not at all. Here's my name.",
+      "vi": "Được chứ. Tên tôi đây."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hi. Did you come to any talks this morning?",
+      "vi": "Chào bạn. Sáng nay bạn có nghe buổi nào không?"
+    },
+    {
+      "phrase": "b2-mo-quan-he-1"
+    },
+    {
+      "en": "Oh, you heard mine! Thanks. I've done this for fifteen years.",
+      "vi": "Ồ, bạn nghe bài của tôi à! Cảm ơn. Tôi làm việc này mười lăm năm rồi."
+    },
+    {
+      "phrase": "b2-mo-quan-he-3"
+    },
+    {
+      "en": "Listen to your users. They know best.",
+      "vi": "Hãy lắng nghe người dùng. Họ hiểu rõ nhất."
+    },
+    {
+      "phrase": "b2-mo-quan-he-4"
+    },
+    {
+      "en": "Not at all. I'd like to see your work.",
+      "vi": "Được chứ. Tôi cũng muốn xem việc bạn làm."
+    },
+    {
+      "phrase": "b2-mo-quan-he-5"
+    },
+    {
+      "en": "Great. I'm free next Thursday.",
+      "vi": "Hay đấy. Thứ Năm tuần sau tôi rảnh."
+    }
+  ]
+}

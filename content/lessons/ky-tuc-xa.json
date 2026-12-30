@@ -1,0 +1,150 @@
+{
+  "id": "ky-tuc-xa",
+  "order": 225,
+  "level": 2,
+  "group": "hoc",
+  "name": "Ở ký túc xá",
+  "place": "Phòng ký túc xá, buổi tối",
+  "who": "Bạn cùng phòng",
+  "phrases": [
+    {
+      "id": "early-class",
+      "cue": "Nói sáng mai bạn có lớp sớm.",
+      "en": "I have an *ear*ly *class* tomorrow.",
+      "vi": "Mai mình có lớp sớm.",
+      "bad": "I have a early class tomorrow.",
+      "tip": "“Early” bắt đầu bằng nguyên âm nên dùng “an”.",
+      "word": {
+        "en": "early",
+        "ipa": "/ˈɝːli/",
+        "vi": "sớm"
+      }
+    },
+    {
+      "id": "turn-down",
+      "cue": "Nhờ bạn ấy vặn nhỏ nhạc.",
+      "en": "Could you turn the *mus*ic *down*?",
+      "vi": "Bạn vặn nhỏ nhạc được không?",
+      "bad": "Could you small the music?",
+      "tip": "“Turn down” là vặn nhỏ. “Turn off” là tắt hẳn.",
+      "word": {
+        "en": "turn down",
+        "ipa": "/tɝːn ˈdaʊn/",
+        "vi": "vặn nhỏ"
+      }
+    },
+    {
+      "id": "open-window",
+      "cue": "Hỏi mở cửa sổ có được không.",
+      "en": "Is it OK if I *o*pen the *win*dow?",
+      "vi": "Mình mở cửa sổ được không?",
+      "bad": "Is it OK I open the window?",
+      "tip": "Đừng bỏ “if”. Câu này hỏi ý người khác rất lịch sự.",
+      "word": {
+        "en": "open",
+        "ipa": "/ˈoʊpən/",
+        "vi": "mở"
+      }
+    },
+    {
+      "id": "whose-turn",
+      "cue": "Hỏi đến lượt ai dọn phòng.",
+      "en": "Whose *turn* is it to *clean*?",
+      "vi": "Đến lượt ai dọn phòng?",
+      "bad": "Who turn to clean?",
+      "tip": "“Whose” là của ai. Đọc giống “who’s”.",
+      "word": {
+        "en": "turn",
+        "ipa": "/tɝːn/",
+        "vi": "lượt"
+      }
+    },
+    {
+      "id": "help-yourself",
+      "cue": "Mời bạn ấy cứ tự nhiên ăn hoa quả.",
+      "en": "Help your*self* to some *fruit*.",
+      "vi": "Cứ tự nhiên ăn hoa quả nhé.",
+      "tip": "“Help yourself” là cứ tự nhiên lấy, không phải tự giúp mình.",
+      "word": {
+        "en": "fruit",
+        "ipa": "/fruːt/",
+        "vi": "hoa quả"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hey, are you going to bed already?",
+      "vi": "Ơ, bạn đi ngủ rồi à?"
+    },
+    {
+      "phrase": "early-class"
+    },
+    {
+      "en": "Oh, sorry! Is my music too loud?",
+      "vi": "Ôi, xin lỗi! Nhạc của mình to quá à?"
+    },
+    {
+      "phrase": "turn-down"
+    },
+    {
+      "en": "Sure. It's hot in here, isn't it?",
+      "vi": "Được chứ. Trong này nóng nhỉ?"
+    },
+    {
+      "phrase": "open-window"
+    },
+    {
+      "en": "Yes, please do. This room is so messy!",
+      "vi": "Ừ, mở đi. Phòng này bừa quá!"
+    },
+    {
+      "phrase": "whose-turn"
+    },
+    {
+      "en": "Mine. I'll do it tomorrow.",
+      "vi": "Lượt mình. Mai mình dọn."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "What a long day! I'm so hungry.",
+      "vi": "Một ngày dài quá! Mình đói lắm."
+    },
+    {
+      "phrase": "help-yourself"
+    },
+    {
+      "en": "Thanks! Wow, the floor is really dirty.",
+      "vi": "Cảm ơn! Trời, sàn nhà bẩn quá."
+    },
+    {
+      "phrase": "whose-turn"
+    },
+    {
+      "en": "Yours, I think!",
+      "vi": "Lượt bạn đấy!"
+    },
+    {
+      "phrase": "open-window"
+    },
+    {
+      "en": "Go ahead. I love this song! Is it too loud?",
+      "vi": "Mở đi. Mình thích bài này quá! Có to quá không?"
+    },
+    {
+      "phrase": "turn-down"
+    },
+    {
+      "en": "OK. Are you tired?",
+      "vi": "Ừ. Bạn mệt à?"
+    },
+    {
+      "phrase": "early-class"
+    },
+    {
+      "en": "I see. Good night!",
+      "vi": "Mình hiểu rồi. Ngủ ngon nhé!"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "pv-nhan-viec",
+  "order": 910,
+  "pack": "phong-van",
+  "group": "lam",
+  "name": "Trao đổi khi được nhận việc",
+  "place": "Cuộc gọi báo trúng tuyển",
+  "who": "Nhà tuyển dụng",
+  "phrases": [
+    {
+      "id": "pv-nhan-viec-1",
+      "cue": "Cảm ơn vì lời mời làm việc và nói bạn rất háo hức.",
+      "en": "Thank you for the *of*fer. I'm really ex*cit*ed.",
+      "vi": "Cảm ơn anh đã mời em vào làm. Em háo hức lắm ạ.",
+      "bad": "Thank you for the offer. I'm really exciting.",
+      "tip": "“Excited” là mình thấy háo hức. “Exciting” là thứ gì đó thú vị.",
+      "word": {
+        "en": "offer",
+        "ipa": "/ˈɔːfɚ/",
+        "vi": "lời mời làm việc"
+      }
+    },
+    {
+      "id": "pv-nhan-viec-2",
+      "cue": "Hỏi mức lương có thể linh hoạt không.",
+      "en": "Is there any flexi*bil*ity on the *sal*ary?",
+      "vi": "Mức lương có thể linh hoạt không ạ?",
+      "bad": "Is there any flexible on the salary?",
+      "tip": "Sau “any” ở đây cần danh từ: “flexibility”. “Flexible” là tính từ.",
+      "word": {
+        "en": "flexibility",
+        "ipa": "/ˌfleksəˈbɪləti/",
+        "vi": "sự linh hoạt"
+      }
+    },
+    {
+      "id": "pv-nhan-viec-3",
+      "cue": "Nói bạn cần báo trước cho công ty hiện tại 30 ngày.",
+      "en": "I need to *give* my company thirty days' *no*tice.",
+      "vi": "Em cần báo trước cho công ty hiện tại 30 ngày ạ.",
+      "bad": "I need to notice my company thirty days.",
+      "tip": "Báo trước khi nghỉ việc là “give notice”. Động từ “notice” nghĩa là để ý thấy.",
+      "word": {
+        "en": "notice",
+        "ipa": "/ˈnoʊtɪs/",
+        "vi": "sự báo trước"
+      }
+    },
+    {
+      "id": "pv-nhan-viec-4",
+      "cue": "Hỏi bạn có thể bắt đầu vào mùng 1 tháng 3 không.",
+      "en": "Could I *start* on March *first*?",
+      "vi": "Em bắt đầu vào mùng 1 tháng 3 được không ạ?",
+      "bad": "Could I start in March first?",
+      "tip": "Có ngày cụ thể thì dùng “on”. Chỉ có tháng thì dùng “in”.",
+      "word": {
+        "en": "start",
+        "ipa": "/stɑːrt/",
+        "vi": "bắt đầu"
+      }
+    },
+    {
+      "id": "pv-nhan-viec-5",
+      "cue": "Xin thời gian đến thứ Sáu để quyết định.",
+      "en": "Could I have until *Fri*day to de*cide*?",
+      "vi": "Cho em đến thứ Sáu để quyết định được không ạ?",
+      "bad": "Could I have until Friday for decide?",
+      "tip": "Để làm gì thì dùng “to” + động từ: “to decide”.",
+      "word": {
+        "en": "decide",
+        "ipa": "/dɪˈsaɪd/",
+        "vi": "quyết định"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Good news, Linh. We'd like to offer you the job.",
+      "vi": "Tin vui đây Linh. Bên anh muốn mời em vào làm."
+    },
+    {
+      "phrase": "pv-nhan-viec-1"
+    },
+    {
+      "en": "We are, too. The salary would be eighteen million dong a month.",
+      "vi": "Bên anh cũng vậy. Lương sẽ là 18 triệu đồng một tháng."
+    },
+    {
+      "phrase": "pv-nhan-viec-2"
+    },
+    {
+      "en": "A little. We can go up to twenty. Can you start next week?",
+      "vi": "Một chút. Bên anh có thể lên đến 20 triệu. Tuần sau em bắt đầu được không?"
+    },
+    {
+      "phrase": "pv-nhan-viec-3"
+    },
+    {
+      "en": "I understand. What date is good for you, then?",
+      "vi": "Anh hiểu. Vậy em muốn bắt đầu ngày nào?"
+    },
+    {
+      "phrase": "pv-nhan-viec-4"
+    },
+    {
+      "en": "That works. Welcome to the team!",
+      "vi": "Được đấy. Chào mừng em vào nhóm!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I sent you our offer this morning. Did you see it?",
+      "vi": "Sáng nay anh gửi thư mời làm việc cho em. Em xem chưa?"
+    },
+    {
+      "phrase": "pv-nhan-viec-1"
+    },
+    {
+      "en": "Great. Do you have any questions about it?",
+      "vi": "Tốt quá. Em có câu hỏi gì về thư mời không?"
+    },
+    {
+      "phrase": "pv-nhan-viec-2"
+    },
+    {
+      "en": "I'm afraid not. It's the same for everyone at this level.",
+      "vi": "Anh e là không. Ở cấp này ai cũng như nhau."
+    },
+    {
+      "phrase": "pv-nhan-viec-5"
+    },
+    {
+      "en": "Of course. If you say yes, could you start this month?",
+      "vi": "Tất nhiên rồi. Nếu em đồng ý thì tháng này bắt đầu được không?"
+    },
+    {
+      "phrase": "pv-nhan-viec-3"
+    },
+    {
+      "en": "That's normal. We can wait.",
+      "vi": "Chuyện bình thường mà. Bên anh chờ được."
+    }
+  ]
+}

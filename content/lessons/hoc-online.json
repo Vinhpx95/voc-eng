@@ -1,0 +1,151 @@
+{
+  "id": "hoc-online",
+  "order": 229,
+  "level": 2,
+  "group": "hoc",
+  "name": "Học trực tuyến",
+  "place": "Lớp học qua mạng",
+  "who": "Giáo viên",
+  "phrases": [
+    {
+      "id": "see-screen",
+      "cue": "Báo bạn không thấy màn hình của thầy/cô.",
+      "en": "I can't *see* your *screen*.",
+      "vi": "Em không thấy màn hình của thầy/cô ạ.",
+      "bad": "I can't look your screen.",
+      "tip": "“See” là nhìn thấy. “Look” là chủ động nhìn và cần “at”.",
+      "word": {
+        "en": "screen",
+        "ipa": "/skriːn/",
+        "vi": "màn hình"
+      }
+    },
+    {
+      "id": "internet-slow",
+      "cue": "Nói hôm nay mạng của bạn chậm.",
+      "en": "My *in*ternet is *slow* today.",
+      "vi": "Hôm nay mạng của em chậm ạ.",
+      "bad": "My internet run slow today.",
+      "tip": "Cấu trúc đơn giản: thứ gì đó + “is slow”.",
+      "word": {
+        "en": "internet",
+        "ipa": "/ˈɪntɚnet/",
+        "vi": "mạng internet"
+      }
+    },
+    {
+      "id": "camera-off",
+      "cue": "Xin tắt camera.",
+      "en": "Can I turn my *cam*era *off*?",
+      "vi": "Em tắt camera được không ạ?",
+      "bad": "Can I close my camera?",
+      "tip": "Tắt thiết bị là “turn off”. “Close” dùng cho cửa, sách.",
+      "word": {
+        "en": "camera",
+        "ipa": "/ˈkæmrə/",
+        "vi": "máy quay, camera"
+      }
+    },
+    {
+      "id": "in-the-chat",
+      "cue": "Nói bạn đã viết câu trả lời vào khung chat.",
+      "en": "I put my *an*swer in the *chat*.",
+      "vi": "Em viết câu trả lời vào khung chat rồi ạ.",
+      "bad": "I put my answer on chat.",
+      "tip": "Quá khứ của “put” vẫn là “put”.",
+      "word": {
+        "en": "chat",
+        "ipa": "/tʃæt/",
+        "vi": "khung trò chuyện"
+      }
+    },
+    {
+      "id": "send-link",
+      "cue": "Nhờ gửi lại đường link.",
+      "en": "Could you send the *link* again?",
+      "vi": "Thầy/cô gửi lại link được không ạ?",
+      "bad": "Could you send again the link?",
+      "tip": "“Again” đứng sau “the link”, không chen vào sau động từ.",
+      "word": {
+        "en": "link",
+        "ipa": "/lɪŋk/",
+        "vi": "đường dẫn"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Good morning, everyone. Can you all see the first page?",
+      "vi": "Chào cả lớp. Các em thấy trang đầu tiên chưa?"
+    },
+    {
+      "phrase": "see-screen"
+    },
+    {
+      "en": "That's strange. Is something wrong?",
+      "vi": "Lạ nhỉ. Có trục trặc gì à?"
+    },
+    {
+      "phrase": "internet-slow"
+    },
+    {
+      "en": "I see. Video needs a fast connection.",
+      "vi": "Cô hiểu. Video cần mạng nhanh."
+    },
+    {
+      "phrase": "camera-off"
+    },
+    {
+      "en": "Yes, that's fine. Now, what's the answer to number one?",
+      "vi": "Được em. Nào, câu 1 đáp án là gì?"
+    },
+    {
+      "phrase": "in-the-chat"
+    },
+    {
+      "en": "I see it. Very good! Next, open the quiz page.",
+      "vi": "Cô thấy rồi. Giỏi lắm! Giờ em mở trang bài kiểm tra nhanh."
+    },
+    {
+      "phrase": "send-link"
+    },
+    {
+      "en": "Sure. Here it is.",
+      "vi": "Được. Đây nhé."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hi! You're five minutes late.",
+      "vi": "Chào em! Em vào muộn 5 phút đấy."
+    },
+    {
+      "phrase": "internet-slow"
+    },
+    {
+      "en": "That's OK. We're doing a quiz online.",
+      "vi": "Không sao. Cả lớp đang làm bài kiểm tra nhanh trên mạng."
+    },
+    {
+      "phrase": "send-link"
+    },
+    {
+      "en": "There you go. Do number one and show me your answer.",
+      "vi": "Đây nhé. Em làm câu 1 rồi cho cô xem đáp án."
+    },
+    {
+      "phrase": "in-the-chat"
+    },
+    {
+      "en": "Great. Now look at this picture.",
+      "vi": "Tốt lắm. Giờ nhìn bức tranh này nhé."
+    },
+    {
+      "phrase": "see-screen"
+    },
+    {
+      "en": "Oh, sorry! There, you can see it now.",
+      "vi": "Ồ, xin lỗi! Rồi, giờ em xem được rồi nhé."
+    }
+  ]
+}

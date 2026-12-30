@@ -1,0 +1,144 @@
+{
+  "id": "c1-van-de-xa-hoi",
+  "order": 506,
+  "level": 5,
+  "group": "chung",
+  "name": "Bàn chuyện xã hội",
+  "place": "Bữa trưa bàn chuyện giờ làm",
+  "who": "Người quen",
+  "free": "Thành phố định cấm xe máy ở trung tâm. Bạn đang ngồi với một người ủng hộ hết mình: nói một phút để họ thấy cả mặt được lẫn mặt mất, mà không cãi nhau.",
+  "phrases": [
+    {
+      "id": "c1-van-de-xa-hoi-1",
+      "cue": "Nói bạn rất ủng hộ giảm giờ làm, nhưng chuyện không đơn giản thế.",
+      "en": "I'm all *for* shorter hours, but it's not that *sim*ple.",
+      "vi": "Mình rất ủng hộ giảm giờ làm, nhưng chuyện không đơn giản thế.",
+      "bad": "I'm all for work shorter hours, but it's not that simple.",
+      "tip": "Sau “for” dùng danh từ hoặc -ing: “working shorter hours”. Tỏ ý ủng hộ trước thì chữ “but” nghe bớt đối đầu.",
+      "word": {
+        "en": "be all for",
+        "ipa": "/bi ˌɔːl ˈfɔːr/",
+        "vi": "rất ủng hộ"
+      }
+    },
+    {
+      "id": "c1-van-de-xa-hoi-2",
+      "cue": "Công nhận điều đó có thể đúng với dân văn phòng, rồi hỏi còn y tá thì sao.",
+      "en": "That may be true for *of*fice workers, but what about *nurs*es?",
+      "vi": "Với dân văn phòng thì có thể đúng, nhưng còn y tá thì sao?",
+      "bad": "That may true for office workers, but what about nurses?",
+      "tip": "Trước tính từ phải có “be”: “may be true”, không phải “may true”. Cụm này công nhận một phần, chưa đồng ý hẳn.",
+      "word": {
+        "en": "nurse",
+        "ipa": "/nɝːs/",
+        "vi": "y tá"
+      }
+    },
+    {
+      "id": "c1-van-de-xa-hoi-3",
+      "cue": "Nhận xét người ta hay đổ lỗi cho người lao động, trong khi vấn đề nằm ở hệ thống.",
+      "en": "We tend to blame the *work*ers when the *sys*tem is the problem.",
+      "vi": "Ta hay đổ lỗi cho người lao động, trong khi vấn đề nằm ở hệ thống.",
+      "bad": "We tend to blame for the workers when the system is the problem.",
+      "tip": "“Blame” + người, không có “for” ở giữa. Dùng “we tend to” thay cho “you” để không chỉ trích người đang nói chuyện.",
+      "word": {
+        "en": "blame",
+        "ipa": "/bleɪm/",
+        "vi": "đổ lỗi"
+      }
+    },
+    {
+      "id": "c1-van-de-xa-hoi-4",
+      "cue": "Nói phải đánh đổi giữa kiếm nhiều hơn và có nhiều thời gian hơn.",
+      "en": "There's a *trade*-off between earning *more* and having more *time*.",
+      "vi": "Phải đánh đổi giữa kiếm nhiều tiền hơn và có nhiều thời gian hơn.",
+      "bad": "There's a trade-off between earn more and have more time.",
+      "tip": "Sau “between” dùng -ing: “earning… and having…”. Từ “trade-off” cho thấy bạn nhìn cả hai mặt.",
+      "word": {
+        "en": "trade-off",
+        "ipa": "/ˈtreɪd ɔːf/",
+        "vi": "sự đánh đổi"
+      }
+    },
+    {
+      "id": "c1-van-de-xa-hoi-5",
+      "cue": "Làm rõ ý: bạn không nói là nó sai, bạn nói là nó có cái giá.",
+      "en": "I'm not saying it's *wrong*. I'm saying it comes at a *cost*.",
+      "vi": "Mình không nói là nó sai. Ý mình là nó có cái giá của nó.",
+      "tip": "Dùng khi người kia hiểu ý bạn gay gắt hơn thực tế. Nhấn “wrong” và “cost” để làm rõ sự khác nhau.",
+      "word": {
+        "en": "come at a cost",
+        "ipa": "/ˌkʌm ət ə ˈkɔːst/",
+        "vi": "có cái giá phải trả"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I think everyone should work four days a week.",
+      "vi": "Mình nghĩ ai cũng nên làm bốn ngày một tuần."
+    },
+    {
+      "phrase": "c1-van-de-xa-hoi-1"
+    },
+    {
+      "en": "Why not? People would get the same work done in less time.",
+      "vi": "Sao lại không? Người ta vẫn làm xong từng ấy việc trong thời gian ngắn hơn."
+    },
+    {
+      "phrase": "c1-van-de-xa-hoi-2"
+    },
+    {
+      "en": "Good point. Hospitals can't close on Fridays. But in offices, people waste hours every day.",
+      "vi": "Có lý. Bệnh viện đâu thể nghỉ thứ Sáu. Nhưng ở văn phòng, ngày nào người ta cũng lãng phí hàng giờ."
+    },
+    {
+      "phrase": "c1-van-de-xa-hoi-3"
+    },
+    {
+      "en": "Maybe you're right. Still, shorter hours could mean less pay.",
+      "vi": "Có lẽ bạn đúng. Nhưng giảm giờ có thể là giảm lương."
+    },
+    {
+      "phrase": "c1-van-de-xa-hoi-4"
+    },
+    {
+      "en": "And most families I know would choose the money.",
+      "vi": "Mà phần lớn các gia đình mình biết sẽ chọn tiền."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "You look shocked. Is it so bad that I work until nine every night?",
+      "vi": "Trông bạn sốc thế. Tối nào mình cũng làm đến chín giờ thì tệ lắm à?"
+    },
+    {
+      "phrase": "c1-van-de-xa-hoi-5"
+    },
+    {
+      "en": "What cost? I'm making twice as much as last year.",
+      "vi": "Giá nào chứ? Mình kiếm được gấp đôi năm ngoái mà."
+    },
+    {
+      "phrase": "c1-van-de-xa-hoi-4"
+    },
+    {
+      "en": "I can rest later. The people who complain just aren't working hard enough.",
+      "vi": "Nghỉ thì để sau. Mấy người kêu ca là do làm chưa đủ chăm thôi."
+    },
+    {
+      "phrase": "c1-van-de-xa-hoi-3"
+    },
+    {
+      "en": "Hmm. So you want a law to cut working hours?",
+      "vi": "Hừm. Thế bạn muốn có luật giảm giờ làm à?"
+    },
+    {
+      "phrase": "c1-van-de-xa-hoi-1"
+    },
+    {
+      "en": "It never is. But you've made me think.",
+      "vi": "Có bao giờ đơn giản đâu. Nhưng bạn làm mình phải nghĩ đấy."
+    }
+  ]
+}

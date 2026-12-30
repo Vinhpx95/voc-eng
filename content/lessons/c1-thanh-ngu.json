@@ -1,0 +1,145 @@
+{
+  "id": "c1-thanh-ngu",
+  "order": 503,
+  "level": 5,
+  "group": "chung",
+  "name": "Thành ngữ đúng chỗ",
+  "place": "Quán cà phê với bạn thân",
+  "who": "Bạn thân",
+  "free": "Nhóm bạn đang lo vì nghe đồn chuyến đi chung sắp bị hủy. Nói một phút để trấn an cả nhóm và cho họ biết đâu mới là tin đáng tin.",
+  "phrases": [
+    {
+      "id": "c1-thanh-ngu-1",
+      "cue": "Vào thẳng chuyện: bạn không muốn vòng vo nên sẽ nói luôn.",
+      "en": "I don't want to beat around the *bush*, so I'll just *say* it.",
+      "vi": "Mình không muốn vòng vo nên mình nói thẳng nhé.",
+      "bad": "I don't want to go around the bush, so I'll just say it.",
+      "tip": "Thành ngữ cố định là “beat around the bush”, không thay “beat” bằng “go”. Hợp để mở đầu chuyện khó nói.",
+      "word": {
+        "en": "beat around the bush",
+        "ipa": "/ˌbiːt əˌraʊnd ðə ˈbʊʃ/",
+        "vi": "nói vòng vo"
+      }
+    },
+    {
+      "id": "c1-thanh-ngu-2",
+      "cue": "Nói hai người cùng cảnh ngộ: bạn cũng chưa bắt đầu.",
+      "en": "We're in the same *boat*. I haven't started *ei*ther.",
+      "vi": "Bọn mình cùng cảnh ngộ rồi. Mình cũng chưa bắt đầu.",
+      "bad": "We're in the same boat. I haven't started too.",
+      "tip": "Câu phủ định dùng “either”, không dùng “too”. “In the same boat” hợp để an ủi người đang gặp cùng một khó khăn.",
+      "word": {
+        "en": "in the same boat",
+        "ipa": "/ɪn ðə ˌseɪm ˈboʊt/",
+        "vi": "cùng cảnh ngộ"
+      }
+    },
+    {
+      "id": "c1-thanh-ngu-3",
+      "cue": "Trấn an: chuyện chưa chốt đâu, nên đừng lo quá.",
+      "en": "It's not set in *stone* yet, so don't *wor*ry too much.",
+      "vi": "Chuyện chưa chốt đâu, nên đừng lo quá.",
+      "bad": "It's not set on stone yet, so don't worry too much.",
+      "tip": "Thành ngữ dùng “in stone”, không phải “on stone”. Thường nói ở dạng phủ định: vẫn còn thay đổi được.",
+      "word": {
+        "en": "set in stone",
+        "ipa": "/ˌset ɪn ˈstoʊn/",
+        "vi": "đã chốt, không đổi được nữa"
+      }
+    },
+    {
+      "id": "c1-thanh-ngu-4",
+      "cue": "Khuyên đừng tin hẳn điều đó, vì anh ấy hay nói quá.",
+      "en": "I'd take that with a grain of *salt*. He tends to ex*ag*gerate.",
+      "vi": "Là mình thì mình không tin hẳn đâu. Anh ấy hay nói quá lắm.",
+      "bad": "I'd take that with a little salt. He tends to exaggerate.",
+      "tip": "Cụm cố định là “a grain of salt”, không phải “a little salt”. “Tends to” giúp lời nhận xét về người khác bớt nặng.",
+      "word": {
+        "en": "exaggerate",
+        "ipa": "/ɪɡˈzædʒəreɪt/",
+        "vi": "nói quá, phóng đại"
+      }
+    },
+    {
+      "id": "c1-thanh-ngu-5",
+      "cue": "Xin lỗi: bạn định gọi nhưng quên khuấy mất.",
+      "en": "I was going to *call* you, but it completely slipped my *mind*.",
+      "vi": "Mình định gọi cho bạn mà quên khuấy mất.",
+      "bad": "I was going to call you, but I completely slipped my mind.",
+      "tip": "Chủ ngữ là việc bị quên (“it”), không phải người quên. Câu này nhận lỗi nhẹ nhàng, hợp với chuyện nhỏ.",
+      "word": {
+        "en": "slip my mind",
+        "ipa": "/ˌslɪp maɪ ˈmaɪnd/",
+        "vi": "(việc gì đó) bị mình quên mất"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I waited for your call last night. Is everything OK?",
+      "vi": "Tối qua mình đợi bạn gọi đấy. Có chuyện gì không?"
+    },
+    {
+      "phrase": "c1-thanh-ngu-5"
+    },
+    {
+      "en": "No problem. I needed the time for my wedding speech, but I haven't written a word.",
+      "vi": "Không sao. Mình cũng cần thời gian viết bài phát biểu đám cưới, mà chưa viết được chữ nào."
+    },
+    {
+      "phrase": "c1-thanh-ngu-2"
+    },
+    {
+      "en": "So it's not just me! Huy says there will be a thousand guests.",
+      "vi": "Thế là không chỉ có mình mình! Huy bảo sẽ có một nghìn khách."
+    },
+    {
+      "phrase": "c1-thanh-ngu-4"
+    },
+    {
+      "en": "True, he does. But I also heard we have to speak for ten minutes each.",
+      "vi": "Ừ, đúng thế. Nhưng mình còn nghe nói mỗi người phải nói mười phút."
+    },
+    {
+      "phrase": "c1-thanh-ngu-3"
+    },
+    {
+      "en": "That's a relief. I'll check with the bride tomorrow.",
+      "vi": "Nhẹ cả người. Mai mình hỏi lại cô dâu."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "You look serious. Is it about our apartment?",
+      "vi": "Trông bạn nghiêm trọng thế. Chuyện căn hộ của bọn mình à?"
+    },
+    {
+      "phrase": "c1-thanh-ngu-1"
+    },
+    {
+      "en": "Wait, let me guess. The owner wants us to move out.",
+      "vi": "Khoan, để mình đoán. Chủ nhà muốn bọn mình dọn đi."
+    },
+    {
+      "phrase": "c1-thanh-ngu-3"
+    },
+    {
+      "en": "But the man downstairs says we have to leave this week!",
+      "vi": "Nhưng ông ở tầng dưới bảo bọn mình phải đi trong tuần này!"
+    },
+    {
+      "phrase": "c1-thanh-ngu-4"
+    },
+    {
+      "en": "I hope you're right. I haven't even looked for another place.",
+      "vi": "Mong là bạn nói đúng. Mình còn chưa tìm chỗ khác nữa."
+    },
+    {
+      "phrase": "c1-thanh-ngu-2"
+    },
+    {
+      "en": "Then let's look together this weekend, just in case.",
+      "vi": "Thế cuối tuần này cùng đi tìm nhé, phòng khi cần."
+    }
+  ]
+}

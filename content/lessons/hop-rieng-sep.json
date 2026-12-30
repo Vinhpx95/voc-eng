@@ -1,0 +1,144 @@
+{
+  "id": "hop-rieng-sep",
+  "order": 920,
+  "pack": "hop-hanh",
+  "group": "lam",
+  "name": "Họp riêng với sếp",
+  "place": "Phòng sếp, buổi nói chuyện riêng",
+  "who": "Sếp",
+  "phrases": [
+    {
+      "id": "hop-rieng-sep-1",
+      "cue": "Mở lời: có một chuyện bạn muốn nêu ra.",
+      "en": "There's *some*thing I'd like to bring *up*.",
+      "vi": "Có một chuyện em muốn nêu ra ạ.",
+      "bad": "Have something I'd like to bring up.",
+      "tip": "Câu “Có…” trong tiếng Anh cần “There’s”, không bắt đầu bằng “Have”.",
+      "word": {
+        "en": "bring up",
+        "ipa": "/brɪŋ ʌp/",
+        "vi": "nêu ra (một chuyện)"
+      }
+    },
+    {
+      "id": "hop-rieng-sep-2",
+      "cue": "Nói bạn thấy mình đã sẵn sàng dẫn dắt một dự án nhỏ.",
+      "en": "I feel like I'm *read*y to *lead* a small *proj*ect.",
+      "vi": "Em thấy mình đã sẵn sàng dẫn dắt một dự án nhỏ ạ.",
+      "bad": "I feel like I ready to lead a small project.",
+      "tip": "“Ready” là tính từ nên cần “am”: “I’m ready”.",
+      "word": {
+        "en": "lead",
+        "ipa": "/liːd/",
+        "vi": "dẫn dắt"
+      }
+    },
+    {
+      "id": "hop-rieng-sep-3",
+      "cue": "Nói bạn cần được giúp thêm về phần thuyết trình.",
+      "en": "I could *use* some *help* with my presen*ta*tions.",
+      "vi": "Em cần được giúp thêm về phần thuyết trình ạ.",
+      "bad": "I could use some helps with my presentations.",
+      "tip": "“Help” ở đây không đếm được, không thêm -s. “I could use” là cách nói nhẹ của “I need”.",
+      "word": {
+        "en": "could use",
+        "ipa": "/kʊd juːz/",
+        "vi": "đang cần"
+      }
+    },
+    {
+      "id": "hop-rieng-sep-4",
+      "cue": "Hỏi tiếp theo bạn nên tập trung vào việc gì.",
+      "en": "What should I *fo*cus on *next*?",
+      "vi": "Tiếp theo em nên tập trung vào việc gì ạ?",
+      "bad": "What should I focus next?",
+      "tip": "Tập trung vào việc gì: “focus on”. Đừng bỏ “on” trong câu hỏi.",
+      "word": {
+        "en": "focus on",
+        "ipa": "/ˈfoʊkəs ɑːn/",
+        "vi": "tập trung vào"
+      }
+    },
+    {
+      "id": "hop-rieng-sep-5",
+      "cue": "Đề nghị hai tuần một lần nói chuyện thế này.",
+      "en": "Could we *do* this every two *weeks*?",
+      "vi": "Hai tuần một lần mình nói chuyện thế này được không ạ?",
+      "bad": "Could we do this every two week?",
+      "tip": "Sau “every two” là danh từ số nhiều: “weeks”.",
+      "word": {
+        "en": "every two weeks",
+        "ipa": "/ˈevri tuː wiːks/",
+        "vi": "hai tuần một lần"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "This is your time. What would you like to talk about?",
+      "vi": "Đây là thời gian của em. Em muốn nói chuyện gì?"
+    },
+    {
+      "phrase": "hop-rieng-sep-1"
+    },
+    {
+      "en": "Of course. I'm listening.",
+      "vi": "Tất nhiên rồi. Anh nghe đây."
+    },
+    {
+      "phrase": "hop-rieng-sep-2"
+    },
+    {
+      "en": "I'm glad to hear that. Is there anything you find difficult?",
+      "vi": "Anh rất mừng. Có gì em thấy khó không?"
+    },
+    {
+      "phrase": "hop-rieng-sep-3"
+    },
+    {
+      "en": "Mai can practice with you. And you and I should talk more often.",
+      "vi": "Mai có thể tập cùng em. Còn anh em mình nên nói chuyện thường xuyên hơn."
+    },
+    {
+      "phrase": "hop-rieng-sep-5"
+    },
+    {
+      "en": "Good idea. I'll put it in the calendar.",
+      "vi": "Ý hay. Để anh ghi vào lịch."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "You finished the big report on time. Well done.",
+      "vi": "Em hoàn thành báo cáo lớn đúng hạn. Làm tốt lắm."
+    },
+    {
+      "phrase": "hop-rieng-sep-4"
+    },
+    {
+      "en": "Well, we need someone to run a small project in March.",
+      "vi": "À, tháng Ba bên mình cần người phụ trách một dự án nhỏ."
+    },
+    {
+      "phrase": "hop-rieng-sep-2"
+    },
+    {
+      "en": "I think so, too. But you'd have to speak in front of clients.",
+      "vi": "Anh cũng nghĩ vậy. Nhưng em sẽ phải nói trước khách hàng."
+    },
+    {
+      "phrase": "hop-rieng-sep-3"
+    },
+    {
+      "en": "No problem. I can help you in meetings like this one.",
+      "vi": "Không sao. Anh có thể giúp em trong những buổi nói chuyện thế này."
+    },
+    {
+      "phrase": "hop-rieng-sep-5"
+    },
+    {
+      "en": "Sure. You'll be ready by March.",
+      "vi": "Được. Đến tháng Ba là em sẵn sàng."
+    }
+  ]
+}

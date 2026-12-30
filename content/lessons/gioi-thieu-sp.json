@@ -1,0 +1,158 @@
+{
+  "id": "gioi-thieu-sp",
+  "order": 235,
+  "level": 2,
+  "group": "lam",
+  "name": "Giới thiệu sản phẩm",
+  "place": "Gian hàng ở hội chợ",
+  "who": "Khách ghé gian hàng",
+  "phrases": [
+    {
+      "id": "our-bestseller",
+      "cue": "Nói đây là sản phẩm bán chạy nhất của công ty.",
+      "en": "This is our best*sell*er.",
+      "vi": "Đây là sản phẩm bán chạy nhất của chúng tôi.",
+      "bad": "This is our product sell best.",
+      "tip": "“Bestseller” dùng cho mọi món hàng bán chạy, không riêng sách.",
+      "word": {
+        "en": "bestseller",
+        "ipa": "/ˌbestˈselɚ/",
+        "vi": "hàng bán chạy"
+      }
+    },
+    {
+      "id": "like-to-try",
+      "cue": "Mời khách thử.",
+      "en": "Would you like to *try* it?",
+      "vi": "Anh/chị muốn thử không ạ?",
+      "bad": "Do you like to try it?",
+      "tip": "Mời thì dùng “Would you like”. “Do you like” là hỏi sở thích.",
+      "word": {
+        "en": "would",
+        "ipa": "/wʊd/",
+        "vi": "(dùng để mời)"
+      }
+    },
+    {
+      "id": "three-colors",
+      "cue": "Nói sản phẩm có ba màu.",
+      "en": "It comes in *three* *col*ors.",
+      "vi": "Sản phẩm có ba màu.",
+      "bad": "It has three color.",
+      "tip": "“Come in” + màu, cỡ: có các loại đó để chọn.",
+      "word": {
+        "en": "color",
+        "ipa": "/ˈkʌlɚ/",
+        "vi": "màu"
+      }
+    },
+    {
+      "id": "special-price",
+      "cue": "Nói tuần này có giá ưu đãi.",
+      "en": "We have a *spe*cial *price* this *week*.",
+      "vi": "Tuần này chúng tôi có giá ưu đãi.",
+      "bad": "This week have special price.",
+      "tip": "Cần chủ ngữ “we” trước “have”: “We have…”, không nói “This week have…”.",
+      "word": {
+        "en": "special",
+        "ipa": "/ˈspeʃəl/",
+        "vi": "đặc biệt"
+      }
+    },
+    {
+      "id": "my-card",
+      "cue": "Đưa danh thiếp cho khách.",
+      "en": "Here's my *card*.",
+      "vi": "Đây là danh thiếp của tôi.",
+      "bad": "Give you my card.",
+      "tip": "Đưa bằng hai tay thì càng lịch sự với khách châu Á.",
+      "word": {
+        "en": "card",
+        "ipa": "/kɑːrd/",
+        "vi": "danh thiếp"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi. Can you tell me about this bag?",
+      "vi": "Xin chào. Bạn giới thiệu cái túi này được không?"
+    },
+    {
+      "phrase": "our-bestseller"
+    },
+    {
+      "en": "Oh, it looks nice.",
+      "vi": "Ồ, trông đẹp đấy."
+    },
+    {
+      "phrase": "like-to-try"
+    },
+    {
+      "en": "Thanks. It's very light! What colors do you have?",
+      "vi": "Cảm ơn. Nhẹ thật! Có những màu gì?"
+    },
+    {
+      "phrase": "three-colors"
+    },
+    {
+      "en": "Good. Is it expensive?",
+      "vi": "Tốt. Có đắt không?"
+    },
+    {
+      "phrase": "special-price"
+    },
+    {
+      "en": "OK. I need to talk to my team first.",
+      "vi": "Được. Tôi cần bàn với nhóm đã."
+    },
+    {
+      "phrase": "my-card"
+    },
+    {
+      "en": "Thank you. I'll call you.",
+      "vi": "Cảm ơn. Tôi sẽ gọi cho bạn."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hello. I need some bags for my shop.",
+      "vi": "Xin chào. Tôi cần ít túi cho cửa hàng."
+    },
+    {
+      "phrase": "our-bestseller"
+    },
+    {
+      "en": "Really? Is it comfortable?",
+      "vi": "Thật à? Đeo có thoải mái không?"
+    },
+    {
+      "phrase": "like-to-try"
+    },
+    {
+      "en": "Yes, it feels good. My customers like bright colors.",
+      "vi": "Vâng, thoải mái thật. Khách của tôi thích màu sáng."
+    },
+    {
+      "phrase": "three-colors"
+    },
+    {
+      "en": "That's good. But I don't have a lot of money.",
+      "vi": "Tốt đấy. Nhưng tôi không có nhiều tiền."
+    },
+    {
+      "phrase": "special-price"
+    },
+    {
+      "en": "Great. How can I contact you?",
+      "vi": "Hay quá. Tôi liên lạc với bạn thế nào?"
+    },
+    {
+      "phrase": "my-card"
+    },
+    {
+      "en": "Thank you.",
+      "vi": "Cảm ơn."
+    }
+  ]
+}

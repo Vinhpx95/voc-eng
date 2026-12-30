@@ -1,0 +1,138 @@
+{
+  "id": "b2-phuc-khao",
+  "order": 421,
+  "level": 4,
+  "group": "hoc",
+  "name": "Xin xem lại điểm",
+  "place": "Phòng giáo viên",
+  "who": "Giáo viên",
+  "free": "Bạn nghĩ bài thi bị chấm nhầm một câu. Nói một phút để xin xem lại: lịch sự, có dẫn chứng, chấp nhận kết quả.",
+  "phrases": [
+    {
+      "id": "b2-phuc-khao-1",
+      "cue": "Nói bạn hơi bất ngờ về điểm của mình.",
+      "en": "I was a bit sur*prised* by my *grade*.",
+      "vi": "Em hơi bất ngờ về điểm của mình ạ.",
+      "bad": "I was a bit surprising by my grade.",
+      "tip": "Người thấy bất ngờ là “surprised”. “Surprising” là gây bất ngờ.",
+      "word": {
+        "en": "surprised",
+        "ipa": "/sɚˈpraɪzd/",
+        "vi": "bất ngờ"
+      }
+    },
+    {
+      "id": "b2-phuc-khao-2",
+      "cue": "Hỏi điểm được chấm như thế nào.",
+      "en": "Could you ex*plain* how it was *grad*ed?",
+      "vi": "Thầy/cô giải thích giúp em bài được chấm thế nào ạ?",
+      "bad": "Could you explain me how was it graded?",
+      "tip": "“Explain” không đi thẳng với người. Trong câu lồng không đảo ngữ.",
+      "word": {
+        "en": "grade",
+        "ipa": "/ɡreɪd/",
+        "vi": "chấm điểm; điểm"
+      }
+    },
+    {
+      "id": "b2-phuc-khao-3",
+      "cue": "Chỉ ra: câu trả lời này khớp với sách.",
+      "en": "This answer *match*es the *text*book.",
+      "vi": "Câu trả lời này khớp với sách ạ.",
+      "bad": "This answer is match the textbook.",
+      "tip": "“Match” là động từ, không đi với “is”.",
+      "word": {
+        "en": "match",
+        "ipa": "/mætʃ/",
+        "vi": "khớp với"
+      }
+    },
+    {
+      "id": "b2-phuc-khao-4",
+      "cue": "Nói bạn không có ý nghi ngờ thầy/cô.",
+      "en": "I'm not *ques*tioning your *judg*ment.",
+      "vi": "Em không có ý nghi ngờ nhận định của thầy/cô ạ.",
+      "bad": "I'm not question about your judgment.",
+      "tip": "“Question” ở đây là động từ: nghi ngờ. Đi thẳng với tân ngữ.",
+      "word": {
+        "en": "judgment",
+        "ipa": "/ˈdʒʌdʒmənt/",
+        "vi": "nhận định"
+      }
+    },
+    {
+      "id": "b2-phuc-khao-5",
+      "cue": "Nói bạn chỉ muốn hiểu lỗi của mình.",
+      "en": "I just want to *learn* from my mis*takes*.",
+      "vi": "Em chỉ muốn rút kinh nghiệm từ lỗi của mình ạ.",
+      "bad": "I just want to learn by my mistakes.",
+      "tip": "“Learn from” + điều giúp mình học.",
+      "word": {
+        "en": "mistake",
+        "ipa": "/mɪˈsteɪk/",
+        "vi": "lỗi"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi. You look worried about something.",
+      "vi": "Chào em. Trông em có chuyện lo lắng."
+    },
+    {
+      "phrase": "b2-phuc-khao-1"
+    },
+    {
+      "en": "The test was hard for everyone. Do you think there's an error?",
+      "vi": "Bài thi khó với cả lớp mà. Em nghĩ có nhầm lẫn à?"
+    },
+    {
+      "phrase": "b2-phuc-khao-3"
+    },
+    {
+      "en": "Let me see. You're right, I'll add a point. But two other answers are still wrong.",
+      "vi": "Để cô xem. Đúng thật, cô cộng một điểm nhé. Nhưng hai câu khác vẫn sai."
+    },
+    {
+      "phrase": "b2-phuc-khao-5"
+    },
+    {
+      "en": "That's a great attitude.",
+      "vi": "Thái độ đó tốt lắm."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Are you here to ask for more points?",
+      "vi": "Em đến xin thêm điểm à?"
+    },
+    {
+      "phrase": "b2-phuc-khao-5"
+    },
+    {
+      "en": "Good. So how can I help you?",
+      "vi": "Tốt. Vậy cô giúp gì được cho em?"
+    },
+    {
+      "phrase": "b2-phuc-khao-2"
+    },
+    {
+      "en": "The essay is half of the grade, and yours had no ending. Question two was wrong, too.",
+      "vi": "Bài luận chiếm nửa số điểm mà bài của em thiếu phần kết. Câu 2 cũng sai."
+    },
+    {
+      "phrase": "b2-phuc-khao-3"
+    },
+    {
+      "en": "Yes, that one is right. But I still think the essay is a six.",
+      "vi": "Ừ, câu đó đúng. Nhưng cô vẫn thấy bài luận được 6."
+    },
+    {
+      "phrase": "b2-phuc-khao-4"
+    },
+    {
+      "en": "I know. You were very polite.",
+      "vi": "Cô biết. Em rất lịch sự."
+    }
+  ]
+}

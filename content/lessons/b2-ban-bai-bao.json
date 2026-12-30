@@ -1,0 +1,145 @@
+{
+  "id": "b2-ban-bai-bao",
+  "order": 406,
+  "level": 4,
+  "group": "hoc",
+  "name": "Thảo luận một bài báo",
+  "place": "Giờ học nhóm",
+  "who": "Bạn cùng nhóm",
+  "free": "Kể lại một bài báo hoặc video bạn xem gần đây trong một phút: tác giả nói gì, bạn đồng ý đến đâu.",
+  "phrases": [
+    {
+      "id": "b2-ban-bai-bao-1",
+      "cue": "Tóm tắt: tác giả cho rằng thành phố cần thêm cây.",
+      "en": "The *au*thor argues that cities need more *trees*.",
+      "vi": "Tác giả cho rằng các thành phố cần thêm cây.",
+      "bad": "The author argues that cities need more tree.",
+      "tip": "“More” + danh từ đếm được số nhiều: “trees”.",
+      "word": {
+        "en": "author",
+        "ipa": "/ˈɔːθɚ/",
+        "vi": "tác giả"
+      }
+    },
+    {
+      "id": "b2-ban-bai-bao-2",
+      "cue": "Nói điều khiến bạn ấn tượng là mấy con số.",
+      "en": "What *struck* me was the *num*bers.",
+      "vi": "Điều khiến mình ấn tượng là mấy con số.",
+      "bad": "What was struck me was the numbers.",
+      "tip": "“Strike – struck”: gây ấn tượng. “What struck me” không cần “was” ở giữa.",
+      "word": {
+        "en": "struck",
+        "ipa": "/strʌk/",
+        "vi": "gây ấn tượng (quá khứ)"
+      }
+    },
+    {
+      "id": "b2-ban-bai-bao-3",
+      "cue": "Nói bạn thấy bài viết hơi một chiều.",
+      "en": "I found it a little *one*-*sid*ed.",
+      "vi": "Mình thấy bài hơi một chiều.",
+      "bad": "I found it is a little one side.",
+      "tip": "“Find it” + tính từ, không có “is”.",
+      "word": {
+        "en": "one-sided",
+        "ipa": "/ˌwʌn ˈsaɪdɪd/",
+        "vi": "một chiều"
+      }
+    },
+    {
+      "id": "b2-ban-bai-bao-4",
+      "cue": "Hỏi bạn ấy hiểu đoạn cuối thế nào.",
+      "en": "How did you in*ter*pret the last *par*agraph?",
+      "vi": "Bạn hiểu đoạn cuối thế nào?",
+      "bad": "How did you interpreted the last paragraph?",
+      "tip": "Sau “did” là động từ nguyên mẫu. “Interpret” là hiểu theo cách nào.",
+      "word": {
+        "en": "interpret",
+        "ipa": "/ɪnˈtɝːprɪt/",
+        "vi": "hiểu, diễn giải"
+      }
+    },
+    {
+      "id": "b2-ban-bai-bao-5",
+      "cue": "Nối thêm vào ý của bạn ấy.",
+      "en": "I'd like to *add* to what you *said*.",
+      "vi": "Mình muốn bổ sung vào ý bạn vừa nói.",
+      "bad": "I'd like to add what did you said.",
+      "tip": "“Add to” + ý đã có. Sau “what” không đảo ngữ.",
+      "word": {
+        "en": "add to",
+        "ipa": "/ˈæd tuː/",
+        "vi": "bổ sung vào"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I didn't have time to read the article. What's it about?",
+      "vi": "Mình chưa kịp đọc bài báo. Bài nói về gì?"
+    },
+    {
+      "phrase": "b2-ban-bai-bao-1"
+    },
+    {
+      "en": "That sounds nice. Was anything surprising?",
+      "vi": "Nghe hay nhỉ. Có gì bất ngờ không?"
+    },
+    {
+      "phrase": "b2-ban-bai-bao-2"
+    },
+    {
+      "en": "Wow. So you agree with everything?",
+      "vi": "Ồ. Vậy là bạn đồng ý hết à?"
+    },
+    {
+      "phrase": "b2-ban-bai-bao-3"
+    },
+    {
+      "en": "Right, trees cost money, too.",
+      "vi": "Đúng, trồng cây cũng tốn tiền."
+    },
+    {
+      "phrase": "b2-ban-bai-bao-5"
+    },
+    {
+      "en": "Go ahead.",
+      "vi": "Bạn nói đi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I loved this article. It's perfect!",
+      "vi": "Mình mê bài báo này. Hoàn hảo!"
+    },
+    {
+      "phrase": "b2-ban-bai-bao-3"
+    },
+    {
+      "en": "Maybe. The writer only talks about the good things.",
+      "vi": "Có thể. Người viết chỉ nói mặt tốt."
+    },
+    {
+      "phrase": "b2-ban-bai-bao-5"
+    },
+    {
+      "en": "Sure, please do. What else did you notice?",
+      "vi": "Được, bạn nói đi. Bạn còn để ý thấy gì nữa?"
+    },
+    {
+      "phrase": "b2-ban-bai-bao-2"
+    },
+    {
+      "en": "Yes, trees can make a street five degrees cooler! That's amazing.",
+      "vi": "Ừ, cây có thể làm đường phố mát hơn tận 5 độ! Hay thật."
+    },
+    {
+      "phrase": "b2-ban-bai-bao-4"
+    },
+    {
+      "en": "I think it's asking us to plant a tree ourselves.",
+      "vi": "Mình nghĩ nó kêu gọi mỗi người tự trồng một cây."
+    }
+  ]
+}

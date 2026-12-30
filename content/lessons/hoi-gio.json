@@ -1,0 +1,137 @@
+{
+  "id": "hoi-gio",
+  "order": 114,
+  "level": 1,
+  "group": "chung",
+  "name": "Hỏi giờ và ngày",
+  "place": "Trên đường đến ngân hàng",
+  "who": "Người quen",
+  "phrases": [
+    {
+      "id": "seven-thirty",
+      "cue": "Người ta hỏi giờ. Nói bây giờ là 7 giờ 30.",
+      "en": "It's *sev*en *thir*ty.",
+      "vi": "Bây giờ là 7 giờ 30.",
+      "bad": "Now is seven thirty.",
+      "tip": "Nói giờ thì bắt đầu bằng “It’s”.",
+      "word": {
+        "en": "thirty",
+        "ipa": "/ˈθɝːti/",
+        "vi": "ba mươi"
+      }
+    },
+    {
+      "id": "what-time",
+      "cue": "Hỏi bây giờ là mấy giờ.",
+      "en": "What *time* is it?",
+      "vi": "Mấy giờ rồi?",
+      "bad": "What time now?",
+      "tip": "Câu đủ là “What time is it?”, có thể thêm “now” ở cuối.",
+      "word": {
+        "en": "time",
+        "ipa": "/taɪm/",
+        "vi": "thời gian, giờ"
+      }
+    },
+    {
+      "id": "bank-open",
+      "cue": "Hỏi ngân hàng mở cửa lúc mấy giờ.",
+      "en": "What time does the *bank* *o*pen?",
+      "vi": "Ngân hàng mở cửa lúc mấy giờ?",
+      "bad": "What time the bank open?",
+      "tip": "“The bank” là số ít nên câu hỏi cần “does”, và “open” giữ nguyên.",
+      "word": {
+        "en": "open",
+        "ipa": "/ˈoʊpən/",
+        "vi": "mở cửa"
+      }
+    },
+    {
+      "id": "what-day",
+      "cue": "Hỏi hôm nay là thứ mấy.",
+      "en": "What *day* is it to*day*?",
+      "vi": "Hôm nay là thứ mấy?",
+      "bad": "Today is what day?",
+      "tip": "“Day” hỏi thứ. Hỏi ngày mấy thì dùng “What’s the date?”.",
+      "word": {
+        "en": "day",
+        "ipa": "/deɪ/",
+        "vi": "ngày, thứ"
+      }
+    },
+    {
+      "id": "party-on",
+      "cue": "Nói bữa tiệc vào thứ Bảy, lúc 6 giờ.",
+      "en": "The party is on *Sat*urday at *six*.",
+      "vi": "Bữa tiệc vào thứ Bảy lúc 6 giờ.",
+      "bad": "The party is in Saturday in six.",
+      "tip": "Thứ đi với “on”, giờ đi với “at”.",
+      "word": {
+        "en": "Saturday",
+        "ipa": "/ˈsætɚdeɪ/",
+        "vi": "thứ Bảy"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi! Do you have the time?",
+      "vi": "Chào bạn! Bạn biết mấy giờ rồi không?"
+    },
+    {
+      "phrase": "seven-thirty"
+    },
+    {
+      "en": "Thanks! I need to go to the bank.",
+      "vi": "Cảm ơn! Mình phải đến ngân hàng."
+    },
+    {
+      "phrase": "bank-open"
+    },
+    {
+      "en": "At eight. But it's closed on Sundays.",
+      "vi": "8 giờ. Nhưng Chủ nhật đóng cửa."
+    },
+    {
+      "phrase": "what-day"
+    },
+    {
+      "en": "It's Thursday. Oh, when is Mai's party?",
+      "vi": "Thứ Năm. À, khi nào thì tiệc của Mai?"
+    },
+    {
+      "phrase": "party-on"
+    },
+    {
+      "en": "Great. See you there!",
+      "vi": "Tuyệt. Gặp bạn ở đó nhé!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Come on! We need to go to the bank.",
+      "vi": "Nhanh lên! Mình phải đến ngân hàng."
+    },
+    {
+      "phrase": "what-time"
+    },
+    {
+      "en": "It's almost eight.",
+      "vi": "Gần 8 giờ rồi."
+    },
+    {
+      "phrase": "bank-open"
+    },
+    {
+      "en": "At nine, I think.",
+      "vi": "Mình nghĩ là 9 giờ."
+    },
+    {
+      "phrase": "what-day"
+    },
+    {
+      "en": "It's Monday. Don't worry, they're open.",
+      "vi": "Thứ Hai. Đừng lo, họ có mở cửa."
+    }
+  ]
+}

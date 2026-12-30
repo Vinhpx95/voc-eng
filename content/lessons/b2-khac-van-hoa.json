@@ -1,0 +1,152 @@
+{
+  "id": "b2-khac-van-hoa",
+  "order": 410,
+  "level": 4,
+  "group": "chung",
+  "name": "So sánh văn hóa",
+  "place": "Trò chuyện với bạn nước ngoài",
+  "who": "Người bạn nước ngoài",
+  "free": "Một người bạn nước ngoài thắc mắc vì sao người Việt hay hỏi tuổi khi mới gặp. Giải thích trong một phút, đừng chê văn hóa nào.",
+  "phrases": [
+    {
+      "id": "b2-khac-van-hoa-1",
+      "cue": "Nói ở Việt Nam, hỏi tuổi là chuyện khá bình thường.",
+      "en": "In Viet*nam*, it's pretty *nor*mal to ask someone's *age*.",
+      "vi": "Ở Việt Nam, hỏi tuổi là chuyện khá bình thường.",
+      "bad": "In Vietnam, it's pretty normal ask someone's age.",
+      "tip": "“It’s normal to” + động từ. Đừng bỏ “to”.",
+      "word": {
+        "en": "normal",
+        "ipa": "/ˈnɔːrməl/",
+        "vi": "bình thường"
+      }
+    },
+    {
+      "id": "b2-khac-van-hoa-2",
+      "cue": "Giải thích: điều đó giúp mình biết xưng hô thế nào.",
+      "en": "It *helps* us know how to ad*dress* each other.",
+      "vi": "Nó giúp bọn mình biết xưng hô với nhau thế nào.",
+      "bad": "It helps us know how to call name each other.",
+      "tip": "“Address” ở đây là động từ: xưng hô với ai.",
+      "word": {
+        "en": "address",
+        "ipa": "/əˈdres/",
+        "vi": "xưng hô, gọi"
+      }
+    },
+    {
+      "id": "b2-khac-van-hoa-3",
+      "cue": "Dặn đừng hiểu theo ý cá nhân, đừng để bụng.",
+      "en": "Try not to take it *per*sonally.",
+      "vi": "Đừng để bụng nhé.",
+      "bad": "Try not to take it personal way.",
+      "tip": "“Take it personally” là nghĩ người ta nhắm vào mình.",
+      "word": {
+        "en": "personally",
+        "ipa": "/ˈpɝːsənəli/",
+        "vi": "theo hướng cá nhân"
+      }
+    },
+    {
+      "id": "b2-khac-van-hoa-4",
+      "cue": "Hỏi ở nước bạn ấy, chuyện gì bị coi là bất lịch sự.",
+      "en": "What's considered *rude* in *your* country?",
+      "vi": "Ở nước bạn, chuyện gì bị coi là bất lịch sự?",
+      "bad": "What does it consider rude in your country?",
+      "tip": "“Bị coi là” là bị động: “is considered”.",
+      "word": {
+        "en": "rude",
+        "ipa": "/ruːd/",
+        "vi": "bất lịch sự"
+      }
+    },
+    {
+      "id": "b2-khac-van-hoa-5",
+      "cue": "Nói bạn chưa bao giờ nghĩ theo cách đó.",
+      "en": "I'd never *thought* of it that *way*.",
+      "vi": "Mình chưa bao giờ nghĩ theo cách đó.",
+      "bad": "I'd never think of it that way before.",
+      "tip": "“I’d” ở đây là “I had” nên theo sau là “thought”.",
+      "word": {
+        "en": "way",
+        "ipa": "/weɪ/",
+        "vi": "cách"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Your neighbor asked me how old I am! Is that OK here?",
+      "vi": "Hàng xóm của bạn hỏi tuổi mình! Ở đây hỏi thế được à?"
+    },
+    {
+      "phrase": "b2-khac-van-hoa-1"
+    },
+    {
+      "en": "Really? At home, that would be strange.",
+      "vi": "Thật à? Ở nước mình thì thế là kỳ lắm."
+    },
+    {
+      "phrase": "b2-khac-van-hoa-2"
+    },
+    {
+      "en": "Oh, I see. I thought she was being rude.",
+      "vi": "À, mình hiểu rồi. Mình tưởng bà ấy bất lịch sự."
+    },
+    {
+      "phrase": "b2-khac-van-hoa-3"
+    },
+    {
+      "en": "I won't. I guess every country has its own rules.",
+      "vi": "Ừ, mình không để bụng đâu. Chắc nước nào cũng có quy tắc riêng."
+    },
+    {
+      "phrase": "b2-khac-van-hoa-4"
+    },
+    {
+      "en": "Asking about money, for sure!",
+      "vi": "Hỏi chuyện tiền bạc, chắc chắn rồi!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "People here ask me so many personal questions.",
+      "vi": "Mọi người ở đây hỏi mình nhiều chuyện riêng tư quá."
+    },
+    {
+      "phrase": "b2-khac-van-hoa-3"
+    },
+    {
+      "en": "OK. In my country, we only talk about the weather!",
+      "vi": "Được rồi. Ở nước mình chỉ nói chuyện thời tiết thôi!"
+    },
+    {
+      "phrase": "b2-khac-van-hoa-4"
+    },
+    {
+      "en": "Asking a woman her age. Never do that!",
+      "vi": "Hỏi tuổi phụ nữ. Đừng bao giờ làm thế!"
+    },
+    {
+      "phrase": "b2-khac-van-hoa-1"
+    },
+    {
+      "en": "But why do you need to know?",
+      "vi": "Nhưng sao mọi người cần biết?"
+    },
+    {
+      "phrase": "b2-khac-van-hoa-2"
+    },
+    {
+      "en": "So your language has a rule for age, like a game. Everyone has a place.",
+      "vi": "Vậy tiếng Việt có luật theo tuổi, như một trò chơi. Ai cũng có vị trí."
+    },
+    {
+      "phrase": "b2-khac-van-hoa-5"
+    },
+    {
+      "en": "That's why I love talking about culture!",
+      "vi": "Vì thế mình mới mê nói chuyện văn hóa!"
+    }
+  ]
+}

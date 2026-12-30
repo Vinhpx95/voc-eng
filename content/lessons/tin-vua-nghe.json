@@ -1,0 +1,147 @@
+{
+  "id": "tin-vua-nghe",
+  "order": 324,
+  "level": 3,
+  "group": "chung",
+  "name": "Bàn về tin vừa nghe",
+  "place": "Giờ nghỉ, cạnh máy bán nước",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "did-you-hear",
+      "cue": "Hỏi bạn ấy đã nghe tin về cây cầu mới chưa.",
+      "en": "Did you *hear* about the new *bridge*?",
+      "vi": "Bạn nghe tin về cây cầu mới chưa?",
+      "bad": "Did you hear the news of new bridge?",
+      "tip": "“Hear about” là nghe tin về chuyện gì.",
+      "word": {
+        "en": "bridge",
+        "ipa": "/brɪdʒ/",
+        "vi": "cây cầu"
+      }
+    },
+    {
+      "id": "i-read-that",
+      "cue": "Nói bạn đọc được là sang năm cầu sẽ mở.",
+      "en": "I *read* that it will open next *year*.",
+      "vi": "Mình đọc được là sang năm cầu sẽ mở.",
+      "bad": "I readed that it will open next year.",
+      "tip": "Quá khứ của “read” viết y hệt nhưng đọc là /red/.",
+      "word": {
+        "en": "read",
+        "ipa": "/red/",
+        "vi": "đã đọc"
+      }
+    },
+    {
+      "id": "not-sure-true",
+      "cue": "Nói bạn không chắc tin đó có đúng không.",
+      "en": "I'm not sure if it's *true*.",
+      "vi": "Mình không chắc tin đó có đúng không.",
+      "bad": "I'm not sure is it true.",
+      "tip": "Câu hỏi nằm trong câu khác thì không đảo ngữ: “if it’s true”.",
+      "word": {
+        "en": "true",
+        "ipa": "/truː/",
+        "vi": "đúng, thật"
+      }
+    },
+    {
+      "id": "makes-it-easier",
+      "cue": "Nói cầu sẽ giúp đi làm dễ hơn.",
+      "en": "It'll make it *eas*ier to get to *work*.",
+      "vi": "Cầu sẽ giúp đi làm dễ hơn.",
+      "bad": "It will make easier to go to work.",
+      "tip": "“Make it easier to…”: đừng bỏ “it”.",
+      "word": {
+        "en": "easier",
+        "ipa": "/ˈiːziɚ/",
+        "vi": "dễ hơn"
+      }
+    },
+    {
+      "id": "wait-and-see",
+      "cue": "Nói thôi thì cứ chờ xem.",
+      "en": "I guess we'll have to *wait* and *see*.",
+      "vi": "Chắc là phải chờ xem thôi.",
+      "bad": "I guess we wait to see.",
+      "tip": "“Wait and see” là cụm cố định, dùng khi chưa biết kết quả.",
+      "word": {
+        "en": "guess",
+        "ipa": "/ɡes/",
+        "vi": "đoán, nghĩ là"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "did-you-hear"
+    },
+    {
+      "en": "No, what about it?",
+      "vi": "Chưa, có chuyện gì thế?"
+    },
+    {
+      "phrase": "i-read-that"
+    },
+    {
+      "en": "Next year? That's so fast! Are you sure about that?",
+      "vi": "Sang năm? Nhanh thế! Có chắc không vậy?"
+    },
+    {
+      "phrase": "not-sure-true"
+    },
+    {
+      "en": "Well, I hope so. I'm tired of the traffic.",
+      "vi": "Mong là thế. Mình chán cảnh tắc đường lắm rồi."
+    },
+    {
+      "phrase": "makes-it-easier"
+    },
+    {
+      "en": "But will it be free to use?",
+      "vi": "Nhưng đi qua có mất phí không nhỉ?"
+    },
+    {
+      "phrase": "wait-and-see"
+    },
+    {
+      "en": "You're right.",
+      "vi": "Ừ, bạn nói đúng."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "The traffic was terrible again this morning!",
+      "vi": "Sáng nay lại tắc đường kinh khủng!"
+    },
+    {
+      "phrase": "did-you-hear"
+    },
+    {
+      "en": "Yes! It will help so many people.",
+      "vi": "Rồi! Cầu sẽ giúp được bao nhiêu người."
+    },
+    {
+      "phrase": "makes-it-easier"
+    },
+    {
+      "en": "Right. Do you know when it opens?",
+      "vi": "Đúng đấy. Bạn có biết bao giờ mở không?"
+    },
+    {
+      "phrase": "i-read-that"
+    },
+    {
+      "en": "My brother says it will take five more years.",
+      "vi": "Anh mình bảo phải năm năm nữa cơ."
+    },
+    {
+      "phrase": "wait-and-see"
+    },
+    {
+      "en": "I just hope your news is right.",
+      "vi": "Mình chỉ mong tin của bạn đúng."
+    }
+  ]
+}

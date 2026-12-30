@@ -1,0 +1,159 @@
+{
+  "id": "c1-ung-khau",
+  "order": 510,
+  "level": 5,
+  "group": "lam",
+  "name": "Phát biểu ứng khẩu",
+  "place": "Buổi tổng kết của công ty",
+  "who": "Sếp",
+  "free": "Trong tiệc chia tay một đồng nghiệp lâu năm, sếp bất ngờ đưa micro cho bạn. Nói một phút sao cho ngắn gọn, ấm áp và có một ý để mọi người nhớ.",
+  "phrases": [
+    {
+      "id": "c1-ung-khau-1",
+      "cue": "Mở đầu khi bị mời bất ngờ: bạn không nghĩ mình sẽ phát biểu nên xin nói ngắn.",
+      "en": "I wasn't expecting to *speak*, so I'll keep this *short*.",
+      "vi": "Em không nghĩ là mình sẽ phát biểu, nên em xin nói ngắn thôi ạ.",
+      "bad": "I wasn't expecting to speaking, so I'll keep this short.",
+      "tip": "“Expect to” + động từ nguyên thể. Câu này xin người nghe rộng lượng mà không phải xin lỗi.",
+      "word": {
+        "en": "expect",
+        "ipa": "/ɪkˈspekt/",
+        "vi": "nghĩ là, lường trước"
+      }
+    },
+    {
+      "id": "c1-ung-khau-2",
+      "cue": "Trả lời ngay theo cảm nhận đầu tiên: nhờ lòng tin nhiều hơn là tài năng.",
+      "en": "Off the top of my *head*, I'd say it was *trust* more than *tal*ent.",
+      "vi": "Nghĩ nhanh thì em cho là nhờ lòng tin nhiều hơn là tài năng ạ.",
+      "bad": "On the top of my head, I'd say it was trust more than talent.",
+      "tip": "Cụm cố định là “off the top of my head”. Nó báo rằng đây là ý nghĩ đầu tiên, có thể chưa đầy đủ.",
+      "word": {
+        "en": "off the top of my head",
+        "ipa": "/ˌɔːf ðə ˌtɑːp əv maɪ ˈhed/",
+        "vi": "nghĩ nhanh thì, chưa kịp nghĩ kỹ"
+      }
+    },
+    {
+      "id": "c1-ung-khau-3",
+      "cue": "Xin mọi người kiên nhẫn một chút vì bạn vừa nghĩ vừa nói.",
+      "en": "*Bear* with me while I think out *loud*.",
+      "vi": "Mọi người kiên nhẫn với em một chút, em vừa nghĩ vừa nói ạ.",
+      "bad": "Bear with me while I'm think out loud.",
+      "tip": "Sau “while I” dùng “think” hoặc “am thinking”, không phải “am think”. Câu này mua thời gian tự nhiên hơn là im lặng.",
+      "word": {
+        "en": "bear with me",
+        "ipa": "/ˈber wɪð mi/",
+        "vi": "kiên nhẫn với tôi một chút"
+      }
+    },
+    {
+      "id": "c1-ung-khau-4",
+      "cue": "Chốt một ý để nhớ: không ai bỏ cuộc.",
+      "en": "If you remember *one* thing today, let it be *this*: nobody gave *up*.",
+      "vi": "Nếu hôm nay chỉ nhớ một điều, xin hãy nhớ điều này: không ai bỏ cuộc cả.",
+      "bad": "If you will remember one thing today, let it be this: nobody gave up.",
+      "tip": "Sau “if” chỉ điều kiện, không dùng “will”. Nói trước rằng chỉ có một điều khiến mọi người chú ý.",
+      "word": {
+        "en": "give up",
+        "ipa": "/ɡɪv ˈʌp/",
+        "vi": "bỏ cuộc"
+      }
+    },
+    {
+      "id": "c1-ung-khau-5",
+      "cue": "Kết thúc gọn: bạn dừng ở đây trước khi bắt đầu nói lặp lại.",
+      "en": "I'll *leave* it at that before I start re*peat*ing myself.",
+      "vi": "Em xin dừng ở đây trước khi bắt đầu nói lặp lại ạ.",
+      "bad": "I'll leave it at that before I start repeat myself.",
+      "tip": "Sau “start” dùng -ing hoặc “to”: “start repeating”. Một chút tự trêu mình giúp kết thúc nhẹ nhàng.",
+      "word": {
+        "en": "leave it at that",
+        "ipa": "/ˌliːv ɪt ət ˈðæt/",
+        "vi": "dừng ở đó"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Before we eat, would you say a few words about your team's year?",
+      "vi": "Trước khi vào tiệc, em nói vài lời về một năm của nhóm nhé?"
+    },
+    {
+      "phrase": "c1-ung-khau-1"
+    },
+    {
+      "en": "Short is perfect. So, what was your secret?",
+      "vi": "Ngắn là tốt nhất. Vậy bí quyết của nhóm là gì?"
+    },
+    {
+      "phrase": "c1-ung-khau-3"
+    },
+    {
+      "en": "Take your time. Everyone here thinks you just had the best people.",
+      "vi": "Cứ từ từ. Ở đây ai cũng nghĩ là do nhóm em toàn người giỏi."
+    },
+    {
+      "phrase": "c1-ung-khau-2"
+    },
+    {
+      "en": "That's lovely. It was a hard year, though, wasn't it?",
+      "vi": "Hay quá. Nhưng năm vừa rồi vất vả nhỉ?"
+    },
+    {
+      "phrase": "c1-ung-khau-4"
+    },
+    {
+      "en": "I think we all felt that. Would you like to add anything?",
+      "vi": "Anh nghĩ ai cũng cảm nhận được điều đó. Em muốn nói thêm gì không?"
+    },
+    {
+      "phrase": "c1-ung-khau-5"
+    },
+    {
+      "en": "Thank you! Now, let's eat.",
+      "vi": "Cảm ơn em! Giờ thì vào tiệc thôi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I know you haven't prepared for this. Why did your project work when others failed?",
+      "vi": "Anh biết em chưa chuẩn bị. Vì sao dự án của em thành công còn các dự án khác thì không?"
+    },
+    {
+      "phrase": "c1-ung-khau-3"
+    },
+    {
+      "en": "Sure, no pressure.",
+      "vi": "Ừ, cứ thoải mái."
+    },
+    {
+      "phrase": "c1-ung-khau-2"
+    },
+    {
+      "en": "I like that. Could you tell the whole room? Here's the microphone.",
+      "vi": "Anh thích ý đó. Em nói cho cả phòng nghe được không? Micro đây."
+    },
+    {
+      "phrase": "c1-ung-khau-1"
+    },
+    {
+      "en": "Go ahead. They're all listening.",
+      "vi": "Em nói đi. Mọi người đang nghe đấy."
+    },
+    {
+      "phrase": "c1-ung-khau-4"
+    },
+    {
+      "en": "Wow. Is there anything else you'd like to say?",
+      "vi": "Tuyệt. Em còn muốn nói gì nữa không?"
+    },
+    {
+      "phrase": "c1-ung-khau-5"
+    },
+    {
+      "en": "That was perfect. Thank you.",
+      "vi": "Quá hay. Cảm ơn em."
+    }
+  ]
+}

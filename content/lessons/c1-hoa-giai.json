@@ -1,0 +1,145 @@
+{
+  "id": "c1-hoa-giai",
+  "order": 512,
+  "level": 5,
+  "group": "chung",
+  "name": "Hòa giải hai bên",
+  "place": "Quán cà phê, sau khi hai bạn cãi nhau",
+  "who": "Một trong hai người bạn",
+  "free": "Hai người bạn cùng phòng của bạn không nói chuyện với nhau cả tuần vì chuyện dọn bếp. Bạn ngồi giữa họ: nói một phút để cả hai chịu mở lời mà không ai thấy bạn thiên vị.",
+  "phrases": [
+    {
+      "id": "c1-hoa-giai-1",
+      "cue": "Nói bạn không bênh ai, bạn muốn nghe cả hai nói hết.",
+      "en": "I'm not taking *sides*. I just want to hear you *both* out.",
+      "vi": "Mình không bênh ai cả. Mình chỉ muốn nghe cả hai nói hết.",
+      "bad": "I'm not taking side. I just want to hear you both out.",
+      "tip": "“Take sides” dùng số nhiều khi nói chung. “Hear out” là nghe cho hết, nhẹ hơn “Tell me what you did”.",
+      "word": {
+        "en": "take sides",
+        "ipa": "/teɪk ˈsaɪdz/",
+        "vi": "bênh một bên"
+      }
+    },
+    {
+      "id": "c1-hoa-giai-2",
+      "cue": "Nói lại điều bạn nghe được: bạn ấy thấy mình bị bỏ rơi.",
+      "en": "What I'm *hear*ing is that you felt left *out*.",
+      "vi": "Mình nghe thì hiểu là bạn thấy mình bị bỏ rơi.",
+      "bad": "What I'm hearing is that you felt leave out.",
+      "tip": "“Left out” là bị bỏ ra ngoài, dùng dạng phân từ. Nói lại cảm xúc thay cho lỗi của người kia giúp hạ nhiệt.",
+      "word": {
+        "en": "left out",
+        "ipa": "/ˌleft ˈaʊt/",
+        "vi": "bị bỏ rơi, bị gạt ra ngoài"
+      }
+    },
+    {
+      "id": "c1-hoa-giai-3",
+      "cue": "Đỡ lời cho người kia: bạn không nghĩ ý cô ấy nặng như lời nói nghe ra.",
+      "en": "I *doubt* she meant it the way it *sound*ed.",
+      "vi": "Mình không nghĩ ý cô ấy nặng như lời nói đâu.",
+      "bad": "I doubt she meant it the way it sounded like.",
+      "tip": "“The way it sounded” không thêm “like”. “I doubt” để ngỏ khả năng khác, không cãi lại người đang giận.",
+      "word": {
+        "en": "doubt",
+        "ipa": "/daʊt/",
+        "vi": "nghĩ là không, nghi ngờ"
+      }
+    },
+    {
+      "id": "c1-hoa-giai-4",
+      "cue": "Thăm dò: bạn ấy có sẵn lòng nói chuyện không, nếu bạn đi cùng.",
+      "en": "Would you be *o*pen to talking if I came a*long*?",
+      "vi": "Nếu mình đi cùng thì bạn có sẵn lòng nói chuyện không?",
+      "bad": "Would you be open to talk if I came along?",
+      "tip": "“Open to” + -ing, vì “to” ở đây là giới từ. Hỏi “open to” không ép người ta phải làm lành.",
+      "word": {
+        "en": "open to",
+        "ipa": "/ˈoʊpən tə/",
+        "vi": "sẵn lòng"
+      }
+    },
+    {
+      "id": "c1-hoa-giai-5",
+      "cue": "Tìm điểm chung nhỏ: ít nhất hãy thống nhất lần sau làm thế nào.",
+      "en": "Can we at *least* agree on what to do *next* time?",
+      "vi": "Ít nhất mình thống nhất lần sau làm thế nào được không?",
+      "bad": "Can we at least agree with what to do next time?",
+      "tip": "“Agree on” là thống nhất một việc, “agree with” là đồng ý với ai hoặc ý kiến. Đi từ thỏa thuận nhỏ thì dễ hơn đòi xin lỗi.",
+      "word": {
+        "en": "agree on",
+        "ipa": "/əˈɡriː ɑːn/",
+        "vi": "thống nhất về"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Don't tell me you're on Hana's side.",
+      "vi": "Đừng bảo là bạn về phe Hana nhé."
+    },
+    {
+      "phrase": "c1-hoa-giai-1"
+    },
+    {
+      "en": "Fine. She planned the whole trip with the others and told me last.",
+      "vi": "Thôi được. Cô ấy lên kế hoạch cả chuyến đi với mọi người rồi báo mình sau cùng."
+    },
+    {
+      "phrase": "c1-hoa-giai-2"
+    },
+    {
+      "en": "Exactly! Then she said I was too busy for my friends.",
+      "vi": "Đúng thế! Rồi cô ấy bảo mình bận quá chẳng có thời gian cho bạn bè."
+    },
+    {
+      "phrase": "c1-hoa-giai-3"
+    },
+    {
+      "en": "Maybe not. But it still hurt.",
+      "vi": "Có thể là không. Nhưng mình vẫn thấy buồn."
+    },
+    {
+      "phrase": "c1-hoa-giai-4"
+    },
+    {
+      "en": "If you're there, yes. Let's do it on Sunday.",
+      "vi": "Có bạn thì được. Chủ nhật đi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Mai called my cooking strange in front of everyone!",
+      "vi": "Mai chê món mình nấu là kỳ lạ trước mặt mọi người!"
+    },
+    {
+      "phrase": "c1-hoa-giai-3"
+    },
+    {
+      "en": "Then why did they all go out after dinner without me?",
+      "vi": "Thế sao ăn tối xong họ đi chơi hết mà không rủ mình?"
+    },
+    {
+      "phrase": "c1-hoa-giai-2"
+    },
+    {
+      "en": "Yes, I did. Here she comes now. Tell her she was wrong!",
+      "vi": "Đúng thế. Cô ấy đến kìa. Bạn nói với cô ấy là cô ấy sai đi!"
+    },
+    {
+      "phrase": "c1-hoa-giai-1"
+    },
+    {
+      "en": "OK, OK. But we'll never agree about last night.",
+      "vi": "Thôi được rồi. Nhưng chuyện tối qua thì bọn mình chẳng bao giờ đồng ý với nhau đâu."
+    },
+    {
+      "phrase": "c1-hoa-giai-5"
+    },
+    {
+      "en": "That much we can do. Next time, we just talk to each other.",
+      "vi": "Chừng đó thì được. Lần sau cứ nói thẳng với nhau thôi."
+    }
+  ]
+}

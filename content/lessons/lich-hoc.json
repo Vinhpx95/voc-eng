@@ -1,0 +1,140 @@
+{
+  "id": "lich-hoc",
+  "order": 124,
+  "level": 1,
+  "group": "hoc",
+  "name": "Hỏi lịch học",
+  "place": "Ở văn phòng trường",
+  "who": "Nhân viên trường",
+  "phrases": [
+    {
+      "id": "class-start",
+      "cue": "Hỏi khi nào lớp bắt đầu.",
+      "en": "When does the *class* *start*?",
+      "vi": "Khi nào lớp bắt đầu ạ?",
+      "bad": "When the class start?",
+      "tip": "“The class” là số ít nên câu hỏi cần “does”, và “start” không thêm “s”.",
+      "word": {
+        "en": "class",
+        "ipa": "/klæs/",
+        "vi": "lớp học, buổi học"
+      }
+    },
+    {
+      "id": "room-in",
+      "cue": "Hỏi lớp học ở phòng nào.",
+      "en": "What *room* is it in?",
+      "vi": "Lớp ở phòng nào ạ?",
+      "bad": "It in what room?",
+      "tip": "“In” đứng cuối câu hỏi: “What room is it in?”.",
+      "word": {
+        "en": "room",
+        "ipa": "/ruːm/",
+        "vi": "phòng"
+      }
+    },
+    {
+      "id": "whos-teacher",
+      "cue": "Hỏi ai dạy lớp này.",
+      "en": "Who's the *teach*er?",
+      "vi": "Ai dạy lớp này ạ?",
+      "bad": "Who teacher?",
+      "tip": "“Who’s” là “Who is”. Khác với “whose” (của ai).",
+      "word": {
+        "en": "who",
+        "ipa": "/huː/",
+        "vi": "ai"
+      }
+    },
+    {
+      "id": "how-many-lessons",
+      "cue": "Hỏi khóa học có bao nhiêu buổi.",
+      "en": "How many *les*sons are there?",
+      "vi": "Có bao nhiêu buổi học ạ?",
+      "bad": "How many lesson have?",
+      "tip": "“Có bao nhiêu” là “How many … are there?”. Danh từ ở số nhiều.",
+      "word": {
+        "en": "lesson",
+        "ipa": "/ˈlesən/",
+        "vi": "bài học, buổi học"
+      }
+    },
+    {
+      "id": "class-today",
+      "cue": "Hỏi hôm nay có học không.",
+      "en": "Do we have *class* to*day*?",
+      "vi": "Hôm nay mình có học không ạ?",
+      "bad": "Today we have class?",
+      "tip": "Thêm “do” ở đầu câu hỏi. “Today” thường đứng cuối.",
+      "word": {
+        "en": "today",
+        "ipa": "/təˈdeɪ/",
+        "vi": "hôm nay"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Good morning. Can I help you?",
+      "vi": "Chào buổi sáng. Tôi giúp gì được cho em?"
+    },
+    {
+      "phrase": "class-start"
+    },
+    {
+      "en": "It starts next Monday at eight.",
+      "vi": "Lớp bắt đầu thứ Hai tới lúc 8 giờ."
+    },
+    {
+      "phrase": "room-in"
+    },
+    {
+      "en": "Room five. It's on the second floor.",
+      "vi": "Phòng 5, ở tầng hai."
+    },
+    {
+      "phrase": "whos-teacher"
+    },
+    {
+      "en": "Ms. Brown. She's very kind.",
+      "vi": "Cô Brown. Cô rất tốt bụng."
+    },
+    {
+      "phrase": "how-many-lessons"
+    },
+    {
+      "en": "Twenty lessons, two a week.",
+      "vi": "20 buổi, mỗi tuần hai buổi."
+    }
+  ],
+  "talk2": [
+    {
+      "phrase": "class-today"
+    },
+    {
+      "en": "No, the teacher is sick. The next class is on Thursday.",
+      "vi": "Không, giáo viên bị ốm. Buổi tới là thứ Năm."
+    },
+    {
+      "phrase": "class-start"
+    },
+    {
+      "en": "At nine this time.",
+      "vi": "Lần này là 9 giờ."
+    },
+    {
+      "phrase": "room-in"
+    },
+    {
+      "en": "Room two, next to the library.",
+      "vi": "Phòng 2, cạnh thư viện."
+    },
+    {
+      "phrase": "whos-teacher"
+    },
+    {
+      "en": "It's Mr. Lee this week.",
+      "vi": "Tuần này là thầy Lee."
+    }
+  ]
+}

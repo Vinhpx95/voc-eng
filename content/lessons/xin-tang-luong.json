@@ -1,0 +1,144 @@
+{
+  "id": "xin-tang-luong",
+  "order": 349,
+  "level": 3,
+  "group": "lam",
+  "name": "Đề nghị tăng lương",
+  "place": "Buổi đánh giá cuối năm",
+  "who": "Sếp",
+  "phrases": [
+    {
+      "id": "like-to-discuss",
+      "cue": "Mở lời: bạn muốn trao đổi về lương.",
+      "en": "I'd like to dis*cuss* my *sal*ary.",
+      "vi": "Em muốn trao đổi về lương ạ.",
+      "bad": "I'd like to discuss about my salary.",
+      "tip": "“Discuss” + việc, không có “about”. “Talk about” thì có.",
+      "word": {
+        "en": "discuss",
+        "ipa": "/dɪˈskʌs/",
+        "vi": "thảo luận"
+      }
+    },
+    {
+      "id": "taken-on-more",
+      "cue": "Nói năm nay bạn đảm nhận thêm nhiều việc.",
+      "en": "I've taken *on* a lot more *work* this year.",
+      "vi": "Năm nay em đảm nhận thêm nhiều việc ạ.",
+      "bad": "I have took on a lot more works this year.",
+      "tip": "“Take on” là đảm nhận. “Work” (công việc) không thêm “s”.",
+      "word": {
+        "en": "take on",
+        "ipa": "/teɪk ˈɑːn/",
+        "vi": "đảm nhận"
+      }
+    },
+    {
+      "id": "sales-grew",
+      "cue": "Đưa kết quả: doanh số nhóm tăng 20 phần trăm.",
+      "en": "Our team's *sales* grew by twenty per*cent*.",
+      "vi": "Doanh số của nhóm em tăng 20 phần trăm ạ.",
+      "bad": "Our team's sales growed twenty percents.",
+      "tip": "“Grow – grew – grown”. “Percent” không thêm “s”.",
+      "word": {
+        "en": "grow",
+        "ipa": "/ɡroʊ/",
+        "vi": "tăng trưởng"
+      }
+    },
+    {
+      "id": "what-would-it-take",
+      "cue": "Hỏi cần làm gì để được tăng lương.",
+      "en": "What would I need to do to get a *raise*?",
+      "vi": "Em cần làm gì để được tăng lương ạ?",
+      "bad": "What I need to do for get a raise?",
+      "tip": "Hỏi khi chưa được đồng ý, để có mục tiêu rõ ràng.",
+      "word": {
+        "en": "raise",
+        "ipa": "/reɪz/",
+        "vi": "sự tăng lương"
+      }
+    },
+    {
+      "id": "revisit-in",
+      "cue": "Đề nghị ba tháng nữa bàn lại.",
+      "en": "Can we talk about this a*gain* in three *months*?",
+      "vi": "Ba tháng nữa mình bàn lại được không ạ?",
+      "bad": "Can we talk about this again after three months later?",
+      "tip": "“In three months” là ba tháng nữa.",
+      "word": {
+        "en": "month",
+        "ipa": "/mʌnθ/",
+        "vi": "tháng"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "That's everything from me. Is there anything else?",
+      "vi": "Phần của anh vậy thôi. Em còn gì nữa không?"
+    },
+    {
+      "phrase": "like-to-discuss"
+    },
+    {
+      "en": "OK. Tell me why you think it should change.",
+      "vi": "Được. Em nói xem vì sao nên thay đổi."
+    },
+    {
+      "phrase": "taken-on-more"
+    },
+    {
+      "en": "That's true. And what were the results?",
+      "vi": "Đúng thế. Kết quả thế nào?"
+    },
+    {
+      "phrase": "sales-grew"
+    },
+    {
+      "en": "I'm impressed. But we don't have the budget this quarter.",
+      "vi": "Ấn tượng đấy. Nhưng quý này mình không có ngân sách."
+    },
+    {
+      "phrase": "revisit-in"
+    },
+    {
+      "en": "Yes, of course. Let's put it in the calendar.",
+      "vi": "Tất nhiên. Mình ghi vào lịch luôn."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "You've had a good year. What would you say was your best result?",
+      "vi": "Năm nay em làm tốt lắm. Theo em kết quả tốt nhất là gì?"
+    },
+    {
+      "phrase": "sales-grew"
+    },
+    {
+      "en": "Yes, that was great work.",
+      "vi": "Ừ, làm tốt lắm."
+    },
+    {
+      "phrase": "like-to-discuss"
+    },
+    {
+      "en": "I see. It's a difficult time for the company, you know.",
+      "vi": "Anh hiểu. Nhưng công ty đang giai đoạn khó khăn, em biết đấy."
+    },
+    {
+      "phrase": "what-would-it-take"
+    },
+    {
+      "en": "You would need to show that you can do more.",
+      "vi": "Em cần cho thấy em làm được nhiều việc hơn."
+    },
+    {
+      "phrase": "taken-on-more"
+    },
+    {
+      "en": "You're right. I'll talk to the director.",
+      "vi": "Em nói đúng. Để anh nói với giám đốc."
+    }
+  ]
+}

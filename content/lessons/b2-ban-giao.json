@@ -1,0 +1,145 @@
+{
+  "id": "b2-ban-giao",
+  "order": 429,
+  "level": 4,
+  "group": "lam",
+  "name": "Bàn giao công việc",
+  "place": "Trước kỳ nghỉ dài",
+  "who": "Đồng nghiệp nhận việc",
+  "free": "Mai bạn nghỉ hai tuần. Bàn giao trong một phút cho đồng nghiệp: việc nào gấp, ai phụ trách, có gì cần để ý.",
+  "phrases": [
+    {
+      "id": "b2-ban-giao-1",
+      "cue": "Đề nghị cập nhật tình hình cho bạn ấy.",
+      "en": "Let me bring you up to *speed*.",
+      "vi": "Để mình nói qua cho bạn nắm tình hình.",
+      "bad": "Let me bring you up the speed.",
+      "tip": "“Bring someone up to speed” là cập nhật để ai nắm được tình hình.",
+      "word": {
+        "en": "up to speed",
+        "ipa": "/ˌʌp tə ˈspiːd/",
+        "vi": "nắm được tình hình"
+      }
+    },
+    {
+      "id": "b2-ban-giao-2",
+      "cue": "Nói việc gấp nhất là bản hợp đồng.",
+      "en": "The most *ur*gent thing is the *con*tract.",
+      "vi": "Việc gấp nhất là bản hợp đồng.",
+      "bad": "The urgentest thing is the contract.",
+      "tip": "“Urgent” so sánh nhất là “the most urgent”.",
+      "word": {
+        "en": "urgent",
+        "ipa": "/ˈɝːdʒənt/",
+        "vi": "gấp"
+      }
+    },
+    {
+      "id": "b2-ban-giao-3",
+      "cue": "Dặn để ý những email từ anh Park.",
+      "en": "Keep an *eye* out for e-mails from Mr. *Park*.",
+      "vi": "Để ý email của anh Park nhé.",
+      "bad": "Keep eyes for e-mails from Mr. Park.",
+      "tip": "“Keep an eye out for” là để ý xem có gì đến không.",
+      "word": {
+        "en": "keep an eye out",
+        "ipa": "/ˌkiːp ən ˈaɪ aʊt/",
+        "vi": "để ý, trông chừng"
+      }
+    },
+    {
+      "id": "b2-ban-giao-4",
+      "cue": "Nói mọi thứ bạn ấy cần đều ở trong thư mục chung.",
+      "en": "*Ev*erything you need is in the *shared* folder.",
+      "vi": "Mọi thứ bạn cần đều ở trong thư mục chung.",
+      "bad": "Everything you need are in the share folder.",
+      "tip": "“Everything” đi với động từ số ít: “is”.",
+      "word": {
+        "en": "shared",
+        "ipa": "/ʃerd/",
+        "vi": "dùng chung"
+      }
+    },
+    {
+      "id": "b2-ban-giao-5",
+      "cue": "Nói nếu rất gấp thì cứ gọi cho bạn.",
+      "en": "If it's *real*ly *ur*gent, you can *reach* me by *phone*.",
+      "vi": "Nếu thật sự gấp, bạn cứ gọi điện cho mình.",
+      "bad": "If it really urgent, you can reach to me by phone.",
+      "tip": "“Reach” + người, không có “to”. Đừng bỏ “is” sau “if it”.",
+      "word": {
+        "en": "reach",
+        "ipa": "/riːtʃ/",
+        "vi": "liên lạc được với"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I'm taking over your project, but I don't know anything about it!",
+      "vi": "Mình tiếp quản dự án của bạn mà chưa biết gì cả!"
+    },
+    {
+      "phrase": "b2-ban-giao-1"
+    },
+    {
+      "en": "Great. What should I do first?",
+      "vi": "Tốt quá. Mình nên làm gì trước?"
+    },
+    {
+      "phrase": "b2-ban-giao-2"
+    },
+    {
+      "en": "OK. Where can I find it?",
+      "vi": "Được. Mình tìm nó ở đâu?"
+    },
+    {
+      "phrase": "b2-ban-giao-4"
+    },
+    {
+      "en": "Good. And if I don't know what to do?",
+      "vi": "Tốt. Thế nếu mình không biết làm thế nào?"
+    },
+    {
+      "phrase": "b2-ban-giao-5"
+    },
+    {
+      "en": "I'll try not to. Enjoy your vacation!",
+      "vi": "Mình sẽ cố không gọi. Đi nghỉ vui nhé!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "You're leaving tomorrow! Is there anything I should watch for?",
+      "vi": "Mai bạn đi rồi! Có gì mình cần để ý không?"
+    },
+    {
+      "phrase": "b2-ban-giao-3"
+    },
+    {
+      "en": "OK. And what can't wait until you're back?",
+      "vi": "Được. Còn việc gì không thể chờ đến lúc bạn về?"
+    },
+    {
+      "phrase": "b2-ban-giao-2"
+    },
+    {
+      "en": "I see. Do you have the latest version?",
+      "vi": "Mình hiểu rồi. Bạn có bản mới nhất không?"
+    },
+    {
+      "phrase": "b2-ban-giao-4"
+    },
+    {
+      "en": "Perfect. I won't bother you on the beach.",
+      "vi": "Tuyệt. Mình sẽ không làm phiền bạn lúc đi biển đâu."
+    },
+    {
+      "phrase": "b2-ban-giao-5"
+    },
+    {
+      "en": "Got it. Have fun!",
+      "vi": "Mình nhớ rồi. Đi chơi vui nhé!"
+    }
+  ]
+}

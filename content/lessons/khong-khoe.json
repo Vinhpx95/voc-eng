@@ -1,0 +1,137 @@
+{
+  "id": "khong-khoe",
+  "order": 126,
+  "level": 1,
+  "group": "chung",
+  "name": "Nói mình không khỏe",
+  "place": "Nói chuyện với bạn",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "not-well",
+      "cue": "Nói bạn thấy không khỏe.",
+      "en": "I don't feel *well*.",
+      "vi": "Mình thấy không khỏe.",
+      "bad": "I feel not healthy.",
+      "tip": "Mệt trong người lúc này dùng “feel well”. “Healthy” nói về sức khỏe lâu dài.",
+      "word": {
+        "en": "well",
+        "ipa": "/wel/",
+        "vi": "khỏe"
+      }
+    },
+    {
+      "id": "headache",
+      "cue": "Nói bạn bị đau đầu.",
+      "en": "I have a *head*ache.",
+      "vi": "Mình bị đau đầu.",
+      "bad": "I'm headache.",
+      "tip": "Bệnh và cơn đau thường đi với “have a”.",
+      "word": {
+        "en": "headache",
+        "ipa": "/ˈhedeɪk/",
+        "vi": "cơn đau đầu"
+      }
+    },
+    {
+      "id": "started-morning",
+      "cue": "Nói cơn đau bắt đầu từ sáng nay.",
+      "en": "It *start*ed this *mor*ning.",
+      "vi": "Nó bắt đầu từ sáng nay.",
+      "bad": "It start from this morning.",
+      "tip": "“Started” đọc hai âm tiết: START-id. Không cần “from”.",
+      "word": {
+        "en": "morning",
+        "ipa": "/ˈmɔːrnɪŋ/",
+        "vi": "buổi sáng"
+      }
+    },
+    {
+      "id": "need-rest",
+      "cue": "Nói bạn cần nghỉ ngơi.",
+      "en": "I need to *rest*.",
+      "vi": "Mình cần nghỉ ngơi.",
+      "bad": "I need resting.",
+      "tip": "“Need to” + động từ nguyên mẫu.",
+      "word": {
+        "en": "rest",
+        "ipa": "/rest/",
+        "vi": "nghỉ ngơi"
+      }
+    },
+    {
+      "id": "feel-better",
+      "cue": "Nói giờ bạn thấy đỡ hơn rồi.",
+      "en": "I feel *bet*ter now.",
+      "vi": "Giờ mình thấy đỡ hơn rồi.",
+      "bad": "I feel more better now.",
+      "tip": "“Better” đã là tốt hơn, không thêm “more”.",
+      "word": {
+        "en": "better",
+        "ipa": "/ˈbetɚ/",
+        "vi": "tốt hơn, đỡ hơn"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "You look tired. Are you OK?",
+      "vi": "Trông bạn mệt quá. Bạn ổn không?"
+    },
+    {
+      "phrase": "not-well"
+    },
+    {
+      "en": "What's wrong?",
+      "vi": "Bạn bị sao vậy?"
+    },
+    {
+      "phrase": "headache"
+    },
+    {
+      "en": "Oh no. When did it start?",
+      "vi": "Ôi. Bị từ lúc nào?"
+    },
+    {
+      "phrase": "started-morning"
+    },
+    {
+      "en": "Do you want to go home?",
+      "vi": "Bạn muốn về nhà không?"
+    },
+    {
+      "phrase": "need-rest"
+    },
+    {
+      "en": "Yes, go home and sleep. I'll call you later.",
+      "vi": "Ừ, về ngủ đi. Lát mình gọi cho bạn."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hi! Do you want to play soccer?",
+      "vi": "Chào! Đi đá bóng không?"
+    },
+    {
+      "phrase": "need-rest"
+    },
+    {
+      "en": "Why? Are you sick?",
+      "vi": "Sao vậy? Bạn ốm à?"
+    },
+    {
+      "phrase": "headache"
+    },
+    {
+      "en": "Sit down and drink some water.",
+      "vi": "Ngồi xuống uống chút nước đi."
+    },
+    {
+      "phrase": "feel-better"
+    },
+    {
+      "en": "Good! But don't run today.",
+      "vi": "Tốt rồi! Nhưng hôm nay đừng chạy nhé."
+    }
+  ]
+}

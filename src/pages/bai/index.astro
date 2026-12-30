@@ -1,0 +1,14 @@
+---
+import Page from '../_Page.astro';
+import { lessons, levels, packs } from '../../lib/catalog';
+import { site } from '../../site';
+const parts = [
+  ...levels.map((l) => ({ name: `Cấp ${l.n} (${l.cefr}): ${l.name}`, list: lessons.filter((x) => x.level === l.n) })),
+  ...packs.map((p) => ({ name: p.name, list: lessons.filter((x) => x.pack === p.id) })),
+];
+---
+<Page title={`Các tình huống giao tiếp tiếng Anh | ${site.name}`}>
+  <main class="read"><div class="stack"><a href="/">{site.name}: về trang luyện nói</a><h1>Các tình huống giao tiếp tiếng Anh</h1></div>
+  {parts.map((p) => <section class="stack"><h2>{p.name}</h2><ul class="stack">{p.list.map((l) => <li><a href={`/bai/${l.id}/`}>{l.name}</a> <span class="mute">{l.place}</span></li>)}</ul></section>)}
+  </main>
+</Page>

@@ -1,0 +1,144 @@
+{
+  "id": "goi-tho-sua",
+  "order": 334,
+  "level": 3,
+  "group": "chung",
+  "name": "Gọi thợ đến sửa",
+  "place": "Gọi điện cho thợ sửa ống nước",
+  "who": "Thợ sửa",
+  "phrases": [
+    {
+      "id": "sink-leaking",
+      "cue": "Báo bồn rửa trong bếp bị rò nước.",
+      "en": "My *kitch*en sink is *leak*ing.",
+      "vi": "Bồn rửa trong bếp nhà tôi bị rò nước.",
+      "bad": "My sink of kitchen is leak.",
+      "tip": "Danh từ đứng trước bổ nghĩa cho danh từ sau: “kitchen sink”.",
+      "word": {
+        "en": "leak",
+        "ipa": "/liːk/",
+        "vi": "rò rỉ"
+      }
+    },
+    {
+      "id": "getting-worse",
+      "cue": "Nói tình trạng ngày càng tệ.",
+      "en": "It's getting *worse*.",
+      "vi": "Càng ngày càng tệ hơn.",
+      "bad": "It's getting more bad.",
+      "tip": "“Bad – worse – worst”. “Get” + so sánh hơn: ngày càng.",
+      "word": {
+        "en": "worse",
+        "ipa": "/wɝːs/",
+        "vi": "tệ hơn"
+      }
+    },
+    {
+      "id": "how-soon-come",
+      "cue": "Hỏi sớm nhất khi nào họ đến được.",
+      "en": "What's the *ear*liest you can *come*?",
+      "vi": "Sớm nhất khi nào anh đến được?",
+      "bad": "When earliest you can come?",
+      "tip": "“The earliest you can come” là lúc sớm nhất anh đến được. Hỏi bằng “What’s…?”.",
+      "word": {
+        "en": "earliest",
+        "ipa": "/ˈɝːliɪst/",
+        "vi": "sớm nhất"
+      }
+    },
+    {
+      "id": "rough-cost",
+      "cue": "Hỏi khoảng bao nhiêu tiền.",
+      "en": "Roughly how *much* will it *cost*?",
+      "vi": "Khoảng bao nhiêu tiền ạ?",
+      "bad": "How much will it cost about?",
+      "tip": "“Roughly how much…?” là khoảng bao nhiêu. Cũng nói “About how much…?”, nhưng “about” không đứng cuối câu.",
+      "word": {
+        "en": "roughly",
+        "ipa": "/ˈrʌfli/",
+        "vi": "khoảng chừng"
+      }
+    },
+    {
+      "id": "someone-home-all",
+      "cue": "Nói cả buổi chiều bạn có ở nhà.",
+      "en": "I'll be home all after*noon*.",
+      "vi": "Cả buổi chiều tôi có ở nhà.",
+      "bad": "I'll be at home in all afternoon.",
+      "tip": "Trước “all afternoon”, “all day” không có “in”.",
+      "word": {
+        "en": "afternoon",
+        "ipa": "/ˌæftɚˈnuːn/",
+        "vi": "buổi chiều"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hello, Quick Fix. What's the problem?",
+      "vi": "Quick Fix xin nghe. Có vấn đề gì ạ?"
+    },
+    {
+      "phrase": "sink-leaking"
+    },
+    {
+      "en": "Is it just a little water?",
+      "vi": "Chỉ rò một ít thôi ạ?"
+    },
+    {
+      "phrase": "getting-worse"
+    },
+    {
+      "en": "OK, we should look at it today.",
+      "vi": "Vâng, hôm nay nên xem ngay."
+    },
+    {
+      "phrase": "how-soon-come"
+    },
+    {
+      "en": "Between two and four. Is that OK?",
+      "vi": "Khoảng 2 đến 4 giờ. Được không ạ?"
+    },
+    {
+      "phrase": "someone-home-all"
+    },
+    {
+      "en": "Great. I'll call before I come.",
+      "vi": "Tốt rồi. Trước khi đến tôi sẽ gọi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hi, this is Ben, the plumber. You called me?",
+      "vi": "Xin chào, tôi là Ben, thợ sửa ống nước. Anh/chị gọi tôi à?"
+    },
+    {
+      "phrase": "sink-leaking"
+    },
+    {
+      "en": "I see. I have a lot of jobs this week. Can it wait?",
+      "vi": "Tôi hiểu. Tuần này tôi nhiều việc lắm. Để sau được không?"
+    },
+    {
+      "phrase": "getting-worse"
+    },
+    {
+      "en": "OK, then I'll come today.",
+      "vi": "Vậy hôm nay tôi đến."
+    },
+    {
+      "phrase": "rough-cost"
+    },
+    {
+      "en": "About fifty dollars. When are you home?",
+      "vi": "Khoảng 50 đô. Lúc nào anh/chị ở nhà?"
+    },
+    {
+      "phrase": "someone-home-all"
+    },
+    {
+      "en": "Good. I'll be there at three.",
+      "vi": "Tốt. 3 giờ tôi đến."
+    }
+  ]
+}

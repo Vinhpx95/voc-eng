@@ -1,0 +1,151 @@
+{
+  "id": "so-dien-thoai",
+  "order": 204,
+  "level": 2,
+  "group": "chung",
+  "name": "Cho số điện thoại và địa chỉ",
+  "place": "Cuối một buổi gặp mặt",
+  "who": "Người bạn mới",
+  "phrases": [
+    {
+      "id": "phone-number",
+      "cue": "Xin số điện thoại của người kia.",
+      "en": "What's your *phone* number?",
+      "vi": "Số điện thoại của bạn là bao nhiêu?",
+      "bad": "What number your phone?",
+      "tip": "“Phone number” là danh từ ghép nên nhấn vào “phone”.",
+      "word": {
+        "en": "phone number",
+        "ipa": "/ˈfoʊn ˌnʌmbɚ/",
+        "vi": "số điện thoại"
+      }
+    },
+    {
+      "id": "my-number",
+      "cue": "Đọc số của bạn: 090 552 146.",
+      "en": "It's oh nine *oh*, five five *two*, one four *six*.",
+      "vi": "Số của mình là 090 552 146.",
+      "bad": "It's ninety, five hundred fifty-two, one hundred forty-six.",
+      "tip": "Đọc từng số một, nghỉ một chút sau mỗi nhóm. Số 0 đọc là “oh” hoặc “zero”.",
+      "word": {
+        "en": "six",
+        "ipa": "/sɪks/",
+        "vi": "số sáu"
+      }
+    },
+    {
+      "id": "write-down",
+      "cue": "Nhờ người kia viết ra giúp bạn.",
+      "en": "Can you write it *down* for me?",
+      "vi": "Bạn viết ra giúp mình được không?",
+      "bad": "Can you write down it for me?",
+      "tip": "“It” đứng giữa: “write it down”.",
+      "word": {
+        "en": "write down",
+        "ipa": "/raɪt ˈdaʊn/",
+        "vi": "viết ra, ghi lại"
+      }
+    },
+    {
+      "id": "my-address",
+      "cue": "Nói địa chỉ của bạn: số 12 phố King.",
+      "en": "My address is *twelve* *King* Street.",
+      "vi": "Địa chỉ của mình là số 12 phố King.",
+      "bad": "My address is King Street twelve.",
+      "tip": "Số nhà đứng trước tên đường, giống tiếng Việt.",
+      "word": {
+        "en": "address",
+        "ipa": "/ˈædres/",
+        "vi": "địa chỉ"
+      }
+    },
+    {
+      "id": "text-me",
+      "cue": "Dặn bạn ấy về đến nhà thì nhắn tin cho bạn.",
+      "en": "*Text* me when you get *home*.",
+      "vi": "Về đến nhà thì nhắn tin cho mình nhé.",
+      "bad": "Text to me when you get to home.",
+      "tip": "“Text” + người, không có “to”. “Get home” cũng không có “to”.",
+      "word": {
+        "en": "text",
+        "ipa": "/tekst/",
+        "vi": "nhắn tin"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "It was great to meet you. Let's keep in touch!",
+      "vi": "Rất vui được gặp bạn. Mình giữ liên lạc nhé!"
+    },
+    {
+      "phrase": "phone-number"
+    },
+    {
+      "en": "It's oh seven one, three three two, nine oh five.",
+      "vi": "071 332 905."
+    },
+    {
+      "phrase": "write-down"
+    },
+    {
+      "en": "Sure. Here you are. And what's yours?",
+      "vi": "Được chứ. Đây nhé. Còn số của bạn?"
+    },
+    {
+      "phrase": "my-number"
+    },
+    {
+      "en": "Got it. Do you live near here?",
+      "vi": "Mình lưu rồi. Nhà bạn gần đây không?"
+    },
+    {
+      "phrase": "my-address"
+    },
+    {
+      "en": "That's not far. OK, it's late. I have to go.",
+      "vi": "Không xa lắm. Thôi muộn rồi, mình phải về."
+    },
+    {
+      "phrase": "text-me"
+    },
+    {
+      "en": "I will. Good night!",
+      "vi": "Ừ, mình sẽ nhắn. Chúc ngủ ngon!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I want to send you a birthday card. What's your address?",
+      "vi": "Mình muốn gửi thiệp sinh nhật cho bạn. Địa chỉ của bạn là gì?"
+    },
+    {
+      "phrase": "my-address"
+    },
+    {
+      "en": "Thanks. I need your phone number, too.",
+      "vi": "Cảm ơn. Mình cần cả số điện thoại của bạn nữa."
+    },
+    {
+      "phrase": "my-number"
+    },
+    {
+      "en": "Great. My new address is ninety Green Lake Road.",
+      "vi": "Tốt rồi. Địa chỉ mới của mình là số 90 đường Green Lake."
+    },
+    {
+      "phrase": "write-down"
+    },
+    {
+      "en": "Of course. Here. Oh, my bus is coming!",
+      "vi": "Tất nhiên. Đây nhé. Ôi, xe buýt của mình đến rồi!"
+    },
+    {
+      "phrase": "text-me"
+    },
+    {
+      "en": "OK, I will!",
+      "vi": "Ừ, mình sẽ nhắn!"
+    }
+  ]
+}

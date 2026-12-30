@@ -1,0 +1,158 @@
+{
+  "id": "kham-benh",
+  "order": 226,
+  "level": 2,
+  "group": "chung",
+  "name": "Đi khám bệnh",
+  "place": "Phòng khám",
+  "who": "Bác sĩ",
+  "phrases": [
+    {
+      "id": "sore-throat",
+      "cue": "Nói bạn bị đau họng và sốt.",
+      "en": "I have a *sore* *throat* and a *fe*ver.",
+      "vi": "Tôi bị đau họng và sốt.",
+      "bad": "I have sore throat and fever.",
+      "tip": "Phần lớn triệu chứng cần “a”: “a fever”, “a cough”, “a headache”.",
+      "word": {
+        "en": "fever",
+        "ipa": "/ˈfiːvɚ/",
+        "vi": "sốt"
+      }
+    },
+    {
+      "id": "three-days",
+      "cue": "Nói bạn bị ba ngày rồi.",
+      "en": "I've *had* it for *three* *days*.",
+      "vi": "Tôi bị ba ngày rồi.",
+      "bad": "I have it since three days.",
+      "tip": "“For” + khoảng thời gian. “Since” + mốc bắt đầu: “since Monday”.",
+      "word": {
+        "en": "for",
+        "ipa": "/fɔːr/",
+        "vi": "trong (khoảng)"
+      }
+    },
+    {
+      "id": "hurts-swallow",
+      "cue": "Nói nuốt thì thấy đau.",
+      "en": "It *hurts* when I *swal*low.",
+      "vi": "Nuốt thì thấy đau.",
+      "bad": "It hurt when I swallow.",
+      "tip": "Chủ ngữ “it” nên “hurts” cần “s”.",
+      "word": {
+        "en": "swallow",
+        "ipa": "/ˈswɑːloʊ/",
+        "vi": "nuốt"
+      }
+    },
+    {
+      "id": "is-it-serious",
+      "cue": "Hỏi bệnh có nặng không.",
+      "en": "Is it *se*rious?",
+      "vi": "Có nặng không ạ?",
+      "bad": "Is it heavy?",
+      "tip": "Bệnh nặng là “serious”. “Heavy” là nặng cân.",
+      "word": {
+        "en": "serious",
+        "ipa": "/ˈsɪriəs/",
+        "vi": "nghiêm trọng"
+      }
+    },
+    {
+      "id": "how-often-take",
+      "cue": "Hỏi thuốc này uống mấy lần.",
+      "en": "How *of*ten should I *take* this?",
+      "vi": "Thuốc này uống mấy lần ạ?",
+      "bad": "How often should I drink this?",
+      "tip": "Uống thuốc là “take”, không phải “drink”.",
+      "word": {
+        "en": "take",
+        "ipa": "/teɪk/",
+        "vi": "uống (thuốc)"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hello. What's the problem?",
+      "vi": "Xin chào. Anh/chị bị sao?"
+    },
+    {
+      "phrase": "sore-throat"
+    },
+    {
+      "en": "How long have you had it?",
+      "vi": "Bị bao lâu rồi?"
+    },
+    {
+      "phrase": "three-days"
+    },
+    {
+      "en": "Does it hurt all the time?",
+      "vi": "Lúc nào cũng đau à?"
+    },
+    {
+      "phrase": "hurts-swallow"
+    },
+    {
+      "en": "Let me look. Open your mouth, please.",
+      "vi": "Để tôi xem. Anh/chị há miệng ra."
+    },
+    {
+      "phrase": "is-it-serious"
+    },
+    {
+      "en": "No, it's just a cold. This medicine will help.",
+      "vi": "Không, chỉ là cảm thôi. Uống thuốc này sẽ đỡ."
+    },
+    {
+      "phrase": "how-often-take"
+    },
+    {
+      "en": "Three times a day, after meals.",
+      "vi": "Ngày ba lần, sau bữa ăn."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Good morning. You don't look well.",
+      "vi": "Chào buổi sáng. Trông anh/chị không khỏe."
+    },
+    {
+      "phrase": "sore-throat"
+    },
+    {
+      "en": "Can you eat?",
+      "vi": "Anh/chị ăn được không?"
+    },
+    {
+      "phrase": "hurts-swallow"
+    },
+    {
+      "en": "I see. When did it start?",
+      "vi": "Tôi hiểu. Bị từ khi nào?"
+    },
+    {
+      "phrase": "three-days"
+    },
+    {
+      "en": "OK. Take this medicine and rest.",
+      "vi": "Được. Uống thuốc này và nghỉ ngơi nhé."
+    },
+    {
+      "phrase": "how-often-take"
+    },
+    {
+      "en": "Twice a day for a week.",
+      "vi": "Ngày hai lần, trong một tuần."
+    },
+    {
+      "phrase": "is-it-serious"
+    },
+    {
+      "en": "No, don't worry. You'll be fine.",
+      "vi": "Không, đừng lo. Anh/chị sẽ khỏe thôi."
+    }
+  ]
+}

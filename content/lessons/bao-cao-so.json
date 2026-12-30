@@ -1,0 +1,158 @@
+{
+  "id": "bao-cao-so",
+  "order": 350,
+  "level": 3,
+  "group": "lam",
+  "name": "Nói về con số",
+  "place": "Họp báo cáo cuối tháng",
+  "who": "Quản lý",
+  "phrases": [
+    {
+      "id": "compared-to",
+      "cue": "Nói doanh số tăng so với tháng trước.",
+      "en": "Sales are *up* compared to last *month*.",
+      "vi": "Doanh số tăng so với tháng trước ạ.",
+      "bad": "Sales are up compare last month.",
+      "tip": "“Compared to” là so với. “Be up” là đang cao hơn.",
+      "word": {
+        "en": "compared to",
+        "ipa": "/kəmˈperd tuː/",
+        "vi": "so với"
+      }
+    },
+    {
+      "id": "mainly-because",
+      "cue": "Giải thích: chủ yếu nhờ quảng cáo mới.",
+      "en": "It's *main*ly because of the new *ad*.",
+      "vi": "Chủ yếu là nhờ quảng cáo mới ạ.",
+      "bad": "It's mainly because the new ad.",
+      "tip": "“Because of” + danh từ. “Because” + cả câu.",
+      "word": {
+        "en": "mainly",
+        "ipa": "/ˈmeɪnli/",
+        "vi": "chủ yếu"
+      }
+    },
+    {
+      "id": "roughly-a-third",
+      "cue": "Nói khoảng một phần ba khách quay lại.",
+      "en": "About a *third* of our customers came *back*.",
+      "vi": "Khoảng một phần ba khách hàng quay lại ạ.",
+      "bad": "About one of three customers came back.",
+      "tip": "“A third of” là một phần ba. Cũng nói được “one in three”, không nói “one of three”.",
+      "word": {
+        "en": "third",
+        "ipa": "/θɝːd/",
+        "vi": "một phần ba"
+      }
+    },
+    {
+      "id": "lower-than-hoped",
+      "cue": "Nói con số đó thấp hơn mong đợi.",
+      "en": "That's lower than we *hoped*.",
+      "vi": "Thấp hơn chúng em mong đợi ạ.",
+      "bad": "That's more low than we hope.",
+      "tip": "“Lower than we hoped” nói thật mà không bi quan.",
+      "word": {
+        "en": "lower",
+        "ipa": "/ˈloʊɚ/",
+        "vi": "thấp hơn"
+      }
+    },
+    {
+      "id": "on-track",
+      "cue": "Nói cả nhóm vẫn đúng tiến độ đạt mục tiêu.",
+      "en": "We're still on *track* to reach our *goal*.",
+      "vi": "Chúng em vẫn đúng tiến độ để đạt mục tiêu ạ.",
+      "bad": "We're still in track to reach to our goal.",
+      "tip": "“On track” là đúng tiến độ. “Reach” không có “to”.",
+      "word": {
+        "en": "on track",
+        "ipa": "/ɑːn ˈtræk/",
+        "vi": "đúng tiến độ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Let's look at the numbers. How are sales?",
+      "vi": "Mình xem số liệu nhé. Doanh số thế nào?"
+    },
+    {
+      "phrase": "compared-to"
+    },
+    {
+      "en": "Good news! Why is that?",
+      "vi": "Tin vui đấy! Vì sao vậy?"
+    },
+    {
+      "phrase": "mainly-because"
+    },
+    {
+      "en": "And do people buy again?",
+      "vi": "Khách có mua lại không?"
+    },
+    {
+      "phrase": "roughly-a-third"
+    },
+    {
+      "en": "Is that good?",
+      "vi": "Thế là tốt à?"
+    },
+    {
+      "phrase": "lower-than-hoped"
+    },
+    {
+      "en": "OK. What about our plan for this year?",
+      "vi": "Được. Còn kế hoạch cả năm thì sao?"
+    },
+    {
+      "phrase": "on-track"
+    },
+    {
+      "en": "That's what I wanted to hear.",
+      "vi": "Đúng điều anh muốn nghe."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I'm worried about this year's goal.",
+      "vi": "Anh đang lo về mục tiêu năm nay."
+    },
+    {
+      "phrase": "on-track"
+    },
+    {
+      "en": "Are you sure? How was this month?",
+      "vi": "Chắc không? Tháng này thế nào?"
+    },
+    {
+      "phrase": "compared-to"
+    },
+    {
+      "en": "And do our customers buy again?",
+      "vi": "Thế khách của mình có mua lại không?"
+    },
+    {
+      "phrase": "roughly-a-third"
+    },
+    {
+      "en": "Only a third? Hmm.",
+      "vi": "Chỉ một phần ba à? Ừm."
+    },
+    {
+      "phrase": "lower-than-hoped"
+    },
+    {
+      "en": "So the growth comes from new customers. Why are there so many?",
+      "vi": "Vậy tăng là nhờ khách mới. Sao nhiều khách mới thế?"
+    },
+    {
+      "phrase": "mainly-because"
+    },
+    {
+      "en": "Then let's keep running it.",
+      "vi": "Vậy cứ chạy tiếp nhé."
+    }
+  ]
+}

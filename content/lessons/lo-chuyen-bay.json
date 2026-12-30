@@ -1,0 +1,144 @@
+{
+  "id": "lo-chuyen-bay",
+  "order": 320,
+  "level": 3,
+  "group": "chung",
+  "name": "Lỡ chuyến bay",
+  "place": "Quầy hãng hàng không",
+  "who": "Nhân viên hãng bay",
+  "phrases": [
+    {
+      "id": "missed-connection",
+      "cue": "Nói bạn bị lỡ chuyến bay nối.",
+      "en": "I missed my con*nect*ing flight.",
+      "vi": "Tôi bị lỡ chuyến bay nối.",
+      "bad": "I was missed my connecting flight.",
+      "tip": "“Connecting flight” là chuyến nối tiếp sau khi quá cảnh.",
+      "word": {
+        "en": "connecting",
+        "ipa": "/kəˈnektɪŋ/",
+        "vi": "nối tiếp"
+      }
+    },
+    {
+      "id": "first-flight-delayed",
+      "cue": "Giải thích: chuyến đầu bị hoãn hai tiếng.",
+      "en": "My *first* flight was de*layed* by two *hours*.",
+      "vi": "Chuyến đầu của tôi bị hoãn hai tiếng.",
+      "bad": "My first flight delayed two hours.",
+      "tip": "“Bị hoãn” là bị động: “was delayed by” + bao lâu.",
+      "word": {
+        "en": "delay",
+        "ipa": "/dɪˈleɪ/",
+        "vi": "hoãn, làm chậm"
+      }
+    },
+    {
+      "id": "next-available",
+      "cue": "Hỏi chuyến gần nhất còn chỗ là mấy giờ.",
+      "en": "When's the next a*vail*able flight?",
+      "vi": "Chuyến gần nhất còn chỗ là mấy giờ ạ?",
+      "bad": "When the next flight available?",
+      "tip": "Đừng quên “is”: “When’s…?”. “Next available” là gần nhất còn chỗ.",
+      "word": {
+        "en": "flight",
+        "ipa": "/flaɪt/",
+        "vi": "chuyến bay"
+      }
+    },
+    {
+      "id": "pay-extra",
+      "cue": "Hỏi có phải trả thêm tiền không.",
+      "en": "Do I have to pay *ex*tra?",
+      "vi": "Tôi có phải trả thêm không ạ?",
+      "bad": "Must I pay more extra?",
+      "tip": "“Pay extra” là trả thêm. Đã có “extra” thì không thêm “more”.",
+      "word": {
+        "en": "extra",
+        "ipa": "/ˈekstrə/",
+        "vi": "thêm"
+      }
+    },
+    {
+      "id": "cover-hotel",
+      "cue": "Hỏi hãng có trả tiền khách sạn không.",
+      "en": "Will the *air*line pay for a ho*tel*?",
+      "vi": "Hãng có trả tiền khách sạn không ạ?",
+      "bad": "Will the airline pay a hotel?",
+      "tip": "“Pay for” + thứ được mua. “Pay” + người hoặc số tiền.",
+      "word": {
+        "en": "airline",
+        "ipa": "/ˈerlaɪn/",
+        "vi": "hãng hàng không"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi there. You're out of breath!",
+      "vi": "Xin chào. Quý khách chạy vội quá!"
+    },
+    {
+      "phrase": "missed-connection"
+    },
+    {
+      "en": "Oh no. What happened?",
+      "vi": "Ôi. Có chuyện gì vậy ạ?"
+    },
+    {
+      "phrase": "first-flight-delayed"
+    },
+    {
+      "en": "I see. That was our plane, so we'll help you.",
+      "vi": "Tôi hiểu. Đó là máy bay của hãng nên chúng tôi sẽ giúp ạ."
+    },
+    {
+      "phrase": "next-available"
+    },
+    {
+      "en": "Tomorrow morning at six.",
+      "vi": "6 giờ sáng mai ạ."
+    },
+    {
+      "phrase": "cover-hotel"
+    },
+    {
+      "en": "Yes. Here's a hotel voucher for tonight.",
+      "vi": "Có ạ. Đây là phiếu ở khách sạn cho tối nay ạ."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Good evening. Where are you flying tonight?",
+      "vi": "Chào quý khách. Tối nay quý khách bay đi đâu ạ?"
+    },
+    {
+      "phrase": "missed-connection"
+    },
+    {
+      "en": "I'm sorry. That one left ten minutes ago.",
+      "vi": "Rất tiếc. Chuyến đó bay 10 phút trước rồi ạ."
+    },
+    {
+      "phrase": "next-available"
+    },
+    {
+      "en": "At eleven tonight. There are two seats left.",
+      "vi": "11 giờ tối nay ạ. Còn hai chỗ."
+    },
+    {
+      "phrase": "pay-extra"
+    },
+    {
+      "en": "That depends. Why did you miss it?",
+      "vi": "Còn tùy ạ. Vì sao quý khách bị lỡ?"
+    },
+    {
+      "phrase": "first-flight-delayed"
+    },
+    {
+      "en": "Then it's free. Here is your new boarding pass.",
+      "vi": "Vậy thì miễn phí ạ. Thẻ lên máy bay mới của quý khách đây."
+    }
+  ]
+}

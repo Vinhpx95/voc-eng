@@ -1,0 +1,144 @@
+{
+  "id": "gop-y-dong-nghiep",
+  "order": 317,
+  "level": 3,
+  "group": "lam",
+  "name": "Góp ý cho đồng nghiệp",
+  "place": "Xem bài làm của đồng nghiệp",
+  "who": "Đồng nghiệp",
+  "phrases": [
+    {
+      "id": "really-like-how",
+      "cue": "Khen trước: bạn thích cách bạn ấy sắp xếp.",
+      "en": "I really like how you *or*ganized it.",
+      "vi": "Mình rất thích cách bạn sắp xếp.",
+      "bad": "I really like how do you organized it.",
+      "tip": "Khen một điểm cụ thể trước khi góp ý.",
+      "word": {
+        "en": "organize",
+        "ipa": "/ˈɔːrɡənaɪz/",
+        "vi": "sắp xếp"
+      }
+    },
+    {
+      "id": "one-suggestion",
+      "cue": "Xin phép góp một ý.",
+      "en": "Can I make *one* sug*ges*tion?",
+      "vi": "Mình góp một ý được không?",
+      "bad": "Can I do one suggestion?",
+      "tip": "“Suggestion” đi với “make”, không đi với “do”.",
+      "word": {
+        "en": "suggestion",
+        "ipa": "/səˈdʒestʃən/",
+        "vi": "gợi ý"
+      }
+    },
+    {
+      "id": "might-be-clearer",
+      "cue": "Gợi ý: có biểu đồ thì có lẽ dễ hiểu hơn.",
+      "en": "It might be *clear*er with a *chart*.",
+      "vi": "Có biểu đồ thì có lẽ dễ hiểu hơn.",
+      "bad": "It might clearer with a chart.",
+      "tip": "“Might be” làm lời góp ý nhẹ đi. Đừng bỏ “be”.",
+      "word": {
+        "en": "chart",
+        "ipa": "/tʃɑːrt/",
+        "vi": "biểu đồ"
+      }
+    },
+    {
+      "id": "have-you-thought",
+      "cue": "Gợi ý: bạn ấy đã nghĩ đến việc rút ngắn chưa.",
+      "en": "Have you thought about making it *short*er?",
+      "vi": "Bạn đã nghĩ đến việc rút ngắn chưa?",
+      "bad": "Have you thought to make it shorter?",
+      "tip": "“Think about” + -ing. Câu hỏi thì nhẹ hơn “You should”.",
+      "word": {
+        "en": "shorter",
+        "ipa": "/ˈʃɔːrtɚ/",
+        "vi": "ngắn hơn"
+      }
+    },
+    {
+      "id": "overall-great",
+      "cue": "Kết lại: nhìn chung là rất tốt.",
+      "en": "Over*all*, it looks *great*.",
+      "vi": "Nhìn chung là rất tốt.",
+      "bad": "In general all, it look great.",
+      "tip": "Kết bằng lời khen để người nghe có động lực sửa.",
+      "word": {
+        "en": "overall",
+        "ipa": "/ˌoʊvɚˈɔːl/",
+        "vi": "nhìn chung"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I've finished my presentation. What do you think?",
+      "vi": "Mình làm xong bài thuyết trình rồi. Bạn thấy sao?"
+    },
+    {
+      "phrase": "really-like-how"
+    },
+    {
+      "en": "Thanks! Is there anything I should change?",
+      "vi": "Cảm ơn! Có gì mình nên sửa không?"
+    },
+    {
+      "phrase": "one-suggestion"
+    },
+    {
+      "en": "Of course. Go ahead.",
+      "vi": "Tất nhiên. Bạn nói đi."
+    },
+    {
+      "phrase": "might-be-clearer"
+    },
+    {
+      "en": "Good idea. There are too many numbers there. And the rest?",
+      "vi": "Ý hay. Chỗ đó nhiều số quá. Còn lại thì sao?"
+    },
+    {
+      "phrase": "overall-great"
+    },
+    {
+      "en": "Thank you. That helps a lot.",
+      "vi": "Cảm ơn bạn. Có ích lắm."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Could you look at my report? Be honest!",
+      "vi": "Bạn xem giúp báo cáo của mình nhé? Cứ nói thật!"
+    },
+    {
+      "phrase": "overall-great"
+    },
+    {
+      "en": "Really? It took me all week.",
+      "vi": "Thật à? Mình làm cả tuần đấy."
+    },
+    {
+      "phrase": "one-suggestion"
+    },
+    {
+      "en": "Sure. That's why I asked you.",
+      "vi": "Được chứ. Vì thế mình mới hỏi bạn."
+    },
+    {
+      "phrase": "have-you-thought"
+    },
+    {
+      "en": "Hmm, it is twenty pages. I'll cut some of it. And page three?",
+      "vi": "Ừm, đúng là 20 trang. Để mình bớt đi. Còn trang 3?"
+    },
+    {
+      "phrase": "might-be-clearer"
+    },
+    {
+      "en": "You're right. I'll add one.",
+      "vi": "Bạn nói đúng. Để mình thêm vào."
+    }
+  ]
+}

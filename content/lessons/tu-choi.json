@@ -1,0 +1,150 @@
+{
+  "id": "tu-choi",
+  "order": 208,
+  "level": 2,
+  "group": "chung",
+  "name": "Từ chối khéo",
+  "place": "Bạn bè rủ đi chơi",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "love-to-but",
+      "cue": "Người ta rủ, bạn không đi được. Từ chối cho nhẹ nhàng.",
+      "en": "I'd *love* to, but I *can't*.",
+      "vi": "Mình thích lắm, nhưng mình không đi được.",
+      "bad": "I love to, but I can not go.",
+      "tip": "“I’d love to” nghĩa là rất muốn. Nói trước câu này thì lời từ chối nhẹ hẳn.",
+      "word": {
+        "en": "love",
+        "ipa": "/lʌv/",
+        "vi": "rất thích"
+      }
+    },
+    {
+      "id": "have-plans",
+      "cue": "Nói bạn có hẹn trước rồi.",
+      "en": "I al*read*y have *plans*.",
+      "vi": "Mình có hẹn trước rồi.",
+      "bad": "I already have plan.",
+      "tip": "“Plans” nghĩa là có hẹn thì luôn có “s”. Không cần kể chi tiết.",
+      "word": {
+        "en": "plans",
+        "ipa": "/plænz/",
+        "vi": "kế hoạch, hẹn trước"
+      }
+    },
+    {
+      "id": "not-a-fan",
+      "cue": "Nói nhẹ rằng bạn không thích karaoke lắm.",
+      "en": "I'm not a big *fan* of kara*o*ke.",
+      "vi": "Mình không thích karaoke lắm.",
+      "bad": "I'm not like karaoke.",
+      "tip": "“Not a big fan of” nhẹ hơn “I don’t like”.",
+      "word": {
+        "en": "fan",
+        "ipa": "/fæn/",
+        "vi": "người hâm mộ"
+      }
+    },
+    {
+      "id": "maybe-next",
+      "cue": "Hẹn để lần sau.",
+      "en": "Maybe *next* time.",
+      "vi": "Để lần sau nhé.",
+      "tip": "Câu này giữ thiện cảm, cho thấy bạn vẫn muốn được rủ.",
+      "word": {
+        "en": "next",
+        "ipa": "/nekst/",
+        "vi": "tiếp theo, sau"
+      }
+    },
+    {
+      "id": "thanks-asking",
+      "cue": "Cảm ơn vì đã rủ bạn.",
+      "en": "Thanks for *ask*ing me.",
+      "vi": "Cảm ơn bạn đã rủ mình.",
+      "bad": "Thanks for ask me.",
+      "tip": "Sau “for” dùng động từ thêm -ing.",
+      "word": {
+        "en": "ask",
+        "ipa": "/æsk/",
+        "vi": "hỏi, rủ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "We're going to see a movie tonight. Do you want to come?",
+      "vi": "Tối nay bọn mình đi xem phim. Bạn đi cùng không?"
+    },
+    {
+      "phrase": "love-to-but"
+    },
+    {
+      "en": "Oh, why not?",
+      "vi": "Ơ, sao vậy?"
+    },
+    {
+      "phrase": "have-plans"
+    },
+    {
+      "en": "I see. We're going to karaoke on Sunday, too.",
+      "vi": "Mình hiểu. Chủ nhật bọn mình còn đi karaoke nữa."
+    },
+    {
+      "phrase": "not-a-fan"
+    },
+    {
+      "en": "Ha! OK. I'll tell you about our next trip.",
+      "vi": "Ha ha! Thôi được. Lần đi chơi tới mình báo bạn nhé."
+    },
+    {
+      "phrase": "thanks-asking"
+    },
+    {
+      "en": "Of course. It's always fun with you!",
+      "vi": "Có gì đâu. Có bạn đi cùng lúc nào cũng vui!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "It's Ben's birthday tomorrow. We're all going to karaoke!",
+      "vi": "Mai là sinh nhật Ben. Cả nhóm sẽ đi karaoke!"
+    },
+    {
+      "phrase": "not-a-fan"
+    },
+    {
+      "en": "That's OK. You can just eat cake with us!",
+      "vi": "Không sao. Bạn cứ đến ăn bánh với bọn mình!"
+    },
+    {
+      "phrase": "love-to-but"
+    },
+    {
+      "en": "Do you have to work?",
+      "vi": "Bạn phải đi làm à?"
+    },
+    {
+      "phrase": "have-plans"
+    },
+    {
+      "en": "That's too bad. We'll miss you.",
+      "vi": "Tiếc quá. Thiếu bạn thì buồn lắm."
+    },
+    {
+      "phrase": "maybe-next"
+    },
+    {
+      "en": "Yes, next time! I'll tell Ben.",
+      "vi": "Ừ, lần sau nhé! Để mình nói với Ben."
+    },
+    {
+      "phrase": "thanks-asking"
+    },
+    {
+      "en": "No problem.",
+      "vi": "Không có gì."
+    }
+  ]
+}

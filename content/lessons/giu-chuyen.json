@@ -1,0 +1,140 @@
+{
+  "id": "giu-chuyen",
+  "order": 118,
+  "level": 1,
+  "group": "chung",
+  "name": "Giữ câu chuyện tiếp tục",
+  "place": "Ở trạm xe buýt",
+  "who": "Người mới quen",
+  "phrases": [
+    {
+      "id": "nice-day",
+      "cue": "Mở chuyện với người bên cạnh: hôm nay trời đẹp.",
+      "en": "It's a *nice* *day*, isn't it?",
+      "vi": "Hôm nay trời đẹp nhỉ?",
+      "bad": "Today weather nice.",
+      "tip": "Thời tiết là cách mở chuyện an toàn nhất. “Isn’t it?” mời người kia đáp lại.",
+      "word": {
+        "en": "nice",
+        "ipa": "/naɪs/",
+        "vi": "đẹp, dễ chịu"
+      }
+    },
+    {
+      "id": "what-music",
+      "cue": "Hỏi người kia thích loại nhạc nào.",
+      "en": "What kind of *mus*ic do you *like*?",
+      "vi": "Bạn thích loại nhạc nào?",
+      "bad": "What kind music you like?",
+      "tip": "Cụm đủ là “What kind of … do you …?”.",
+      "word": {
+        "en": "kind",
+        "ipa": "/kaɪnd/",
+        "vi": "loại"
+      }
+    },
+    {
+      "id": "like-tea",
+      "cue": "Nói bạn thích trà rồi hỏi lại người kia.",
+      "en": "I like *tea*. How about *you*?",
+      "vi": "Mình thích trà. Còn bạn?",
+      "bad": "I like tea. And how you?",
+      "tip": "Trả lời xong, thêm “How about you?” là câu chuyện chạy tiếp.",
+      "word": {
+        "en": "tea",
+        "ipa": "/tiː/",
+        "vi": "trà"
+      }
+    },
+    {
+      "id": "tell-more",
+      "cue": "Chuyện hay quá. Mời người kia kể thêm.",
+      "en": "Tell me *more*!",
+      "vi": "Kể thêm đi!",
+      "bad": "Tell more for me!",
+      "tip": "“Tell” + người, không cần “for” hay “to”.",
+      "word": {
+        "en": "tell",
+        "ipa": "/tel/",
+        "vi": "kể, nói cho biết"
+      }
+    },
+    {
+      "id": "nice-talking",
+      "cue": "Kết thúc cuộc nói chuyện lịch sự.",
+      "en": "It was nice *talk*ing to you.",
+      "vi": "Nói chuyện với bạn vui lắm.",
+      "bad": "Nice to talk you.",
+      "tip": "Câu này báo hiệu bạn sắp đi mà không bị cụt.",
+      "word": {
+        "en": "talk",
+        "ipa": "/tɔːk/",
+        "vi": "nói chuyện"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "nice-day"
+    },
+    {
+      "en": "Yes, beautiful! A good day for music.",
+      "vi": "Ừ, đẹp thật! Hợp để nghe nhạc."
+    },
+    {
+      "phrase": "what-music"
+    },
+    {
+      "en": "I like jazz. I play in a small band.",
+      "vi": "Mình thích jazz. Mình chơi trong một ban nhạc nhỏ."
+    },
+    {
+      "phrase": "tell-more"
+    },
+    {
+      "en": "We play every Friday night. Oh, that's my bus!",
+      "vi": "Tối thứ Sáu nào bọn mình cũng diễn. Ồ, xe của mình đến rồi!"
+    },
+    {
+      "phrase": "nice-talking"
+    },
+    {
+      "en": "You too! Bye!",
+      "vi": "Mình cũng vậy! Tạm biệt!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "This coffee is so good. Do you like coffee?",
+      "vi": "Cà phê này ngon quá. Bạn có thích cà phê không?"
+    },
+    {
+      "phrase": "like-tea"
+    },
+    {
+      "en": "I like both. I'm learning to make coffee.",
+      "vi": "Mình thích cả hai. Mình đang học pha cà phê."
+    },
+    {
+      "phrase": "tell-more"
+    },
+    {
+      "en": "I go to a class on Sundays. We listen to music and make coffee.",
+      "vi": "Chủ nhật mình đi học. Bọn mình vừa nghe nhạc vừa pha cà phê."
+    },
+    {
+      "phrase": "what-music"
+    },
+    {
+      "en": "Pop music. Oh, my bus is here!",
+      "vi": "Nhạc pop. Ồ, xe của mình đến rồi!"
+    },
+    {
+      "phrase": "nice-talking"
+    },
+    {
+      "en": "Same here. See you!",
+      "vi": "Mình cũng vậy. Hẹn gặp lại!"
+    }
+  ]
+}

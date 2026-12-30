@@ -1,0 +1,145 @@
+{
+  "id": "b2-bao-hiem",
+  "order": 437,
+  "level": 4,
+  "group": "chung",
+  "name": "Báo tai nạn với bảo hiểm",
+  "place": "Gọi tổng đài bảo hiểm",
+  "who": "Nhân viên bảo hiểm",
+  "free": "Xe của bạn bị quẹt trong bãi đỗ, người kia bỏ đi. Kể lại sự việc cho bảo hiểm trong một phút, theo đúng thứ tự.",
+  "phrases": [
+    {
+      "id": "b2-bao-hiem-1",
+      "cue": "Nói bạn muốn báo một vụ tai nạn.",
+      "en": "I need to re*port* an *ac*cident.",
+      "vi": "Tôi cần báo một vụ tai nạn.",
+      "bad": "I need to report about an accident.",
+      "tip": "“Report” + việc, không có “about”.",
+      "word": {
+        "en": "report",
+        "ipa": "/rɪˈpɔːrt/",
+        "vi": "báo cáo, khai báo"
+      }
+    },
+    {
+      "id": "b2-bao-hiem-2",
+      "cue": "Kể: bạn đang chờ đèn đỏ thì có xe đâm từ phía sau.",
+      "en": "I was waiting at a red *light* when a car *hit* me from be*hind*.",
+      "vi": "Tôi đang chờ đèn đỏ thì bị một xe đâm từ phía sau.",
+      "bad": "I was waiting at a red light when a car was hit me from behind.",
+      "tip": "Quá khứ của “hit” vẫn là “hit”. Xe kia chủ động đâm nên không dùng “was”.",
+      "word": {
+        "en": "from behind",
+        "ipa": "/frəm bɪˈhaɪnd/",
+        "vi": "từ phía sau"
+      }
+    },
+    {
+      "id": "b2-bao-hiem-3",
+      "cue": "Nói may là không ai bị thương.",
+      "en": "*For*tunately, nobody was *hurt*.",
+      "vi": "May là không ai bị thương.",
+      "bad": "Fortunately, nobody was hurted.",
+      "tip": "“Hurt” giữ nguyên ở quá khứ phân từ: “was hurt”.",
+      "word": {
+        "en": "fortunately",
+        "ipa": "/ˈfɔːrtʃənətli/",
+        "vi": "may mắn là"
+      }
+    },
+    {
+      "id": "b2-bao-hiem-4",
+      "cue": "Hỏi bảo hiểm có trả tiền sửa xe không.",
+      "en": "Does my *pol*icy cover the re*pairs*?",
+      "vi": "Bảo hiểm của tôi có trả tiền sửa xe không ạ?",
+      "bad": "Does my policy covers the repairs?",
+      "tip": "Sau “does” là động từ nguyên mẫu. “Cover” là chi trả cho.",
+      "word": {
+        "en": "policy",
+        "ipa": "/ˈpɑːləsi/",
+        "vi": "hợp đồng bảo hiểm"
+      }
+    },
+    {
+      "id": "b2-bao-hiem-5",
+      "cue": "Hỏi thủ tục thường mất bao lâu.",
+      "en": "How long does the *proc*ess usually *take*?",
+      "vi": "Thủ tục thường mất bao lâu ạ?",
+      "bad": "How long the process usually takes?",
+      "tip": "Khi hỏi cần “does”, và động từ sau đó là “take”.",
+      "word": {
+        "en": "process",
+        "ipa": "/ˈprɑːses/",
+        "vi": "quy trình, thủ tục"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Star Insurance. How can I help you?",
+      "vi": "Bảo hiểm Star xin nghe. Tôi giúp gì được ạ?"
+    },
+    {
+      "phrase": "b2-bao-hiem-1"
+    },
+    {
+      "en": "I'm sorry to hear that. Can you tell me what happened?",
+      "vi": "Tôi rất tiếc. Anh/chị kể lại sự việc được không?"
+    },
+    {
+      "phrase": "b2-bao-hiem-2"
+    },
+    {
+      "en": "That must have been frightening. Was anyone injured?",
+      "vi": "Chắc là sợ lắm. Có ai bị thương không ạ?"
+    },
+    {
+      "phrase": "b2-bao-hiem-3"
+    },
+    {
+      "en": "That's good. I have everything I need from you.",
+      "vi": "Vậy thì tốt. Tôi có đủ thông tin rồi ạ."
+    },
+    {
+      "phrase": "b2-bao-hiem-5"
+    },
+    {
+      "en": "About two weeks. We'll email you.",
+      "vi": "Khoảng hai tuần. Chúng tôi sẽ gửi email."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Good evening, Star Insurance. What can I do for you?",
+      "vi": "Bảo hiểm Star xin chào. Tôi giúp gì được cho anh/chị ạ?"
+    },
+    {
+      "phrase": "b2-bao-hiem-1"
+    },
+    {
+      "en": "OK. How did it happen?",
+      "vi": "Vâng. Chuyện xảy ra thế nào ạ?"
+    },
+    {
+      "phrase": "b2-bao-hiem-2"
+    },
+    {
+      "en": "I see. Do you need a doctor?",
+      "vi": "Tôi hiểu. Có cần bác sĩ không ạ?"
+    },
+    {
+      "phrase": "b2-bao-hiem-3"
+    },
+    {
+      "en": "Good. Then we only need photos of the car.",
+      "vi": "Tốt quá. Vậy chỉ cần ảnh của xe thôi ạ."
+    },
+    {
+      "phrase": "b2-bao-hiem-4"
+    },
+    {
+      "en": "Yes, it does. You won't pay anything.",
+      "vi": "Có ạ. Anh/chị không phải trả gì."
+    }
+  ]
+}

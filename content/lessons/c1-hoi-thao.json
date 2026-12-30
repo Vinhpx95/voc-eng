@@ -1,0 +1,138 @@
+{
+  "id": "c1-hoi-thao",
+  "order": 507,
+  "level": 5,
+  "group": "hoc",
+  "name": "Hỏi đáp ở hội thảo",
+  "place": "Hội thảo về giấc ngủ và điện thoại",
+  "who": "Người cùng dự hội thảo",
+  "free": "Bạn vừa trình bày xong ở hội thảo thì có người hỏi một câu bạn không có số liệu để trả lời. Nói một phút để đáp lại trung thực, đưa ra phỏng đoán của mình và giữ được sự tin tưởng.",
+  "phrases": [
+    {
+      "id": "c1-hoi-thao-1",
+      "cue": "Hỏi khéo: bạn tò mò họ giải thích thế nào về đợt giảm trong năm vừa rồi.",
+      "en": "I'm *cur*ious how you'd ex*plain* the drop in the last year.",
+      "vi": "Tôi tò mò không biết anh giải thích thế nào về đợt giảm trong năm vừa rồi.",
+      "bad": "I'm curious how would you explain the drop in the last year.",
+      "tip": "Câu hỏi gián tiếp không đảo ngữ: “how you’d”. “I’m curious” biến câu hỏi khó thành sự quan tâm.",
+      "word": {
+        "en": "curious",
+        "ipa": "/ˈkjʊriəs/",
+        "vi": "tò mò"
+      }
+    },
+    {
+      "id": "c1-hoi-thao-2",
+      "cue": "Xin nói kỹ hơn một chút về cách họ đo điều đó.",
+      "en": "Could you say a bit *more* about how you *meas*ured that?",
+      "vi": "Anh nói kỹ hơn một chút về cách đo được không?",
+      "bad": "Could you say a bit more about how did you measure that?",
+      "tip": "Sau “about how” không đảo ngữ, không cần “did”. Câu này hỏi về phương pháp mà không tỏ ý nghi ngờ.",
+      "word": {
+        "en": "measure",
+        "ipa": "/ˈmeʒɚ/",
+        "vi": "đo"
+      }
+    },
+    {
+      "id": "c1-hoi-thao-3",
+      "cue": "Kiểm tra mình hiểu đúng: hiệu quả giảm dần sau một thời gian.",
+      "en": "If I under*stood* you correctly, the effect *fades* after a while.",
+      "vi": "Nếu tôi hiểu đúng ý anh thì hiệu quả giảm dần sau một thời gian.",
+      "bad": "If I understood you correct, the effect fades after a while.",
+      "tip": "Bổ nghĩa cho “understood” cần trạng từ “correctly”. Nói lại ý người khác giúp tránh tranh luận nhầm điểm.",
+      "word": {
+        "en": "fade",
+        "ipa": "/feɪd/",
+        "vi": "mờ dần, giảm dần"
+      }
+    },
+    {
+      "id": "c1-hoi-thao-4",
+      "cue": "Trả lời trung thực: bạn không có số liệu về chuyện đó, nhưng đoán là không.",
+      "en": "I don't have the *da*ta on that, but my *guess* would be no.",
+      "vi": "Tôi không có số liệu về chuyện đó, nhưng tôi đoán là không.",
+      "bad": "I don't have the data on that, but my guess would be not.",
+      "tip": "Trả lời “có” hay “không” thì dùng “no”, không dùng “not”. “Would be” cho thấy đây là phỏng đoán.",
+      "word": {
+        "en": "guess",
+        "ipa": "/ɡes/",
+        "vi": "phỏng đoán"
+      }
+    },
+    {
+      "id": "c1-hoi-thao-5",
+      "cue": "Xin trả lời phần thứ hai của câu hỏi trước.",
+      "en": "Let me take the *sec*ond part of your question *first*.",
+      "vi": "Cho tôi trả lời phần thứ hai trong câu hỏi của anh trước nhé.",
+      "bad": "Let me answer to the second part of your question first.",
+      "tip": "Động từ “answer” không đi với “to”: “answer the question”. “Take a question” là nhận trả lời, hay dùng khi hỏi đáp.",
+      "word": {
+        "en": "part",
+        "ipa": "/pɑːrt/",
+        "vi": "phần"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "As you can see, people slept more every year until last year. Any questions?",
+      "vi": "Như các bạn thấy, năm nào người ta cũng ngủ nhiều hơn, cho đến năm ngoái. Có ai hỏi gì không?"
+    },
+    {
+      "phrase": "c1-hoi-thao-1"
+    },
+    {
+      "en": "Phones, I think. People's sleep quality went down as well.",
+      "vi": "Theo tôi là do điện thoại. Chất lượng giấc ngủ cũng giảm theo."
+    },
+    {
+      "phrase": "c1-hoi-thao-2"
+    },
+    {
+      "en": "They wore sleep trackers. With no phone, they slept better, but only for a week or two.",
+      "vi": "Họ đeo đồng hồ theo dõi giấc ngủ. Bỏ điện thoại thì họ ngủ ngon hơn, nhưng được một hai tuần thôi."
+    },
+    {
+      "phrase": "c1-hoi-thao-3"
+    },
+    {
+      "en": "Exactly. That's why I believe in small daily habits.",
+      "vi": "Đúng thế. Vì vậy tôi tin vào những thói quen nhỏ mỗi ngày."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I enjoyed your talk. Why does your plan work for adults, and would it work for children?",
+      "vi": "Tôi thích bài nói của anh. Vì sao cách của anh hiệu quả với người lớn, và với trẻ em thì có được không?"
+    },
+    {
+      "phrase": "c1-hoi-thao-5"
+    },
+    {
+      "en": "Sure. So, would it work for children?",
+      "vi": "Vâng. Vậy với trẻ em có được không?"
+    },
+    {
+      "phrase": "c1-hoi-thao-4"
+    },
+    {
+      "en": "That fits our own study. The children slept better at first, but not a month later.",
+      "vi": "Khớp với nghiên cứu của bên tôi. Ban đầu bọn trẻ ngủ ngon hơn, nhưng một tháng sau thì không."
+    },
+    {
+      "phrase": "c1-hoi-thao-3"
+    },
+    {
+      "en": "Yes, that's what we saw.",
+      "vi": "Đúng, chúng tôi thấy như vậy."
+    },
+    {
+      "phrase": "c1-hoi-thao-2"
+    },
+    {
+      "en": "The parents kept a sleep diary for us.",
+      "vi": "Bố mẹ các em ghi nhật ký giấc ngủ cho chúng tôi."
+    }
+  ]
+}

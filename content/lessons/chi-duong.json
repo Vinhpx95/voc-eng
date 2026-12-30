@@ -1,0 +1,137 @@
+{
+  "id": "chi-duong",
+  "order": 346,
+  "level": 3,
+  "group": "chung",
+  "name": "Chỉ đường cho khách",
+  "place": "Khách du lịch hỏi đường",
+  "who": "Khách du lịch",
+  "phrases": [
+    {
+      "id": "go-past",
+      "cue": "Chỉ đường: đi thẳng, qua bưu điện.",
+      "en": "Go *straight*, past the *post* office.",
+      "vi": "Đi thẳng, qua bưu điện.",
+      "bad": "Go straight, pass the post office.",
+      "tip": "“Past” là qua (chỉ hướng). “Pass” là động từ đi ngang qua.",
+      "word": {
+        "en": "past",
+        "ipa": "/pæst/",
+        "vi": "qua, ngang qua"
+      }
+    },
+    {
+      "id": "on-your-right",
+      "cue": "Nói chỗ đó nằm bên phải, đối diện công viên.",
+      "en": "It's on your *right*, across from the *park*.",
+      "vi": "Nó ở bên phải, đối diện công viên.",
+      "bad": "It's in your right, opposite with the park.",
+      "tip": "“Across from” là đối diện. “Opposite” cũng được, nhưng không có “with”.",
+      "word": {
+        "en": "across from",
+        "ipa": "/əˈkrɔːs frʌm/",
+        "vi": "đối diện"
+      }
+    },
+    {
+      "id": "cant-miss-it",
+      "cue": "Nói dễ thấy lắm, không lạc được đâu.",
+      "en": "You can't *miss* it.",
+      "vi": "Dễ thấy lắm.",
+      "bad": "You can't lost it.",
+      "tip": "“Miss” ở đây là bỏ sót, không nhìn thấy.",
+      "word": {
+        "en": "miss",
+        "ipa": "/mɪs/",
+        "vi": "bỏ sót"
+      }
+    },
+    {
+      "id": "if-you-see-bridge",
+      "cue": "Dặn: nếu thấy cây cầu là đi quá rồi.",
+      "en": "If you see the *bridge*, you've gone too *far*.",
+      "vi": "Nếu thấy cây cầu là đi quá rồi.",
+      "bad": "If you see the bridge, you go too far already.",
+      "tip": "Đã đi quá rồi thì dùng “you’ve gone”, không dùng “you go”.",
+      "word": {
+        "en": "far",
+        "ipa": "/fɑːr/",
+        "vi": "xa"
+      }
+    },
+    {
+      "id": "heading-that-way",
+      "cue": "Nói bạn cũng đi hướng đó, để bạn dẫn đi.",
+      "en": "I'm heading that *way*. I can *show* you.",
+      "vi": "Tôi cũng đi hướng đó. Để tôi dẫn đi.",
+      "bad": "I'm going to that way. I can show for you.",
+      "tip": "“That way” không đi với “to”. “Show” + người, không có “for”.",
+      "word": {
+        "en": "head",
+        "ipa": "/hed/",
+        "vi": "đi về hướng"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Excuse me. How do I get to the museum?",
+      "vi": "Xin lỗi. Đến bảo tàng đi lối nào ạ?"
+    },
+    {
+      "phrase": "go-past"
+    },
+    {
+      "en": "OK. And then?",
+      "vi": "Vâng. Rồi sao nữa ạ?"
+    },
+    {
+      "phrase": "on-your-right"
+    },
+    {
+      "en": "Is it a small building? I'm not good with maps.",
+      "vi": "Tòa nhà có nhỏ không ạ? Tôi xem bản đồ kém lắm."
+    },
+    {
+      "phrase": "cant-miss-it"
+    },
+    {
+      "en": "That's what people always say! How will I know if I'm lost?",
+      "vi": "Ai cũng bảo thế! Làm sao tôi biết là mình đi lạc?"
+    },
+    {
+      "phrase": "if-you-see-bridge"
+    },
+    {
+      "en": "Got it. Thank you so much!",
+      "vi": "Tôi hiểu rồi. Cảm ơn bạn nhiều!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hi! Which way is the old market?",
+      "vi": "Chào bạn! Chợ cổ đi lối nào nhỉ?"
+    },
+    {
+      "phrase": "go-past"
+    },
+    {
+      "en": "The post office. OK. Which side is the market on?",
+      "vi": "Bưu điện. Vâng. Chợ ở bên nào ạ?"
+    },
+    {
+      "phrase": "on-your-right"
+    },
+    {
+      "en": "Sorry, that's a lot to remember.",
+      "vi": "Xin lỗi, nhiều thứ phải nhớ quá."
+    },
+    {
+      "phrase": "heading-that-way"
+    },
+    {
+      "en": "Oh, that's so kind of you!",
+      "vi": "Ồ, bạn tốt quá!"
+    }
+  ]
+}

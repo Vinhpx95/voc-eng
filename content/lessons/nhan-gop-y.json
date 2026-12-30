@@ -1,0 +1,144 @@
+{
+  "id": "nhan-gop-y",
+  "order": 313,
+  "level": 3,
+  "group": "lam",
+  "name": "Nhận góp ý từ sếp",
+  "place": "Buổi nói chuyện riêng với sếp",
+  "who": "Sếp",
+  "phrases": [
+    {
+      "id": "how-am-i-doing",
+      "cue": "Hỏi sếp thấy bạn làm việc thế nào.",
+      "en": "How do you think I'm *do*ing?",
+      "vi": "Anh thấy em làm việc thế nào ạ?",
+      "bad": "How do you think am I doing?",
+      "tip": "Có “do you think” ở giữa thì phần sau không đảo ngữ.",
+      "word": {
+        "en": "think",
+        "ipa": "/θɪŋk/",
+        "vi": "nghĩ, thấy"
+      }
+    },
+    {
+      "id": "example-of-that",
+      "cue": "Xin một ví dụ cụ thể.",
+      "en": "Could you give me a spe*cif*ic ex*am*ple?",
+      "vi": "Anh cho em ví dụ cụ thể được không ạ?",
+      "bad": "Could you give me example specific?",
+      "tip": "Hỏi ví dụ cho thấy bạn thật sự muốn sửa.",
+      "word": {
+        "en": "specific",
+        "ipa": "/spəˈsɪfɪk/",
+        "vi": "cụ thể"
+      }
+    },
+    {
+      "id": "fair-point",
+      "cue": "Nói góp ý đó đúng.",
+      "en": "That's *fair*. I hadn't *no*ticed that.",
+      "vi": "Đúng ạ. Em chưa để ý chuyện đó.",
+      "bad": "That's fair. I haven't notice that before.",
+      "tip": "“That’s fair” là công nhận góp ý mà không cần thanh minh.",
+      "word": {
+        "en": "notice",
+        "ipa": "/ˈnoʊtɪs/",
+        "vi": "để ý, nhận ra"
+      }
+    },
+    {
+      "id": "work-on-it",
+      "cue": "Nói bạn sẽ khắc phục.",
+      "en": "I'll *work* on that.",
+      "vi": "Em sẽ khắc phục ạ.",
+      "bad": "I'll work that.",
+      "tip": "“Work on” + điều cần cải thiện.",
+      "word": {
+        "en": "work on",
+        "ipa": "/ˈwɝːk ɑːn/",
+        "vi": "cải thiện, khắc phục"
+      }
+    },
+    {
+      "id": "thanks-feedback",
+      "cue": "Cảm ơn sếp đã góp ý thẳng thắn.",
+      "en": "Thanks for being *hon*est with me.",
+      "vi": "Cảm ơn anh đã thẳng thắn với em.",
+      "bad": "Thanks for be honest with me.",
+      "tip": "Sau “for” dùng -ing. “Honest” có chữ “h” câm.",
+      "word": {
+        "en": "honest",
+        "ipa": "/ˈɑːnɪst/",
+        "vi": "thẳng thắn, thật thà"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "You've been here for three months now. Any questions?",
+      "vi": "Em làm ở đây ba tháng rồi. Em có muốn hỏi gì không?"
+    },
+    {
+      "phrase": "how-am-i-doing"
+    },
+    {
+      "en": "Very well. But your emails are sometimes hard to understand.",
+      "vi": "Rất tốt. Nhưng email của em đôi khi hơi khó hiểu."
+    },
+    {
+      "phrase": "example-of-that"
+    },
+    {
+      "en": "Sure. Last week you wrote two pages, and I couldn't find the main point.",
+      "vi": "Được. Tuần trước em viết hai trang mà anh không tìm ra ý chính."
+    },
+    {
+      "phrase": "fair-point"
+    },
+    {
+      "en": "Just write the most important thing first.",
+      "vi": "Em cứ viết điều quan trọng nhất lên đầu."
+    },
+    {
+      "phrase": "work-on-it"
+    },
+    {
+      "en": "Great. I'm sure you'll do well.",
+      "vi": "Tốt. Anh tin em sẽ làm được."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Let's talk about your work. Is there anything you want to ask me?",
+      "vi": "Mình nói về công việc của em nhé. Em có muốn hỏi anh gì không?"
+    },
+    {
+      "phrase": "how-am-i-doing"
+    },
+    {
+      "en": "You work hard, but you don't speak up in meetings.",
+      "vi": "Em chăm chỉ, nhưng trong họp em ít nói quá."
+    },
+    {
+      "phrase": "fair-point"
+    },
+    {
+      "en": "I'd like to hear your ideas more often.",
+      "vi": "Anh muốn nghe ý kiến của em nhiều hơn."
+    },
+    {
+      "phrase": "work-on-it"
+    },
+    {
+      "en": "I hope this isn't hard to hear.",
+      "vi": "Mong là em không buồn khi nghe điều này."
+    },
+    {
+      "phrase": "thanks-feedback"
+    },
+    {
+      "en": "You're welcome. My door is always open.",
+      "vi": "Không có gì. Cần gì em cứ tìm anh."
+    }
+  ]
+}

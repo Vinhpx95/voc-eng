@@ -1,0 +1,4 @@
+{"version":"0.0.1","configurations":[
+{"name":"web","runtimeExecutable":"npm","runtimeArgs":["run","dev"],"port":4321},
+{"name":"web-build","runtimeExecutable":"npx","runtimeArgs":["astro","preview","--port","4322"],"port":4322},
+{"name":"ban-mau","runtimeExecutable":"python","runtimeArgs":["-m","http.server","5177","--bind","127.0.0.1","--directory","ban-mau"],"port":5177}]}

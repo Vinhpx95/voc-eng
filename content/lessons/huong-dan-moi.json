@@ -1,0 +1,158 @@
+{
+  "id": "huong-dan-moi",
+  "order": 220,
+  "level": 2,
+  "group": "lam",
+  "name": "Hướng dẫn người mới",
+  "place": "Ngày đầu của đồng nghiệp mới",
+  "who": "Đồng nghiệp mới",
+  "phrases": [
+    {
+      "id": "show-around",
+      "cue": "Đề nghị dẫn người mới đi xem văn phòng.",
+      "en": "Let me show you a*round*.",
+      "vi": "Để mình dẫn bạn đi xem một vòng.",
+      "bad": "Let me show around you.",
+      "tip": "Người đứng giữa: “show you around”.",
+      "word": {
+        "en": "around",
+        "ipa": "/əˈraʊnd/",
+        "vi": "quanh, một vòng"
+      }
+    },
+    {
+      "id": "first-open",
+      "cue": "Chỉ bước đầu: mở tài liệu này.",
+      "en": "*First*, *o*pen this *file*.",
+      "vi": "Đầu tiên, mở tài liệu này.",
+      "bad": "Firstly you open file this.",
+      "tip": "Chỉ việc thì nói thẳng động từ, không cần “you”.",
+      "word": {
+        "en": "first",
+        "ipa": "/fɝːst/",
+        "vi": "đầu tiên"
+      }
+    },
+    {
+      "id": "make-sure",
+      "cue": "Dặn người mới nhớ kiểm tra hai lần.",
+      "en": "Make *sure* you *check* it *twice*.",
+      "vi": "Nhớ kiểm tra hai lần nhé.",
+      "bad": "Make sure you check it two time.",
+      "tip": "Hai lần là “twice”. Ba lần là “three times”.",
+      "word": {
+        "en": "twice",
+        "ipa": "/twaɪs/",
+        "vi": "hai lần"
+      }
+    },
+    {
+      "id": "then-save",
+      "cue": "Chỉ bước tiếp: lưu lại kèm ngày hôm nay.",
+      "en": "*Then* *save* it with today's *date*.",
+      "vi": "Rồi lưu lại kèm ngày hôm nay.",
+      "bad": "Then save it with date today.",
+      "tip": "“Today’s date” là ngày hôm nay. Nhớ “’s”.",
+      "word": {
+        "en": "save",
+        "ipa": "/seɪv/",
+        "vi": "lưu"
+      }
+    },
+    {
+      "id": "just-ask",
+      "cue": "Nói có gì khó thì cứ hỏi bạn.",
+      "en": "If you have a *prob*lem, just *ask* me.",
+      "vi": "Có gì khó thì cứ hỏi mình nhé.",
+      "bad": "If you have problem, just ask to me.",
+      "tip": "“Ask” + người, không có “to”. “Just” làm câu nhẹ nhàng hơn.",
+      "word": {
+        "en": "just",
+        "ipa": "/dʒʌst/",
+        "vi": "chỉ, cứ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi, I'm Ben. It's my first day.",
+      "vi": "Chào bạn, mình là Ben. Hôm nay là ngày đầu của mình."
+    },
+    {
+      "phrase": "show-around"
+    },
+    {
+      "en": "Thanks! This is a nice office. So how do I start the report?",
+      "vi": "Cảm ơn! Văn phòng đẹp quá. Vậy mình bắt đầu báo cáo thế nào?"
+    },
+    {
+      "phrase": "first-open"
+    },
+    {
+      "en": "OK. I put in the numbers. Is it ready to send?",
+      "vi": "Được. Mình nhập số liệu rồi. Gửi được chưa?"
+    },
+    {
+      "phrase": "make-sure"
+    },
+    {
+      "en": "I did. It looks right.",
+      "vi": "Mình kiểm tra rồi. Đúng hết."
+    },
+    {
+      "phrase": "then-save"
+    },
+    {
+      "en": "Done. That was easy.",
+      "vi": "Xong. Dễ thật."
+    },
+    {
+      "phrase": "just-ask"
+    },
+    {
+      "en": "Thank you. You're very kind.",
+      "vi": "Cảm ơn bạn. Bạn tốt quá."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "How do I send the daily report?",
+      "vi": "Mình gửi báo cáo ngày thế nào?"
+    },
+    {
+      "phrase": "first-open"
+    },
+    {
+      "en": "OK, it's open. The numbers are already there.",
+      "vi": "Mở rồi. Số liệu có sẵn rồi này."
+    },
+    {
+      "phrase": "then-save"
+    },
+    {
+      "en": "Saved! Can I send it now?",
+      "vi": "Lưu rồi! Giờ mình gửi được chưa?"
+    },
+    {
+      "phrase": "make-sure"
+    },
+    {
+      "en": "Oh, you're right. This one is wrong.",
+      "vi": "Ồ, bạn nói đúng. Số này sai."
+    },
+    {
+      "phrase": "just-ask"
+    },
+    {
+      "en": "Thanks. By the way, where's the kitchen?",
+      "vi": "Cảm ơn. À mà bếp ở đâu nhỉ?"
+    },
+    {
+      "phrase": "show-around"
+    },
+    {
+      "en": "Great, thank you!",
+      "vi": "Hay quá, cảm ơn bạn!"
+    }
+  ]
+}

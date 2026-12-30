@@ -1,0 +1,151 @@
+{
+  "id": "hieu-thuoc",
+  "order": 227,
+  "level": 2,
+  "group": "chung",
+  "name": "Mua thuốc",
+  "place": "Ở hiệu thuốc",
+  "who": "Dược sĩ",
+  "phrases": [
+    {
+      "id": "something-for-cough",
+      "cue": "Hỏi có thuốc gì trị ho không.",
+      "en": "Do you have something for a *cough*?",
+      "vi": "Có thuốc gì trị ho không ạ?",
+      "bad": "Do you have medicine cough?",
+      "tip": "“Something for” + bệnh là cách hỏi thuốc đơn giản nhất.",
+      "word": {
+        "en": "cough",
+        "ipa": "/kɔːf/",
+        "vi": "ho"
+      }
+    },
+    {
+      "id": "for-my-son",
+      "cue": "Nói thuốc mua cho con trai sáu tuổi.",
+      "en": "It's for my *son*. He's *six*.",
+      "vi": "Thuốc cho con trai tôi. Cháu sáu tuổi.",
+      "bad": "It's for my son. He has six years old.",
+      "tip": "Nói tuổi thì dùng “be”: “He’s six”.",
+      "word": {
+        "en": "son",
+        "ipa": "/sʌn/",
+        "vi": "con trai"
+      }
+    },
+    {
+      "id": "no-aspirin",
+      "cue": "Nói bạn không uống được aspirin.",
+      "en": "I can't take *as*pirin.",
+      "vi": "Tôi không uống được aspirin.",
+      "bad": "I can't drink aspirin.",
+      "tip": "Nhớ báo trước thuốc nào bạn không dùng được.",
+      "word": {
+        "en": "aspirin",
+        "ipa": "/ˈæsprɪn/",
+        "vi": "thuốc aspirin"
+      }
+    },
+    {
+      "id": "before-after-meals",
+      "cue": "Hỏi uống trước hay sau bữa ăn.",
+      "en": "Is it be*fore* or *af*ter *meals*?",
+      "vi": "Uống trước hay sau bữa ăn ạ?",
+      "bad": "Is it before eat or after eat?",
+      "tip": "“Meals” là bữa ăn. Sau “before”, “after” ở đây cần danh từ.",
+      "word": {
+        "en": "meal",
+        "ipa": "/miːl/",
+        "vi": "bữa ăn"
+      }
+    },
+    {
+      "id": "make-sleepy",
+      "cue": "Hỏi thuốc có gây buồn ngủ không.",
+      "en": "Will it make me *sleep*y?",
+      "vi": "Thuốc có làm tôi buồn ngủ không?",
+      "bad": "Will it make me to sleepy?",
+      "tip": "“Make” + người + tính từ, không có “to”.",
+      "word": {
+        "en": "sleepy",
+        "ipa": "/ˈsliːpi/",
+        "vi": "buồn ngủ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi. Can I help you?",
+      "vi": "Xin chào. Anh/chị cần gì ạ?"
+    },
+    {
+      "phrase": "something-for-cough"
+    },
+    {
+      "en": "Yes. This one is very good.",
+      "vi": "Có. Loại này rất tốt."
+    },
+    {
+      "phrase": "no-aspirin"
+    },
+    {
+      "en": "Don't worry. There's no aspirin in it.",
+      "vi": "Đừng lo. Loại này không có aspirin."
+    },
+    {
+      "phrase": "before-after-meals"
+    },
+    {
+      "en": "After meals, twice a day.",
+      "vi": "Sau bữa ăn, ngày hai lần."
+    },
+    {
+      "phrase": "make-sleepy"
+    },
+    {
+      "en": "Yes, a little. Please don't drive.",
+      "vi": "Có, một chút. Anh/chị đừng lái xe nhé."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hello. What do you need?",
+      "vi": "Xin chào. Anh/chị cần gì?"
+    },
+    {
+      "phrase": "something-for-cough"
+    },
+    {
+      "en": "Yes. Is it for you?",
+      "vi": "Có. Anh/chị uống à?"
+    },
+    {
+      "phrase": "for-my-son"
+    },
+    {
+      "en": "OK, then this one. It's for children.",
+      "vi": "Vậy lấy loại này. Loại này dành cho trẻ em."
+    },
+    {
+      "phrase": "before-after-meals"
+    },
+    {
+      "en": "After. Do you need anything for yourself? Aspirin, maybe?",
+      "vi": "Sau bữa ăn. Anh/chị có cần gì cho mình không? Aspirin chẳng hạn?"
+    },
+    {
+      "phrase": "no-aspirin"
+    },
+    {
+      "en": "OK, this one is better for you.",
+      "vi": "Vậy loại này hợp với anh/chị hơn."
+    },
+    {
+      "phrase": "make-sleepy"
+    },
+    {
+      "en": "No, it won't.",
+      "vi": "Không ạ."
+    }
+  ]
+}

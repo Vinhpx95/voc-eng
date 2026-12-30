@@ -1,0 +1,147 @@
+{
+  "id": "ke-hoach",
+  "order": 212,
+  "level": 2,
+  "group": "chung",
+  "name": "Kế hoạch cuối tuần",
+  "place": "Chiều thứ Sáu",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "plans-weekend",
+      "cue": "Hỏi cuối tuần bạn ấy có dự định gì không.",
+      "en": "Do you have any *plans* for the *week*end?",
+      "vi": "Cuối tuần bạn có dự định gì không?",
+      "bad": "Do you have plan in weekend?",
+      "tip": "Cụm đủ là “plans for the weekend”.",
+      "word": {
+        "en": "weekend",
+        "ipa": "/ˈwiːkend/",
+        "vi": "cuối tuần"
+      }
+    },
+    {
+      "id": "visit-grandparents",
+      "cue": "Nói bạn định về thăm ông bà.",
+      "en": "I'm going to *vis*it my *grand*parents.",
+      "vi": "Mình định về thăm ông bà.",
+      "bad": "I will going to visit my grandparents.",
+      "tip": "Việc đã định trước thì dùng “I’m going to”, không ghép với “will”.",
+      "word": {
+        "en": "grandparents",
+        "ipa": "/ˈɡrænperənts/",
+        "vi": "ông bà"
+      }
+    },
+    {
+      "id": "might-swim",
+      "cue": "Nói có thể bạn sẽ đi bơi.",
+      "en": "I *might* go *swim*ming.",
+      "vi": "Có thể mình sẽ đi bơi.",
+      "bad": "I might to go swimming.",
+      "tip": "Sau “might” là động từ nguyên mẫu, không có “to”.",
+      "word": {
+        "en": "might",
+        "ipa": "/maɪt/",
+        "vi": "có thể, có lẽ"
+      }
+    },
+    {
+      "id": "not-sure-yet",
+      "cue": "Nói bạn chưa chắc.",
+      "en": "I'm not *sure* yet.",
+      "vi": "Mình chưa chắc.",
+      "bad": "I don't sure yet.",
+      "tip": "“Sure” là tính từ nên phủ định bằng “I’m not”.",
+      "word": {
+        "en": "yet",
+        "ipa": "/jet/",
+        "vi": "chưa"
+      }
+    },
+    {
+      "id": "come-along",
+      "cue": "Rủ bạn ấy đi cùng.",
+      "en": "Do you want to come a*long*?",
+      "vi": "Bạn muốn đi cùng không?",
+      "bad": "Do you want come along?",
+      "tip": "“Come along” là đi cùng, nghe thân mật.",
+      "word": {
+        "en": "come along",
+        "ipa": "/kʌm əˈlɔːŋ/",
+        "vi": "đi cùng"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Finally, it's Friday! What are you doing tomorrow?",
+      "vi": "Cuối cùng cũng thứ Sáu! Mai bạn làm gì?"
+    },
+    {
+      "phrase": "visit-grandparents"
+    },
+    {
+      "en": "That's nice. And on Sunday?",
+      "vi": "Hay quá. Còn Chủ nhật?"
+    },
+    {
+      "phrase": "might-swim"
+    },
+    {
+      "en": "Where?",
+      "vi": "Ở đâu?"
+    },
+    {
+      "phrase": "not-sure-yet"
+    },
+    {
+      "en": "There's a new pool near my house.",
+      "vi": "Gần nhà mình có bể bơi mới đấy."
+    },
+    {
+      "phrase": "come-along"
+    },
+    {
+      "en": "Yes, I'd love to!",
+      "vi": "Có, mình thích lắm!"
+    }
+  ],
+  "talk2": [
+    {
+      "phrase": "plans-weekend"
+    },
+    {
+      "en": "No, I don't. What are you doing on Sunday?",
+      "vi": "Mình không. Chủ nhật bạn làm gì?"
+    },
+    {
+      "phrase": "not-sure-yet"
+    },
+    {
+      "en": "It's so hot. I want to be in the water!",
+      "vi": "Nóng quá. Mình chỉ muốn ngâm mình dưới nước!"
+    },
+    {
+      "phrase": "might-swim"
+    },
+    {
+      "en": "That sounds good.",
+      "vi": "Nghe hay đấy."
+    },
+    {
+      "phrase": "come-along"
+    },
+    {
+      "en": "Yes! Can we go tomorrow?",
+      "vi": "Có! Mai đi luôn được không?"
+    },
+    {
+      "phrase": "visit-grandparents"
+    },
+    {
+      "en": "OK, Sunday then!",
+      "vi": "Vậy Chủ nhật nhé!"
+    }
+  ]
+}

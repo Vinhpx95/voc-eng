@@ -1,0 +1,144 @@
+{
+  "id": "phan-nan-nha-hang",
+  "order": 308,
+  "level": 3,
+  "group": "chung",
+  "name": "Phàn nàn lịch sự ở nhà hàng",
+  "place": "Trong nhà hàng",
+  "who": "Phục vụ",
+  "phrases": [
+    {
+      "id": "not-what-ordered",
+      "cue": "Món mang ra không phải món bạn gọi. Nói với phục vụ.",
+      "en": "Sorry, but this isn't what I *or*dered.",
+      "vi": "Xin lỗi, nhưng đây không phải món tôi gọi.",
+      "bad": "Sorry, but this isn't what I order.",
+      "tip": "Đã gọi món rồi nên dùng quá khứ “ordered”. Mở đầu bằng “Sorry, but…” cho lịch sự.",
+      "word": {
+        "en": "order",
+        "ipa": "/ˈɔːrdɚ/",
+        "vi": "gọi món"
+      }
+    },
+    {
+      "id": "asked-for-fish",
+      "cue": "Nhắc lại: bạn đã gọi cá, không phải gà.",
+      "en": "I asked for the *fish*, not the *chick*en.",
+      "vi": "Tôi gọi cá, không phải gà.",
+      "bad": "I asked the fish, not the chicken.",
+      "tip": "“Ask for” là xin, gọi thứ gì. “Ask” + người là hỏi ai.",
+      "word": {
+        "en": "ask for",
+        "ipa": "/ˈæsk fɔːr/",
+        "vi": "xin, gọi"
+      }
+    },
+    {
+      "id": "bit-cold",
+      "cue": "Nói món ăn hơi nguội.",
+      "en": "I'm afraid it's a bit *cold*.",
+      "vi": "Món này hơi nguội rồi ạ.",
+      "bad": "I'm afraid it's little cold.",
+      "tip": "Nói “a bit” hoặc “a little”, đừng bỏ “a”. “I’m afraid” ở đây là báo tin không vui, không phải sợ.",
+      "word": {
+        "en": "cold",
+        "ipa": "/koʊld/",
+        "vi": "nguội, lạnh"
+      }
+    },
+    {
+      "id": "waited-half-hour",
+      "cue": "Nói bạn đã chờ hơn nửa tiếng.",
+      "en": "We've been *wait*ing for over *half* an *hour*.",
+      "vi": "Chúng tôi chờ hơn nửa tiếng rồi.",
+      "bad": "We are waiting since half an hour.",
+      "tip": "Việc kéo dài đến lúc này: “have been” + -ing. “For” + khoảng thời gian.",
+      "word": {
+        "en": "wait",
+        "ipa": "/weɪt/",
+        "vi": "chờ"
+      }
+    },
+    {
+      "id": "take-off-bill",
+      "cue": "Hỏi bỏ món này khỏi hóa đơn được không.",
+      "en": "Could you take it *off* the *bill*?",
+      "vi": "Bỏ món này khỏi hóa đơn được không ạ?",
+      "bad": "Could you take off it from the bill?",
+      "tip": "“It” đứng giữa: “take it off”. Người Mỹ thường gọi hóa đơn nhà hàng là “the check”.",
+      "word": {
+        "en": "bill",
+        "ipa": "/bɪl/",
+        "vi": "hóa đơn"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Here you are. Enjoy your meal!",
+      "vi": "Món của quý khách đây. Chúc ngon miệng!"
+    },
+    {
+      "phrase": "not-what-ordered"
+    },
+    {
+      "en": "Oh, I'm sorry. What did you order?",
+      "vi": "Ồ, xin lỗi. Quý khách gọi món gì ạ?"
+    },
+    {
+      "phrase": "asked-for-fish"
+    },
+    {
+      "en": "Of course. I'll change it now, but it will take twenty more minutes.",
+      "vi": "Vâng, tôi đổi ngay ạ, nhưng sẽ mất thêm 20 phút."
+    },
+    {
+      "phrase": "waited-half-hour"
+    },
+    {
+      "en": "I'm really sorry. You don't have to wait. What would you like me to do?",
+      "vi": "Tôi thật sự xin lỗi. Quý khách không cần chờ nữa. Quý khách muốn tôi xử lý thế nào ạ?"
+    },
+    {
+      "phrase": "take-off-bill"
+    },
+    {
+      "en": "Yes, of course.",
+      "vi": "Vâng, tất nhiên ạ."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Good evening. Is everything all right?",
+      "vi": "Chào quý khách. Mọi thứ ổn chứ ạ?"
+    },
+    {
+      "phrase": "waited-half-hour"
+    },
+    {
+      "en": "I'm so sorry. Your food is ready. Here's your chicken.",
+      "vi": "Tôi rất xin lỗi. Món xong rồi đây ạ. Gà của quý khách đây."
+    },
+    {
+      "phrase": "asked-for-fish"
+    },
+    {
+      "en": "You're right. The fish is here, too. How is it?",
+      "vi": "Đúng rồi ạ. Cá cũng có đây. Món cá thế nào ạ?"
+    },
+    {
+      "phrase": "bit-cold"
+    },
+    {
+      "en": "Oh dear. What can I do to make it right?",
+      "vi": "Ôi. Tôi có thể làm gì để khắc phục ạ?"
+    },
+    {
+      "phrase": "take-off-bill"
+    },
+    {
+      "en": "Certainly. I'm sorry again.",
+      "vi": "Vâng ạ. Một lần nữa xin lỗi quý khách."
+    }
+  ]
+}

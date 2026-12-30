@@ -1,0 +1,144 @@
+{
+  "id": "gia-han",
+  "order": 305,
+  "level": 3,
+  "group": "lam",
+  "name": "Xin lùi hạn chót",
+  "place": "Phòng làm việc của sếp",
+  "who": "Sếp",
+  "phrases": [
+    {
+      "id": "push-back-deadline",
+      "cue": "Hỏi có lùi hạn chót được không.",
+      "en": "Could we push *back* the *dead*line?",
+      "vi": "Mình lùi hạn chót được không ạ?",
+      "bad": "Could we push the deadline later?",
+      "tip": "“Push back” là lùi lại. “Move up” là dời lên sớm hơn.",
+      "word": {
+        "en": "deadline",
+        "ipa": "/ˈdedlaɪn/",
+        "vi": "hạn chót"
+      }
+    },
+    {
+      "id": "underestimated",
+      "cue": "Nhận là bạn đã tính thiếu thời gian.",
+      "en": "I under*es*timated how long it would *take*.",
+      "vi": "Em đã tính thiếu thời gian ạ.",
+      "bad": "I underestimated how long would it take.",
+      "tip": "Sau “how long” trong câu kể thì không đảo ngữ.",
+      "word": {
+        "en": "underestimate",
+        "ipa": "/ˌʌndɚˈestɪmeɪt/",
+        "vi": "đánh giá thấp, tính thiếu"
+      }
+    },
+    {
+      "id": "two-more-days",
+      "cue": "Nói thêm hai ngày là đủ.",
+      "en": "Two more *days* would be e*nough*.",
+      "vi": "Thêm hai ngày là đủ ạ.",
+      "bad": "Two days more will be enough for finish.",
+      "tip": "“Enough to” + động từ: “enough to finish”. “Would be” nhẹ hơn “will be” khi đang đề nghị.",
+      "word": {
+        "en": "enough",
+        "ipa": "/ɪˈnʌf/",
+        "vi": "đủ"
+      }
+    },
+    {
+      "id": "quality-matters",
+      "cue": "Giải thích: bạn không muốn làm vội.",
+      "en": "I don't want to *rush* it.",
+      "vi": "Em không muốn làm vội ạ.",
+      "bad": "I don't want to make it hurry.",
+      "tip": "“Rush” + việc: làm vội cho xong.",
+      "word": {
+        "en": "rush",
+        "ipa": "/rʌʃ/",
+        "vi": "làm vội"
+      }
+    },
+    {
+      "id": "wont-ask-again",
+      "cue": "Hứa lần này sẽ kịp.",
+      "en": "I'll definitely make it *this* time.",
+      "vi": "Lần này em chắc chắn sẽ kịp ạ.",
+      "bad": "I'll definitely make on time this time.",
+      "tip": "“Make it” là kịp, làm được.",
+      "word": {
+        "en": "definitely",
+        "ipa": "/ˈdefɪnətli/",
+        "vi": "chắc chắn"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "How is the website going?",
+      "vi": "Trang web đến đâu rồi em?"
+    },
+    {
+      "phrase": "push-back-deadline"
+    },
+    {
+      "en": "Again? What happened?",
+      "vi": "Lại lùi à? Có chuyện gì thế?"
+    },
+    {
+      "phrase": "underestimated"
+    },
+    {
+      "en": "How much time do you need?",
+      "vi": "Em cần bao nhiêu thời gian?"
+    },
+    {
+      "phrase": "two-more-days"
+    },
+    {
+      "en": "OK, but the customer won't wait after that.",
+      "vi": "Được, nhưng sau đó khách không chờ nữa đâu."
+    },
+    {
+      "phrase": "wont-ask-again"
+    },
+    {
+      "en": "Good. Keep me posted.",
+      "vi": "Tốt. Có gì báo anh nhé."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "The report is due today. Is it finished?",
+      "vi": "Hôm nay là hạn báo cáo. Xong chưa em?"
+    },
+    {
+      "phrase": "underestimated"
+    },
+    {
+      "en": "Can't you just finish it tonight?",
+      "vi": "Tối nay em làm nốt không được à?"
+    },
+    {
+      "phrase": "quality-matters"
+    },
+    {
+      "en": "That's true. A bad report won't help us.",
+      "vi": "Đúng thế. Báo cáo dở thì chẳng ích gì."
+    },
+    {
+      "phrase": "push-back-deadline"
+    },
+    {
+      "en": "Maybe. Until when?",
+      "vi": "Có thể. Đến bao giờ?"
+    },
+    {
+      "phrase": "two-more-days"
+    },
+    {
+      "en": "All right. Thursday, then.",
+      "vi": "Được. Vậy thứ Năm nhé."
+    }
+  ]
+}

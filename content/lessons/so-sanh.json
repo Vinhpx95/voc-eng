@@ -1,0 +1,158 @@
+{
+  "id": "so-sanh",
+  "order": 231,
+  "level": 2,
+  "group": "chung",
+  "name": "So sánh trước khi mua",
+  "place": "Cửa hàng điện thoại",
+  "who": "Người bán",
+  "phrases": [
+    {
+      "id": "which-better",
+      "cue": "Hỏi cái nào tốt hơn.",
+      "en": "Which one is *bet*ter?",
+      "vi": "Cái nào tốt hơn?",
+      "bad": "Which one is more good?",
+      "tip": "“Good” thành “better”, không nói “more good”.",
+      "word": {
+        "en": "which",
+        "ipa": "/wɪtʃ/",
+        "vi": "cái nào"
+      }
+    },
+    {
+      "id": "the-difference",
+      "cue": "Hỏi hai cái khác nhau chỗ nào.",
+      "en": "What's the *dif*ference?",
+      "vi": "Khác nhau chỗ nào?",
+      "bad": "What different?",
+      "tip": "“Difference” là danh từ. “Different” là tính từ.",
+      "word": {
+        "en": "difference",
+        "ipa": "/ˈdɪfrəns/",
+        "vi": "sự khác nhau"
+      }
+    },
+    {
+      "id": "lighter-than",
+      "cue": "Cầm thử và nói cái này nhẹ hơn cái kia.",
+      "en": "*This* one is *light*er than *that* one.",
+      "vi": "Cái này nhẹ hơn cái kia.",
+      "bad": "This one is more light than that one.",
+      "tip": "Tính từ ngắn thêm “-er”: lighter, smaller, cheaper.",
+      "word": {
+        "en": "lighter",
+        "ipa": "/ˈlaɪtɚ/",
+        "vi": "nhẹ hơn"
+      }
+    },
+    {
+      "id": "cheaper-one",
+      "cue": "Hỏi có cái nào rẻ hơn không.",
+      "en": "Do you have a *cheap*er one?",
+      "vi": "Có cái nào rẻ hơn không?",
+      "bad": "Do you have one more cheap?",
+      "tip": "“Cheaper one”: tính từ đứng trước “one”.",
+      "word": {
+        "en": "cheaper",
+        "ipa": "/ˈtʃiːpɚ/",
+        "vi": "rẻ hơn"
+      }
+    },
+    {
+      "id": "think-about-it",
+      "cue": "Chưa muốn mua ngay. Nói bạn cần suy nghĩ thêm.",
+      "en": "I need to *think* about it.",
+      "vi": "Tôi cần suy nghĩ thêm.",
+      "bad": "I need think about it.",
+      "tip": "Cách lịch sự để chưa mua mà không phải từ chối.",
+      "word": {
+        "en": "think",
+        "ipa": "/θɪŋk/",
+        "vi": "suy nghĩ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi. These two phones are on sale today.",
+      "vi": "Xin chào. Hôm nay hai mẫu này đang giảm giá."
+    },
+    {
+      "phrase": "which-better"
+    },
+    {
+      "en": "The black one. It's newer.",
+      "vi": "Cái đen ạ. Nó mới hơn."
+    },
+    {
+      "phrase": "the-difference"
+    },
+    {
+      "en": "The black one has a better camera. Here, hold them both.",
+      "vi": "Cái đen có camera tốt hơn. Đây, anh/chị cầm thử cả hai xem."
+    },
+    {
+      "phrase": "lighter-than"
+    },
+    {
+      "en": "That's right. It's three hundred dollars.",
+      "vi": "Đúng vậy. Giá 300 đô ạ."
+    },
+    {
+      "phrase": "cheaper-one"
+    },
+    {
+      "en": "Sorry, these are our best prices.",
+      "vi": "Xin lỗi, đây là giá tốt nhất rồi ạ."
+    },
+    {
+      "phrase": "think-about-it"
+    },
+    {
+      "en": "Of course. We're open until nine.",
+      "vi": "Vâng. Cửa hàng mở đến 9 giờ."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hello. This phone is five hundred dollars.",
+      "vi": "Xin chào. Mẫu này giá 500 đô."
+    },
+    {
+      "phrase": "cheaper-one"
+    },
+    {
+      "en": "Yes, this white one is three hundred.",
+      "vi": "Có, cái trắng này 300 đô."
+    },
+    {
+      "phrase": "the-difference"
+    },
+    {
+      "en": "The white one is smaller. Try it.",
+      "vi": "Cái trắng nhỏ hơn. Anh/chị cầm thử xem."
+    },
+    {
+      "phrase": "lighter-than"
+    },
+    {
+      "en": "Yes. It's good for travel.",
+      "vi": "Vâng. Mang đi du lịch rất tiện."
+    },
+    {
+      "phrase": "which-better"
+    },
+    {
+      "en": "For photos, the first one.",
+      "vi": "Để chụp ảnh thì cái đầu tiên ạ."
+    },
+    {
+      "phrase": "think-about-it"
+    },
+    {
+      "en": "No problem. Take your time.",
+      "vi": "Không sao. Anh/chị cứ thong thả."
+    }
+  ]
+}

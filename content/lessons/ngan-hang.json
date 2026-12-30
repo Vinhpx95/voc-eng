@@ -1,0 +1,137 @@
+{
+  "id": "ngan-hang",
+  "order": 316,
+  "level": 3,
+  "group": "chung",
+  "name": "Ở ngân hàng",
+  "place": "Quầy giao dịch",
+  "who": "Nhân viên ngân hàng",
+  "phrases": [
+    {
+      "id": "open-account",
+      "cue": "Nói bạn muốn mở tài khoản.",
+      "en": "I'd like to *o*pen an ac*count*.",
+      "vi": "Tôi muốn mở tài khoản.",
+      "bad": "I'd like to make an account bank.",
+      "tip": "Mở tài khoản là “open an account”. Đóng là “close an account”.",
+      "word": {
+        "en": "account",
+        "ipa": "/əˈkaʊnt/",
+        "vi": "tài khoản"
+      }
+    },
+    {
+      "id": "what-documents",
+      "cue": "Hỏi cần giấy tờ gì.",
+      "en": "What *doc*uments do I *need*?",
+      "vi": "Tôi cần giấy tờ gì ạ?",
+      "bad": "What papers I need?",
+      "tip": "“Documents” là giấy tờ chính thức. Khi hỏi cần “do”.",
+      "word": {
+        "en": "document",
+        "ipa": "/ˈdɑːkjəmənt/",
+        "vi": "giấy tờ"
+      }
+    },
+    {
+      "id": "any-fees",
+      "cue": "Hỏi có phí hằng tháng không.",
+      "en": "Is there a *month*ly *fee*?",
+      "vi": "Có phí hằng tháng không ạ?",
+      "bad": "Have monthly fee?",
+      "tip": "Hỏi có hay không thì dùng “Is there…?”. “Fee” là phí dịch vụ, “fare” là tiền vé xe, tàu.",
+      "word": {
+        "en": "fee",
+        "ipa": "/fiː/",
+        "vi": "phí"
+      }
+    },
+    {
+      "id": "card-not-working",
+      "cue": "Nói máy ATM nuốt thẻ của bạn.",
+      "en": "The ATM *swal*lowed my *card*.",
+      "vi": "Máy ATM nuốt thẻ của tôi rồi.",
+      "bad": "The ATM ate card of me.",
+      "tip": "“Swallowed” là nuốt. Nói “ate my card” cũng được, nghe vui hơn.",
+      "word": {
+        "en": "swallow",
+        "ipa": "/ˈswɑːloʊ/",
+        "vi": "nuốt"
+      }
+    },
+    {
+      "id": "how-long-new-card",
+      "cue": "Hỏi bao lâu thì có thẻ mới.",
+      "en": "How *soon* can I get a *new* one?",
+      "vi": "Bao lâu thì tôi có thẻ mới ạ?",
+      "bad": "How soon I can get a new one?",
+      "tip": "“How soon” hỏi nhanh nhất là khi nào. “Can” đứng trước “I”.",
+      "word": {
+        "en": "soon",
+        "ipa": "/suːn/",
+        "vi": "sớm"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Good morning. How can I help you?",
+      "vi": "Chào anh/chị. Tôi giúp gì được ạ?"
+    },
+    {
+      "phrase": "open-account"
+    },
+    {
+      "en": "Certainly. Have a seat, please.",
+      "vi": "Vâng. Mời anh/chị ngồi."
+    },
+    {
+      "phrase": "what-documents"
+    },
+    {
+      "en": "Just your passport and your address.",
+      "vi": "Chỉ cần hộ chiếu và địa chỉ thôi ạ."
+    },
+    {
+      "phrase": "any-fees"
+    },
+    {
+      "en": "No, it's free for the first year.",
+      "vi": "Không ạ, năm đầu miễn phí."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Next, please. You look worried.",
+      "vi": "Mời người tiếp theo. Trông anh/chị lo lắng thế."
+    },
+    {
+      "phrase": "card-not-working"
+    },
+    {
+      "en": "Don't worry. We'll cancel that card and send you a new one.",
+      "vi": "Đừng lo. Chúng tôi sẽ hủy thẻ đó và gửi thẻ mới."
+    },
+    {
+      "phrase": "how-long-new-card"
+    },
+    {
+      "en": "In about five days. You'll need to fill out this form.",
+      "vi": "Khoảng 5 ngày ạ. Anh/chị cần điền vào mẫu này."
+    },
+    {
+      "phrase": "what-documents"
+    },
+    {
+      "en": "Your ID card is enough.",
+      "vi": "Chỉ cần căn cước là đủ ạ."
+    },
+    {
+      "phrase": "any-fees"
+    },
+    {
+      "en": "No, there is no fee for this card.",
+      "vi": "Không ạ, thẻ này không mất phí."
+    }
+  ]
+}

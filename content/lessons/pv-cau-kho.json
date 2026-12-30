@@ -1,0 +1,158 @@
+{
+  "id": "pv-cau-kho",
+  "order": 902,
+  "pack": "phong-van",
+  "group": "lam",
+  "name": "Trả lời câu hỏi khó",
+  "place": "Nửa sau buổi phỏng vấn",
+  "who": "Nhà tuyển dụng",
+  "phrases": [
+    {
+      "id": "my-weakness",
+      "cue": "Nói điểm yếu: trước đây bạn hay run khi họp, nhưng đang tiến bộ.",
+      "en": "I used to get *ner*vous in *meet*ings, but I'm getting *bet*ter.",
+      "vi": "Trước đây tôi hay run khi họp, nhưng tôi đang tiến bộ.",
+      "bad": "I don't have weakness.",
+      "tip": "Chọn một điểm yếu thật nhưng nhỏ, rồi nói bạn đang cải thiện.",
+      "word": {
+        "en": "nervous",
+        "ipa": "/ˈnɝːvəs/",
+        "vi": "hồi hộp, lo"
+      }
+    },
+    {
+      "id": "angry-customer",
+      "cue": "Kể một lần khách giận: bạn lắng nghe trước, rồi giải quyết vấn đề.",
+      "en": "Once, a *cus*tomer was *an*gry. I *lis*tened first, and then I *fixed* the problem.",
+      "vi": "Có lần một khách hàng nổi giận. Tôi lắng nghe trước, rồi giải quyết vấn đề.",
+      "bad": "One time, customer angry and I listen.",
+      "tip": "Kể chuyện cũ thì dùng quá khứ: “was angry”, “listened”.",
+      "word": {
+        "en": "customer",
+        "ipa": "/ˈkʌstəmɚ/",
+        "vi": "khách hàng"
+      }
+    },
+    {
+      "id": "why-leaving",
+      "cue": "Được hỏi vì sao nghỉ chỗ cũ. Trả lời tích cực: bạn tìm thử thách mới.",
+      "en": "I'm *look*ing for a new *chal*lenge.",
+      "vi": "Tôi đang tìm một thử thách mới.",
+      "bad": "Because my boss is bad.",
+      "tip": "Câu sai ở trên đúng ngữ pháp, nhưng chê chỗ cũ dễ làm bạn mất điểm.",
+      "word": {
+        "en": "challenge",
+        "ipa": "/ˈtʃælɪndʒ/",
+        "vi": "thử thách"
+      }
+    },
+    {
+      "id": "my-salary",
+      "cue": "Nói mức lương mong muốn: khoảng 15 triệu đồng một tháng.",
+      "en": "I'm *hop*ing for around fif*teen* million dong a *month*.",
+      "vi": "Tôi mong mức khoảng 15 triệu đồng một tháng.",
+      "bad": "I want salary fifteen millions.",
+      "tip": "Sau con số, “million” không thêm -s. “I’m hoping for” mềm hơn “I want”.",
+      "word": {
+        "en": "salary",
+        "ipa": "/ˈsæləri/",
+        "vi": "lương"
+      }
+    },
+    {
+      "id": "next-steps",
+      "cue": "Cuối buổi, hỏi các bước tiếp theo là gì.",
+      "en": "What are the *next* *steps*?",
+      "vi": "Các bước tiếp theo là gì ạ?",
+      "bad": "When you call me?",
+      "tip": "Hỏi về bước tiếp theo vừa lịch sự, vừa cho thấy bạn quan tâm.",
+      "word": {
+        "en": "step",
+        "ipa": "/step/",
+        "vi": "bước"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "What is your biggest weakness?",
+      "vi": "Điểm yếu lớn nhất của bạn là gì?"
+    },
+    {
+      "phrase": "my-weakness"
+    },
+    {
+      "en": "Can you tell me about a difficult situation at work?",
+      "vi": "Bạn kể về một tình huống khó ở chỗ làm được không?"
+    },
+    {
+      "phrase": "angry-customer"
+    },
+    {
+      "en": "Thank you. Why are you leaving your job?",
+      "vi": "Cảm ơn bạn. Vì sao bạn nghỉ việc hiện tại?"
+    },
+    {
+      "phrase": "why-leaving"
+    },
+    {
+      "en": "I see. What salary are you expecting?",
+      "vi": "Tôi hiểu. Bạn mong mức lương bao nhiêu?"
+    },
+    {
+      "phrase": "my-salary"
+    },
+    {
+      "en": "OK. Do you have any questions for us?",
+      "vi": "Được. Bạn có câu hỏi nào cho chúng tôi không?"
+    },
+    {
+      "phrase": "next-steps"
+    },
+    {
+      "en": "We'll email you by Friday.",
+      "vi": "Chúng tôi sẽ gửi email cho bạn chậm nhất thứ Sáu."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Let's talk about money first. How much would you like to earn?",
+      "vi": "Mình nói về tiền trước nhé. Bạn muốn mức lương bao nhiêu?"
+    },
+    {
+      "phrase": "my-salary"
+    },
+    {
+      "en": "That's possible. You have a good job now, though. Why change?",
+      "vi": "Có thể được. Nhưng bạn đang có công việc tốt. Sao lại muốn đổi?"
+    },
+    {
+      "phrase": "why-leaving"
+    },
+    {
+      "en": "Our customers can be difficult. Have you dealt with that before?",
+      "vi": "Khách của chúng tôi có lúc khó tính. Bạn từng gặp chuyện đó chưa?"
+    },
+    {
+      "phrase": "angry-customer"
+    },
+    {
+      "en": "Well done. And is there anything you find hard at work?",
+      "vi": "Tốt lắm. Thế có điều gì trong công việc bạn thấy khó không?"
+    },
+    {
+      "phrase": "my-weakness"
+    },
+    {
+      "en": "That takes time. Well, that's everything from me.",
+      "vi": "Chuyện đó cần thời gian. Phần của tôi vậy là hết."
+    },
+    {
+      "phrase": "next-steps"
+    },
+    {
+      "en": "You'll meet the director next week.",
+      "vi": "Tuần sau bạn sẽ gặp giám đốc."
+    }
+  ]
+}

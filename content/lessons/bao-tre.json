@@ -1,0 +1,183 @@
+{
+  "id": "bao-tre",
+  "order": 202,
+  "level": 2,
+  "group": "lam",
+  "name": "Báo trễ việc với sếp",
+  "place": "Tại bàn làm việc, chiều thứ Tư",
+  "who": "Sếp",
+  "phrases": [
+    {
+      "id": "have-minute",
+      "cue": "Bạn muốn nói chuyện nhanh với sếp.",
+      "en": "Do you have a *min*ute?",
+      "vi": "Anh/chị có rảnh một phút không?",
+      "bad": "Do you have free time?",
+      "tip": "“Do you have free time?” dễ nghe như rủ đi chơi.",
+      "word": {
+        "en": "minute",
+        "ipa": "/ˈmɪnɪt/",
+        "vi": "phút"
+      }
+    },
+    {
+      "id": "running-behind",
+      "cue": "Báo với sếp rằng bản báo cáo đang bị chậm.",
+      "en": "I'm running be*hind* on the re*port*.",
+      "vi": "Em đang bị chậm tiến độ bản báo cáo.",
+      "bad": "I'm late the report.",
+      "tip": "“Running behind on” + việc = đang chậm tiến độ việc đó.",
+      "word": {
+        "en": "behind",
+        "ipa": "/bɪˈhaɪnd/",
+        "vi": "phía sau; bị chậm"
+      }
+    },
+    {
+      "id": "taking-longer",
+      "cue": "Nói rằng việc này mất nhiều thời gian hơn bạn nghĩ.",
+      "en": "It's taking *long*er than I ex*pect*ed.",
+      "vi": "Việc này mất nhiều thời gian hơn em nghĩ.",
+      "bad": "It's more long than I think.",
+      "tip": "“Long” là từ ngắn nên thành “longer”, không dùng “more long”.",
+      "word": {
+        "en": "expect",
+        "ipa": "/ɪkˈspekt/",
+        "vi": "nghĩ là sẽ, mong đợi"
+      }
+    },
+    {
+      "id": "waiting-for",
+      "cue": "Giải thích lý do: bạn đang đợi số liệu từ Mai.",
+      "en": "I'm *wait*ing for the *num*bers from *Mai*.",
+      "vi": "Em đang đợi số liệu từ Mai.",
+      "bad": "I'm waiting the numbers.",
+      "tip": "Đợi ai hoặc đợi cái gì đều cần “for”: wait for.",
+      "word": {
+        "en": "wait",
+        "ipa": "/weɪt/",
+        "vi": "đợi"
+      }
+    },
+    {
+      "id": "send-by",
+      "cue": "Xin gửi muộn nhất vào sáng thứ Sáu.",
+      "en": "Can I send it by *Fri*day *morn*ing?",
+      "vi": "Em gửi chậm nhất là sáng thứ Sáu được không ạ?",
+      "bad": "Can I send it until Friday?",
+      "tip": "“By” = muộn nhất là. “Until” = kéo dài liên tục cho đến lúc đó.",
+      "word": {
+        "en": "by",
+        "ipa": "/baɪ/",
+        "vi": "muộn nhất là (thời điểm)"
+      }
+    },
+    {
+      "id": "first-part",
+      "cue": "Hứa sẽ xong phần đầu trong hôm nay.",
+      "en": "I'll finish the *first* part to*day*.",
+      "vi": "Hôm nay em sẽ làm xong phần đầu.",
+      "bad": "I'll finish today the first part.",
+      "tip": "Từ chỉ thời gian thường đứng cuối, không chen vào giữa động từ và việc cần làm.",
+      "word": {
+        "en": "finish",
+        "ipa": "/ˈfɪnɪʃ/",
+        "vi": "hoàn thành"
+      }
+    },
+    {
+      "id": "keep-updated",
+      "cue": "Nói rằng bạn sẽ báo tình hình thường xuyên.",
+      "en": "I'll keep you up*dat*ed.",
+      "vi": "Em sẽ cập nhật tình hình cho anh/chị.",
+      "bad": "I'll update for you.",
+      "tip": "“Update for you” nghe như làm cập nhật hộ. Học cả cụm “keep you updated”.",
+      "word": {
+        "en": "update",
+        "ipa": "/ʌpˈdeɪt/",
+        "vi": "cập nhật"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "have-minute"
+    },
+    {
+      "en": "Sure. What's up?",
+      "vi": "Có. Có chuyện gì vậy?"
+    },
+    {
+      "phrase": "running-behind"
+    },
+    {
+      "en": "Oh. What happened?",
+      "vi": "Ồ. Có chuyện gì thế?"
+    },
+    {
+      "phrase": "waiting-for"
+    },
+    {
+      "en": "I see. When can you finish it?",
+      "vi": "Anh hiểu. Khi nào em làm xong?"
+    },
+    {
+      "phrase": "send-by"
+    },
+    {
+      "en": "Friday morning is fine.",
+      "vi": "Sáng thứ Sáu là được."
+    },
+    {
+      "phrase": "keep-updated"
+    },
+    {
+      "en": "Thanks for telling me early.",
+      "vi": "Cảm ơn em đã báo sớm."
+    }
+  ],
+  "talk2": [
+    {
+      "phrase": "have-minute"
+    },
+    {
+      "en": "Yes, come in. Is the report ready?",
+      "vi": "Có, em vào đi. Báo cáo xong chưa?"
+    },
+    {
+      "phrase": "running-behind"
+    },
+    {
+      "en": "Really? Why?",
+      "vi": "Thật à? Sao vậy?"
+    },
+    {
+      "phrase": "taking-longer"
+    },
+    {
+      "en": "I see. But I need something for my meeting tomorrow.",
+      "vi": "Anh hiểu. Nhưng mai anh cần có gì đó để họp."
+    },
+    {
+      "phrase": "first-part"
+    },
+    {
+      "en": "Good. And the rest?",
+      "vi": "Tốt. Còn phần còn lại?"
+    },
+    {
+      "phrase": "send-by"
+    },
+    {
+      "en": "OK, but not later than that.",
+      "vi": "Được, nhưng đừng muộn hơn nhé."
+    },
+    {
+      "phrase": "keep-updated"
+    },
+    {
+      "en": "Thank you.",
+      "vi": "Cảm ơn em."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+import { describe, expect, it } from 'vitest';
+import { DAY, daysUntil, due, emptyState, grade, levelProgress, nextLesson, nextUp, passed, readState, reviewSoon, streak, totals, unlock, unmark } from '../src/lib/progress';
+import { Session } from '../src/lib/session';
+import type { Lesson, LessonMeta, Phrase } from '../src/lib/types';
+
+const T0 = new Date(2027, 0, 4, 20, 0);
+const at = (d: number, h = 0) => new Date(+T0 + d * DAY + h * 36e5);
+const ids = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${i}`);
+const all: LessonMeta[] = [
+  { id: 'a', level: 1, group: 'chung', name: 'a', place: '', phrases: ids('a', 5) },
+  { id: 'b', level: 1, group: 'lam', name: 'b', place: '', phrases: ids('b', 5) },
+  { id: 'c', level: 1, group: 'hoc', name: 'c', place: '', phrases: ids('c', 5) },
+  { id: 'd', level: 2, group: 'chung', name: 'd', place: '', phrases: ids('d', 5) },
+  { id: 'p', pack: 'phong-van', group: 'lam', name: 'p', place: '', phrases: ids('p', 5) },
+  { id: 'q', pack: 'phong-van', group: 'lam', name: 'q', place: '', phrases: ids('q', 5) },
+];
+const learn = (st: ReturnType<typeof emptyState>, list: string[], d = T0) => list.forEach((i) => grade(st, i, true, d, { first: true, review: false }));
+
+describe('lịch ôn', () => {
+  it('nhớ thì khoảng cách giãn dần, quên thì ôn lại ngay hôm sau', () => {
+    const st = emptyState();
+    let now = T0; const gaps: number[] = [];
+    for (let i = 0; i < 4; i++) {
+      grade(st, 'a0', true, now, { first: true, review: i > 0 });
+      gaps.push(daysUntil(st.items.a0.c.due, now)); now = new Date(st.items.a0.c.due);
+    }
+    for (let i = 1; i < gaps.length; i++) expect(gaps[i]).toBeGreaterThan(gaps[i - 1]);
+    grade(st, 'a0', false, now, { first: true, review: true });
+    expect(daysUntil(st.items.a0.c.due, now)).toBe(1);
+    expect(passed(st, 'a0')).toBe(false);
+  });
+  it('hỏi lại trong buổi không đổi lịch', () => {
+    const st = emptyState();
+    grade(st, 'a0', false, T0, { first: true, review: false });
+    const d = st.items.a0.c.due;
+    grade(st, 'a0', true, at(0, 0.1), { first: false, review: false });
+    expect(st.items.a0.c.due).toBe(d);
+    expect(st.items.a0.s).toBe(2);
+  });
+  it('chỉ lên "nhớ chắc" ở buổi ôn sau', () => {
+    const st = emptyState();
+    learn(st, ['a0']); expect(st.items.a0.s).toBe(2);
+    grade(st, 'a0', true, at(3), { first: true, review: true }); expect(st.items.a0.s).toBe(3);
+  });
+  it('đến hạn tính theo ngày, không theo giờ', () => {
+    const st = emptyState();
+    learn(st, ['a0']);
+    const n = daysUntil(st.items.a0.c.due, T0);
+    expect(due(st, all, at(n, -12))).toEqual(['a0']);
+    expect(due(st, all, at(n - 1))).toEqual([]);
+  });
+  it('bỏ qua câu không còn trong kho', () => {
+    const st = emptyState(); learn(st, ['cau-cu']);
+    expect(due(st, all, at(400))).toEqual([]);
+  });
+  it('chưa trôi thì ôn chậm nhất ngày mai; bỏ dấu thì ôn ngay', () => {
+    const st = emptyState(); learn(st, ['a0', 'a1']);
+    reviewSoon(st, 'a0', T0); expect(daysUntil(st.items.a0.c.due, T0)).toBe(1);
+    unmark(st, 'a1', T0); expect(passed(st, 'a1')).toBe(false); expect(due(st, all, T0)).toEqual(['a1']);
+  });
+});
+
+describe('mở cấp ở mốc 80%', () => {
+  it('tính theo nhánh đã chọn', () => {
+    const st = { ...emptyState(), track: 'lam' as const };
+    expect(levelProgress(st, all, 1)).toMatchObject({ total: 10, need: 8 });
+    learn(st, [...ids('a', 5), 'b0', 'b1']); expect(unlock(st, all, 3)).toBe(0);
+    learn(st, ['b2']); expect(unlock(st, all, 3)).toBe(2); expect(st.open).toBe(2);
+  });
+  it('quên câu cũ không làm khóa lại', () => {
+    const st = { ...emptyState(), track: 'lam' as const };
+    learn(st, [...ids('a', 5), ...ids('b', 5)]); unlock(st, all, 2);
+    ids('a', 5).forEach((i) => grade(st, i, false, at(9), { first: true, review: true }));
+    unlock(st, all, 2); expect(st.open).toBe(2);
+  });
+  it('không tính chuyên đề, không vượt quá cấp cuối, cấp trống không tự mở', () => {
+    const st = { ...emptyState(), track: 'ca' as const };
+    learn(st, [...ids('p', 5), ...ids('q', 5)]); expect(unlock(st, all, 3)).toBe(0);
+    learn(st, [...ids('a', 5), ...ids('b', 5), ...ids('c', 5), ...ids('d', 5)]);
+    expect(unlock(st, all, 5)).toBe(3); expect(st.open).toBe(3);
+  });
+});
+
+describe('nút chính', () => {
+  it('ôn trước, rồi bài dở, rồi nghỉ', () => {
+    const st = { ...emptyState(), track: 'lam' as const };
+    expect(nextUp(st, all, T0)).toMatchObject({ kind: 'lesson', fresh: true, lesson: { id: 'a' } });
+    learn(st, ['a0']);
+    expect(nextUp(st, all, T0)).toMatchObject({ kind: 'lesson', fresh: false, lesson: { id: 'a' } });
+    expect(nextUp(st, all, at(5))).toMatchObject({ kind: 'review', count: 1 });
+    learn(st, [...ids('a', 5), ...ids('b', 5)]); st.done = { a: 1, b: 1 };
+    expect(nextUp(st, all, T0).kind).toBe('rest');
+  });
+  it('nghỉ lâu không dồn quá 15 câu một lượt', () => {
+    const st = emptyState(); learn(st, all.flatMap((l) => l.phrases));
+    expect(nextUp(st, all, at(60))).toMatchObject({ kind: 'review', count: 15 });
+  });
+  it('xong một bài chuyên đề thì gợi ý bài cùng chuyên đề', () => {
+    const st = emptyState();
+    expect(nextLesson(st, all, all[4])?.id).toBe('q');
+  });
+});
+
+describe('thống kê và dữ liệu lưu', () => {
+  it('chuỗi ngày và câu mới', () => {
+    const st = emptyState(); learn(st, ['a0'], T0); learn(st, ['a1', 'a0'], at(1));
+    expect(streak(st, at(1))).toBe(2); expect(streak(st, at(2))).toBe(2); expect(streak(st, at(3))).toBe(0);
+    expect(Object.values(st.days)[1]).toEqual({ n: 1, r: 1 });
+    expect(totals(st, all)).toMatchObject({ passed: 2, all: 30 });
+  });
+  it('dữ liệu hỏng hoặc thiếu không làm sập trang', () => {
+    for (const s of [null, '', '{', '{"v":2}', '{"v":1,"items":null}']) expect(readState(s).items).toEqual({});
+  });
+});
+
+describe('buổi học', () => {
+  const phrase = (id: string): Phrase => ({ id, cue: 'c', en: 'e', vi: 'v', tip: 't', word: { en: 'w', ipa: '/w/', vi: 'v' } });
+  const lesson: Lesson = { id: 'a', order: 1, level: 1, group: 'chung', name: 'a', place: '', who: '', phrases: ids('a', 5).map(phrase), talk: [{ en: 'x', vi: 'x' }, { phrase: 'a0' }, { phrase: 'a2' }] };
+  const map = new Map(lesson.phrases.map((p) => [p.id, p]));
+  it('đi hết bài, câu quên gặp lại sau 4 câu khác', () => {
+    const st = emptyState(), s = new Session(st, map, lesson);
+    expect(s.step).toBe('listen'); s.startCards();
+    s.rate(false, T0); expect(s.queue).toEqual(['a1', 'a2', 'a3', 'a4', 'a0']);
+    while (s.step === 'cards') s.rate(true, T0);
+    expect(s.forgot).toEqual(['a0']);
+    expect(s.step).toBe('role'); s.answer(true, T0); s.answer(false, T0);
+    expect(s.step).toBe('done'); expect(st.done.a).toBe(+T0); expect(s.hard).toEqual(['a2']);
+  });
+  it('quên mãi cũng không kẹt trong buổi', () => {
+    const s = new Session(emptyState(), map, lesson); s.startCards();
+    let n = 0; while (s.step === 'cards' && n < 99) { s.rate(false, T0); n++; }
+    expect(n).toBe(20);
+  });
+  it('mở lại bài dở vào thẳng câu chưa qua', () => {
+    const st = emptyState(); learn(st, ['a0', 'a2']);
+    const s = new Session(st, map, lesson);
+    expect(s.step).toBe('cards'); expect(s.queue).toEqual(['a1', 'a3', 'a4']);
+    learn(st, ids('a', 5)); expect(new Session(st, map, lesson).step).toBe('role');
+    st.done.a = 1; expect(new Session(st, map, lesson).step).toBe('listen');
+  });
+  it('đóng vai bằng phiên bản khác, học lại thì đổi vai trò hai bản', () => {
+    const two: Lesson = { ...lesson, talk2: [{ phrase: 'a3' }, { en: 'y', vi: 'y' }, { phrase: 'a4' }, { phrase: 'a1' }] };
+    const st = emptyState(), s = new Session(st, map, two);
+    expect([s.heard, s.acted]).toEqual([two.talk, two.talk2]); expect(s.turns).toEqual([0, 2, 3]); expect(s.reply.id).toBe('a3');
+    learn(st, ids('a', 5)); st.done.a = 1;
+    const again = new Session(st, map, two); expect([again.heard, again.acted]).toEqual([two.talk2, two.talk]);
+  });
+  it('hoàn tác trả lại đúng trạng thái', () => {
+    const s = new Session(emptyState(), map, lesson); s.startCards();
+    const back = s.snapshot(); s.rate(false, T0); back();
+    expect(s.queue).toEqual(ids('a', 5)); expect(s.again).toBe(false);
+  });
+});

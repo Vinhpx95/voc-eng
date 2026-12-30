@@ -1,0 +1,144 @@
+{
+  "id": "chua-hieu-y",
+  "order": 207,
+  "level": 2,
+  "group": "chung",
+  "name": "Hỏi lại khi chưa hiểu ý",
+  "place": "Nói chuyện ở quán cà phê",
+  "who": "Người bạn nước ngoài",
+  "phrases": [
+    {
+      "id": "dont-follow",
+      "cue": "Bạn nghe được từng từ nhưng không hiểu ý. Nói cho bạn ấy biết.",
+      "en": "Sorry, I don't *fol*low.",
+      "vi": "Xin lỗi, mình chưa hiểu ý bạn.",
+      "bad": "Sorry, I'm not follow.",
+      "tip": "“Follow” ở đây là theo kịp điều người khác đang nói.",
+      "word": {
+        "en": "follow",
+        "ipa": "/ˈfɑːloʊ/",
+        "vi": "theo kịp, hiểu"
+      }
+    },
+    {
+      "id": "mean-by-that",
+      "cue": "Hỏi bạn ấy nói vậy nghĩa là sao.",
+      "en": "What do you *mean* by that?",
+      "vi": "Bạn nói vậy nghĩa là sao?",
+      "bad": "What you mean by that?",
+      "tip": "Nói nhẹ nhàng thôi. Nói gắt thì nghe như đang cãi nhau.",
+      "word": {
+        "en": "mean",
+        "ipa": "/miːn/",
+        "vi": "có ý là"
+      }
+    },
+    {
+      "id": "tomorrow-or-friday",
+      "cue": "Hỏi rõ: ý bạn ấy là ngày mai hay thứ Sáu.",
+      "en": "Do you mean to*mor*row or *Fri*day?",
+      "vi": "Ý bạn là ngày mai hay thứ Sáu?",
+      "bad": "Your mean is tomorrow or Friday?",
+      "tip": "“Mean” là động từ nên hỏi bằng “Do you mean…?”.",
+      "word": {
+        "en": "tomorrow",
+        "ipa": "/təˈmɑːroʊ/",
+        "vi": "ngày mai"
+      }
+    },
+    {
+      "id": "simpler-way",
+      "cue": "Nhờ bạn ấy nói đơn giản hơn.",
+      "en": "Can you say it in a *sim*pler way?",
+      "vi": "Bạn nói đơn giản hơn được không?",
+      "bad": "Can you say more simple?",
+      "tip": "“Simple” thành “simpler”, không cần “more”.",
+      "word": {
+        "en": "simpler",
+        "ipa": "/ˈsɪmplɚ/",
+        "vi": "đơn giản hơn"
+      }
+    },
+    {
+      "id": "now-understand",
+      "cue": "Nói giờ thì bạn hiểu rồi.",
+      "en": "Oh, *now* I under*stand*.",
+      "vi": "À, giờ mình hiểu rồi.",
+      "bad": "Oh, now I am understand.",
+      "tip": "“Understand” là động từ, không đi với “am”.",
+      "word": {
+        "en": "understand",
+        "ipa": "/ˌʌndɚˈstænd/",
+        "vi": "hiểu"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Let's play it by ear this weekend.",
+      "vi": "Cuối tuần này mình cứ tùy tình hình nhé."
+    },
+    {
+      "phrase": "dont-follow"
+    },
+    {
+      "en": "I mean, let's not make a plan now.",
+      "vi": "Ý mình là giờ khoan hãy lên kế hoạch."
+    },
+    {
+      "phrase": "simpler-way"
+    },
+    {
+      "en": "We can decide later.",
+      "vi": "Để sau mình quyết định cũng được."
+    },
+    {
+      "phrase": "now-understand"
+    },
+    {
+      "en": "Good. Call me the night before, OK?",
+      "vi": "Tốt. Tối hôm trước gọi cho mình nhé?"
+    },
+    {
+      "phrase": "tomorrow-or-friday"
+    },
+    {
+      "en": "Friday. I'm busy tomorrow.",
+      "vi": "Thứ Sáu. Mai mình bận."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "This café was dead last week.",
+      "vi": "Tuần trước quán này vắng tanh."
+    },
+    {
+      "phrase": "mean-by-that"
+    },
+    {
+      "en": "There was nobody here. It was empty.",
+      "vi": "Chẳng có ai ở đây cả. Quán trống trơn."
+    },
+    {
+      "phrase": "now-understand"
+    },
+    {
+      "en": "Let's come back on our next day off.",
+      "vi": "Hôm nào được nghỉ mình lại đến nhé."
+    },
+    {
+      "phrase": "tomorrow-or-friday"
+    },
+    {
+      "en": "Friday. And let's split the bill.",
+      "vi": "Thứ Sáu. Mà mình chia hóa đơn nhé."
+    },
+    {
+      "phrase": "simpler-way"
+    },
+    {
+      "en": "You pay for your coffee, and I pay for mine.",
+      "vi": "Bạn trả cà phê của bạn, mình trả của mình."
+    }
+  ]
+}

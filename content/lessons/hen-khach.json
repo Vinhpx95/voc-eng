@@ -1,0 +1,158 @@
+{
+  "id": "hen-khach",
+  "order": 216,
+  "level": 2,
+  "group": "lam",
+  "name": "Hẹn gặp khách hàng",
+  "place": "Gọi điện cho khách",
+  "who": "Khách hàng",
+  "phrases": [
+    {
+      "id": "calling-about",
+      "cue": "Xưng tên Linh và nói bạn gọi về đơn hàng của khách.",
+      "en": "Hi, this is *Linh*. I'm *call*ing about your *or*der.",
+      "vi": "Xin chào, tôi là Linh. Tôi gọi về đơn hàng của anh/chị.",
+      "bad": "I'm calling for about your order.",
+      "tip": "Xưng tên trước, rồi nói luôn lý do gọi: “calling about” + việc.",
+      "word": {
+        "en": "order",
+        "ipa": "/ˈɔːrdɚ/",
+        "vi": "đơn hàng"
+      }
+    },
+    {
+      "id": "come-to-office",
+      "cue": "Mời khách đến văn phòng.",
+      "en": "Could you come to our *of*fice?",
+      "vi": "Anh/chị đến văn phòng chúng tôi được không ạ?",
+      "bad": "Could you come our office?",
+      "tip": "“Come” cần “to” trước nơi chốn: “come to our office”. Với “here”, “home”, “inside” thì không cần “to”.",
+      "word": {
+        "en": "come",
+        "ipa": "/kʌm/",
+        "vi": "đến"
+      }
+    },
+    {
+      "id": "what-day-works",
+      "cue": "Hỏi khách ngày nào tiện.",
+      "en": "What *day* works for you?",
+      "vi": "Ngày nào thì tiện cho anh/chị?",
+      "bad": "What day you free?",
+      "tip": "“Work for you” nghĩa là hợp, tiện cho bạn.",
+      "word": {
+        "en": "work",
+        "ipa": "/wɝːk/",
+        "vi": "hợp, tiện"
+      }
+    },
+    {
+      "id": "tuesday-at-ten",
+      "cue": "Đề nghị thứ Ba lúc 10 giờ.",
+      "en": "How about *Tues*day at *ten*?",
+      "vi": "Thứ Ba lúc 10 giờ được không ạ?",
+      "bad": "How about in Tuesday at ten?",
+      "tip": "Sau “how about” nói thẳng ngày giờ, không cần “on”.",
+      "word": {
+        "en": "Tuesday",
+        "ipa": "/ˈtuːzdeɪ/",
+        "vi": "thứ Ba"
+      }
+    },
+    {
+      "id": "look-forward",
+      "cue": "Kết thúc: nói bạn mong được gặp khách.",
+      "en": "I look *for*ward to *see*ing you.",
+      "vi": "Rất mong được gặp anh/chị.",
+      "bad": "I look forward to see you.",
+      "tip": "“To” ở đây là giới từ, nên động từ sau thêm -ing.",
+      "word": {
+        "en": "look forward to",
+        "ipa": "/lʊk ˈfɔːrwɚd tuː/",
+        "vi": "mong chờ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hello, Kate speaking.",
+      "vi": "Xin chào, Kate nghe đây."
+    },
+    {
+      "phrase": "calling-about"
+    },
+    {
+      "en": "Oh, good. Can I see it before I pay?",
+      "vi": "À, tốt quá. Tôi xem hàng trước khi trả tiền được không?"
+    },
+    {
+      "phrase": "come-to-office"
+    },
+    {
+      "en": "Sure. I'm free next week.",
+      "vi": "Được chứ. Tuần sau tôi rảnh."
+    },
+    {
+      "phrase": "what-day-works"
+    },
+    {
+      "en": "Monday or Tuesday morning.",
+      "vi": "Sáng thứ Hai hoặc thứ Ba."
+    },
+    {
+      "phrase": "tuesday-at-ten"
+    },
+    {
+      "en": "Perfect. I'll be there.",
+      "vi": "Tuyệt. Tôi sẽ đến."
+    },
+    {
+      "phrase": "look-forward"
+    },
+    {
+      "en": "Thank you. Bye!",
+      "vi": "Cảm ơn. Chào nhé!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hello?",
+      "vi": "A lô?"
+    },
+    {
+      "phrase": "calling-about"
+    },
+    {
+      "en": "Yes? Is there a problem?",
+      "vi": "Vâng? Có vấn đề gì à?"
+    },
+    {
+      "phrase": "come-to-office"
+    },
+    {
+      "en": "OK, but I can't come on Monday.",
+      "vi": "Được, nhưng thứ Hai tôi không đến được."
+    },
+    {
+      "phrase": "tuesday-at-ten"
+    },
+    {
+      "en": "Sorry, I'm busy then, too.",
+      "vi": "Xin lỗi, lúc đó tôi cũng bận."
+    },
+    {
+      "phrase": "what-day-works"
+    },
+    {
+      "en": "Wednesday afternoon, at two.",
+      "vi": "Chiều thứ Tư, lúc 2 giờ."
+    },
+    {
+      "phrase": "look-forward"
+    },
+    {
+      "en": "See you on Wednesday.",
+      "vi": "Hẹn gặp thứ Tư."
+    }
+  ]
+}

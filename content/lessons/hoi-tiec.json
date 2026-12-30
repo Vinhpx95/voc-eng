@@ -1,0 +1,144 @@
+{
+  "id": "hoi-tiec",
+  "order": 342,
+  "level": 3,
+  "group": "chung",
+  "name": "Nói về điều hối tiếc",
+  "place": "Tâm sự bên cốc trà",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "shouldnt-have-said",
+      "cue": "Nói đáng lẽ bạn không nên nói câu đó.",
+      "en": "I *should*n't have *said* that.",
+      "vi": "Đáng lẽ mình không nên nói câu đó.",
+      "bad": "I shouldn't said that.",
+      "tip": "Tiếc việc đã làm: “shouldn’t have” + quá khứ phân từ.",
+      "word": {
+        "en": "said",
+        "ipa": "/sed/",
+        "vi": "đã nói"
+      }
+    },
+    {
+      "id": "wish-i-had",
+      "cue": "Nói giá mà bạn nghe lời bạn ấy.",
+      "en": "I wish I had *lis*tened to you.",
+      "vi": "Giá mà mình nghe lời bạn.",
+      "bad": "I wish I listened to you yesterday.",
+      "tip": "Ước ngược lại chuyện đã qua: “wish” + “had” + quá khứ phân từ.",
+      "word": {
+        "en": "listen",
+        "ipa": "/ˈlɪsən/",
+        "vi": "lắng nghe"
+      }
+    },
+    {
+      "id": "thought-id-be",
+      "cue": "Giải thích: lúc đó bạn mệt và cáu.",
+      "en": "I was *tired*, and I lost my *tem*per.",
+      "vi": "Lúc đó mình mệt nên nổi cáu.",
+      "bad": "I was tired and lost my angry.",
+      "tip": "“Lose my temper” là mất bình tĩnh, nổi cáu.",
+      "word": {
+        "en": "temper",
+        "ipa": "/ˈtempɚ/",
+        "vi": "sự bình tĩnh, tính khí"
+      }
+    },
+    {
+      "id": "learned-my-lesson",
+      "cue": "Nói bạn đã rút ra bài học.",
+      "en": "I've learned my *les*son.",
+      "vi": "Mình rút ra bài học rồi.",
+      "bad": "I've studied my lesson.",
+      "tip": "“Learn my lesson” là rút kinh nghiệm. “Study my lesson” là học bài.",
+      "word": {
+        "en": "lesson",
+        "ipa": "/ˈlesən/",
+        "vi": "bài học"
+      }
+    },
+    {
+      "id": "make-things-right",
+      "cue": "Nói bạn muốn sửa sai.",
+      "en": "I want to make things *right*.",
+      "vi": "Mình muốn sửa sai.",
+      "bad": "I want to repair my wrong.",
+      "tip": "“Make things right” là sửa sai, làm lành.",
+      "word": {
+        "en": "right",
+        "ipa": "/raɪt/",
+        "vi": "đúng, ổn thỏa"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "You look upset. Did you talk to your brother?",
+      "vi": "Trông bạn buồn thế. Bạn nói chuyện với anh trai chưa?"
+    },
+    {
+      "phrase": "thought-id-be"
+    },
+    {
+      "en": "Oh no. Did you say something bad to him?",
+      "vi": "Ôi. Bạn nói gì nặng lời với anh ấy à?"
+    },
+    {
+      "phrase": "shouldnt-have-said"
+    },
+    {
+      "en": "Everyone makes mistakes.",
+      "vi": "Ai mà chẳng có lúc sai."
+    },
+    {
+      "phrase": "learned-my-lesson"
+    },
+    {
+      "en": "Good. So what will you do now?",
+      "vi": "Tốt. Giờ bạn định làm gì?"
+    },
+    {
+      "phrase": "make-things-right"
+    },
+    {
+      "en": "Then call him tonight.",
+      "vi": "Vậy tối nay gọi cho anh ấy đi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I told you not to send that message!",
+      "vi": "Mình đã bảo đừng gửi tin nhắn đó mà!"
+    },
+    {
+      "phrase": "wish-i-had"
+    },
+    {
+      "en": "Why did you write it?",
+      "vi": "Sao bạn lại viết thế?"
+    },
+    {
+      "phrase": "thought-id-be"
+    },
+    {
+      "en": "He was really hurt, you know.",
+      "vi": "Anh ấy buồn lắm đấy."
+    },
+    {
+      "phrase": "shouldnt-have-said"
+    },
+    {
+      "en": "So what are you going to do?",
+      "vi": "Vậy giờ bạn định thế nào?"
+    },
+    {
+      "phrase": "make-things-right"
+    },
+    {
+      "en": "That's good. He'll understand.",
+      "vi": "Vậy là tốt. Anh ấy sẽ hiểu thôi."
+    }
+  ]
+}

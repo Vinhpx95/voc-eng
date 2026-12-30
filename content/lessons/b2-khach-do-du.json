@@ -1,0 +1,145 @@
+{
+  "id": "b2-khach-do-du",
+  "order": 405,
+  "level": 4,
+  "group": "lam",
+  "name": "Thuyết phục khách còn do dự",
+  "place": "Gọi lại cho khách sau buổi giới thiệu",
+  "who": "Khách hàng",
+  "free": "Khách thích sản phẩm nhưng nói “để suy nghĩ thêm”. Nói một phút: hỏi điều họ ngại và gỡ đúng điều đó.",
+  "phrases": [
+    {
+      "id": "b2-khach-do-du-1",
+      "cue": "Hỏi điều gì khiến họ còn ngần ngại.",
+      "en": "What's making you *hes*itate?",
+      "vi": "Điều gì khiến anh/chị còn ngần ngại ạ?",
+      "bad": "What's making you to hesitate?",
+      "tip": "“Make” + người + động từ nguyên mẫu, không có “to”.",
+      "word": {
+        "en": "hesitate",
+        "ipa": "/ˈhezəteɪt/",
+        "vi": "ngần ngại"
+      }
+    },
+    {
+      "id": "b2-khach-do-du-2",
+      "cue": "Nói nhiều khách của bạn lúc đầu cũng lo như vậy.",
+      "en": "A lot of our *cus*tomers felt the same way at *first*.",
+      "vi": "Nhiều khách của chúng tôi lúc đầu cũng thấy vậy ạ.",
+      "bad": "A lot of our customer felt same way at first.",
+      "tip": "“The same way” cần “the”. “A lot of” + danh từ số nhiều.",
+      "word": {
+        "en": "at first",
+        "ipa": "/æt ˈfɝːst/",
+        "vi": "lúc đầu"
+      }
+    },
+    {
+      "id": "b2-khach-do-du-3",
+      "cue": "Nói về lâu dài, nó giúp tiết kiệm tiền.",
+      "en": "In the *long* run, it *saves* you money.",
+      "vi": "Về lâu dài, nó giúp anh/chị tiết kiệm tiền.",
+      "bad": "In long time, it save you money.",
+      "tip": "“In the long run” là về lâu dài. Học nguyên cụm.",
+      "word": {
+        "en": "in the long run",
+        "ipa": "/ɪn ðə ˈlɔːŋ rʌn/",
+        "vi": "về lâu dài"
+      }
+    },
+    {
+      "id": "b2-khach-do-du-4",
+      "cue": "Đề nghị dùng thử một tháng, không ràng buộc.",
+      "en": "You can *try* it for a *month*, with no com*mit*ment.",
+      "vi": "Anh/chị có thể dùng thử một tháng, không ràng buộc gì.",
+      "bad": "You can try it for a month, no have commitment.",
+      "tip": "“With no” + danh từ: không kèm điều gì.",
+      "word": {
+        "en": "commitment",
+        "ipa": "/kəˈmɪtmənt/",
+        "vi": "sự ràng buộc, cam kết"
+      }
+    },
+    {
+      "id": "b2-khach-do-du-5",
+      "cue": "Hỏi vậy có giúp họ yên tâm hơn không.",
+      "en": "Would that put your mind at *ease*?",
+      "vi": "Như vậy anh/chị có yên tâm hơn không ạ?",
+      "bad": "Would that put your mind easy?",
+      "tip": "“Put your mind at ease” là làm ai yên tâm.",
+      "word": {
+        "en": "ease",
+        "ipa": "/iːz/",
+        "vi": "sự yên tâm, thoải mái"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "I like the software, but I'm not sure yet.",
+      "vi": "Tôi thích phần mềm này, nhưng chưa chắc lắm."
+    },
+    {
+      "phrase": "b2-khach-do-du-1"
+    },
+    {
+      "en": "It's the price. It's more than we pay now.",
+      "vi": "Là giá. Cao hơn chỗ chúng tôi đang trả."
+    },
+    {
+      "phrase": "b2-khach-do-du-3"
+    },
+    {
+      "en": "Maybe. But what if my team doesn't like it?",
+      "vi": "Có thể. Nhưng lỡ nhóm tôi không thích thì sao?"
+    },
+    {
+      "phrase": "b2-khach-do-du-4"
+    },
+    {
+      "en": "Oh, really? So my team can test it before I pay.",
+      "vi": "Ồ, thật à? Vậy nhóm tôi dùng thử trước rồi tôi mới trả tiền."
+    },
+    {
+      "phrase": "b2-khach-do-du-5"
+    },
+    {
+      "en": "It would. Let's start next week.",
+      "vi": "Có. Tuần sau mình bắt đầu nhé."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "We've used paper for twenty years. Changing is scary.",
+      "vi": "Chúng tôi dùng giấy hai mươi năm nay rồi. Thay đổi thì sợ lắm."
+    },
+    {
+      "phrase": "b2-khach-do-du-2"
+    },
+    {
+      "en": "That's good to know. But I can't risk a lot of money.",
+      "vi": "Biết vậy cũng tốt. Nhưng tôi không dám liều nhiều tiền."
+    },
+    {
+      "phrase": "b2-khach-do-du-4"
+    },
+    {
+      "en": "Hmm, that sounds safe. Is it worth the money after that?",
+      "vi": "Ừm, nghe cũng an toàn. Sau đó thì có đáng tiền không?"
+    },
+    {
+      "phrase": "b2-khach-do-du-3"
+    },
+    {
+      "en": "I still need to talk to my husband.",
+      "vi": "Tôi vẫn phải bàn với chồng tôi đã."
+    },
+    {
+      "phrase": "b2-khach-do-du-1"
+    },
+    {
+      "en": "Nothing big. I just don't like deciding alone.",
+      "vi": "Không có gì lớn. Tôi chỉ không thích quyết định một mình."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "het-gio",
+  "order": 127,
+  "level": 1,
+  "group": "lam",
+  "name": "Ra về cuối ngày",
+  "place": "Cuối giờ làm",
+  "who": "Đồng nghiệp",
+  "phrases": [
+    {
+      "id": "still-working",
+      "cue": "Thấy đồng nghiệp còn ngồi làm. Hỏi thăm.",
+      "en": "Are you *still* *work*ing?",
+      "vi": "Bạn vẫn còn làm à?",
+      "bad": "You still work?",
+      "tip": "“Still” đứng sau “are you”, trước động từ.",
+      "word": {
+        "en": "still",
+        "ipa": "/stɪl/",
+        "vi": "vẫn còn"
+      }
+    },
+    {
+      "id": "going-home",
+      "cue": "Nói giờ bạn về.",
+      "en": "I'm going *home* now.",
+      "vi": "Giờ mình về đây.",
+      "bad": "I go to home now.",
+      "tip": "“Home” đi thẳng với “go”, không có “to”.",
+      "word": {
+        "en": "home",
+        "ipa": "/hoʊm/",
+        "vi": "nhà"
+      }
+    },
+    {
+      "id": "dont-forget",
+      "cue": "Nhắc đồng nghiệp cuộc họp lúc 9 giờ.",
+      "en": "Don't for*get* the meeting at *nine*.",
+      "vi": "Đừng quên cuộc họp lúc 9 giờ nhé.",
+      "bad": "Don't forget meeting at nine.",
+      "tip": "Cả hai đều biết cuộc họp nào nên cần “the”.",
+      "word": {
+        "en": "forget",
+        "ipa": "/fɚˈɡet/",
+        "vi": "quên"
+      }
+    },
+    {
+      "id": "see-tomorrow",
+      "cue": "Chào về, hẹn mai gặp.",
+      "en": "See you to*mor*row!",
+      "vi": "Mai gặp nhé!",
+      "bad": "See you in tomorrow!",
+      "tip": "“Tomorrow” đứng một mình, không cần “in” hay “on”.",
+      "word": {
+        "en": "see",
+        "ipa": "/siː/",
+        "vi": "gặp, thấy"
+      }
+    },
+    {
+      "id": "good-evening",
+      "cue": "Chúc đồng nghiệp buổi tối vui vẻ.",
+      "en": "Have a good *eve*ning!",
+      "vi": "Chúc buổi tối vui vẻ!",
+      "tip": "“Good evening” là câu chào khi gặp. Lúc chia tay phải có “Have a”.",
+      "word": {
+        "en": "evening",
+        "ipa": "/ˈiːvnɪŋ/",
+        "vi": "buổi tối"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "still-working"
+    },
+    {
+      "en": "Yes, just one more email.",
+      "vi": "Ừ, còn một email nữa thôi."
+    },
+    {
+      "phrase": "going-home"
+    },
+    {
+      "en": "OK. It's late.",
+      "vi": "Ừ. Muộn rồi."
+    },
+    {
+      "phrase": "dont-forget"
+    },
+    {
+      "en": "Oh, right! Thanks.",
+      "vi": "À, đúng rồi! Cảm ơn bạn."
+    },
+    {
+      "phrase": "see-tomorrow"
+    },
+    {
+      "en": "See you!",
+      "vi": "Hẹn gặp lại!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "What a long day!",
+      "vi": "Một ngày dài quá!"
+    },
+    {
+      "phrase": "going-home"
+    },
+    {
+      "en": "Me too. Do we have anything tomorrow?",
+      "vi": "Mình cũng vậy. Mai có việc gì không?"
+    },
+    {
+      "phrase": "dont-forget"
+    },
+    {
+      "en": "I won't. Thank you.",
+      "vi": "Mình không quên đâu. Cảm ơn."
+    },
+    {
+      "phrase": "good-evening"
+    },
+    {
+      "en": "You too!",
+      "vi": "Bạn cũng vậy nhé!"
+    }
+  ]
+}

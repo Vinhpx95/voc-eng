@@ -1,0 +1,157 @@
+{
+  "id": "hop-chot",
+  "order": 912,
+  "pack": "hop-hanh",
+  "group": "lam",
+  "name": "Phân việc và chốt cuộc họp",
+  "place": "Mười phút cuối cuộc họp",
+  "who": "Người chủ trì",
+  "phrases": [
+    {
+      "id": "agree-with",
+      "cue": "Nói bạn đồng ý với Nam về việc này.",
+      "en": "I a*gree* with *Nam* on this.",
+      "vi": "Tôi đồng ý với Nam về việc này.",
+      "bad": "I agree Nam.",
+      "tip": "Đồng ý với ai: “agree with” + người.",
+      "word": {
+        "en": "agree with",
+        "ipa": "/əˈɡriː wɪð/",
+        "vi": "đồng ý với"
+      }
+    },
+    {
+      "id": "take-care",
+      "cue": "Nhận làm việc vừa được nhắc đến.",
+      "en": "I can take *care* of that.",
+      "vi": "Tôi lo việc đó được.",
+      "tip": "“Take care of” + việc là nhận lo việc đó. Rất gọn khi nhận việc.",
+      "word": {
+        "en": "take care of",
+        "ipa": "/teɪk ker əv/",
+        "vi": "lo, phụ trách"
+      }
+    },
+    {
+      "id": "in-charge",
+      "cue": "Hỏi ai phụ trách phần thiết kế.",
+      "en": "Who's in *charge* of the de*sign*?",
+      "vi": "Ai phụ trách phần thiết kế?",
+      "bad": "Who charge the design?",
+      "tip": "Cụm đủ là “be in charge of”. Riêng “charge” còn nghĩa là tính tiền, sạc pin.",
+      "word": {
+        "en": "charge",
+        "ipa": "/tʃɑːrdʒ/",
+        "vi": "trách nhiệm; tính phí; sạc"
+      }
+    },
+    {
+      "id": "few-days",
+      "cue": "Nói nhóm cần thêm vài ngày để làm xong.",
+      "en": "We need a few more *days* to *fin*ish.",
+      "vi": "Chúng tôi cần thêm vài ngày để làm xong.",
+      "bad": "We need more few days.",
+      "tip": "Thứ tự là “a few more” + danh từ số nhiều.",
+      "word": {
+        "en": "a few",
+        "ipa": "/ə fjuː/",
+        "vi": "một vài"
+      }
+    },
+    {
+      "id": "send-notes",
+      "cue": "Hứa gửi ghi chú cho mọi người sau cuộc họp.",
+      "en": "I'll send everyone the *notes* after the *meet*ing.",
+      "vi": "Tôi sẽ gửi ghi chú cho mọi người sau cuộc họp.",
+      "bad": "I'll send for everyone the notes.",
+      "tip": "“Send” + người + thứ cần gửi, không có “for”.",
+      "word": {
+        "en": "notes",
+        "ipa": "/noʊts/",
+        "vi": "ghi chú"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Nam wants to change the home page first. What do you think?",
+      "vi": "Nam muốn đổi trang chủ trước. Bạn nghĩ sao?"
+    },
+    {
+      "phrase": "agree-with"
+    },
+    {
+      "en": "OK. Who can write the new text?",
+      "vi": "Được. Ai viết nội dung mới được?"
+    },
+    {
+      "phrase": "take-care"
+    },
+    {
+      "en": "Perfect. Anything else?",
+      "vi": "Tuyệt. Còn gì nữa không?"
+    },
+    {
+      "phrase": "in-charge"
+    },
+    {
+      "en": "Mai is. Can we launch it this Friday?",
+      "vi": "Mai phụ trách. Thứ Sáu này ra mắt được không?"
+    },
+    {
+      "phrase": "few-days"
+    },
+    {
+      "en": "No problem. Let's say next Wednesday.",
+      "vi": "Không sao. Vậy thứ Tư tuần sau nhé."
+    },
+    {
+      "phrase": "send-notes"
+    },
+    {
+      "en": "Great. Thanks, everyone.",
+      "vi": "Tốt lắm. Cảm ơn mọi người."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "The client wants our plan tomorrow. Is it ready?",
+      "vi": "Mai khách muốn có kế hoạch của mình. Xong chưa?"
+    },
+    {
+      "phrase": "few-days"
+    },
+    {
+      "en": "OK. Nam thinks we should call them, not write.",
+      "vi": "Được. Nam nghĩ mình nên gọi điện chứ không viết thư."
+    },
+    {
+      "phrase": "agree-with"
+    },
+    {
+      "en": "Then someone needs to call them today.",
+      "vi": "Vậy hôm nay cần có người gọi cho họ."
+    },
+    {
+      "phrase": "take-care"
+    },
+    {
+      "en": "Thank you. There's still no design in the plan, though.",
+      "vi": "Cảm ơn bạn. Nhưng trong kế hoạch vẫn chưa có thiết kế."
+    },
+    {
+      "phrase": "in-charge"
+    },
+    {
+      "en": "I am. I'll start on it this afternoon. I think that's everything.",
+      "vi": "Tôi. Chiều nay tôi bắt đầu. Chắc là hết rồi."
+    },
+    {
+      "phrase": "send-notes"
+    },
+    {
+      "en": "Thanks. That will help a lot.",
+      "vi": "Cảm ơn bạn. Thế thì tiện quá."
+    }
+  ]
+}

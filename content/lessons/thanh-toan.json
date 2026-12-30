@@ -1,0 +1,137 @@
+{
+  "id": "thanh-toan",
+  "order": 109,
+  "level": 1,
+  "group": "chung",
+  "name": "Thanh toán",
+  "place": "Ở quầy thu ngân",
+  "who": "Thu ngân",
+  "phrases": [
+    {
+      "id": "pay-card",
+      "cue": "Hỏi có trả bằng thẻ được không.",
+      "en": "Can I pay by *card*?",
+      "vi": "Tôi trả bằng thẻ được không?",
+      "bad": "Can I pay card?",
+      "tip": "Trả bằng thẻ: “by card”. Trả tiền mặt: “in cash”.",
+      "word": {
+        "en": "card",
+        "ipa": "/kɑːrd/",
+        "vi": "thẻ"
+      }
+    },
+    {
+      "id": "pay-cash",
+      "cue": "Nói bạn trả bằng tiền mặt.",
+      "en": "I'll pay in *cash*.",
+      "vi": "Tôi trả tiền mặt.",
+      "bad": "I pay by money.",
+      "tip": "Tiền mặt là “cash”. “Money” là tiền nói chung.",
+      "word": {
+        "en": "cash",
+        "ipa": "/kæʃ/",
+        "vi": "tiền mặt"
+      }
+    },
+    {
+      "id": "no-bag",
+      "cue": "Người ta hỏi có cần túi không. Từ chối.",
+      "en": "*No*, thanks. I don't need a *bag*.",
+      "vi": "Không, cảm ơn. Tôi không cần túi.",
+      "bad": "No, I no need.",
+      "tip": "Từ chối thì thêm “thanks” cho nhẹ. Phủ định dùng “don’t need”.",
+      "word": {
+        "en": "bag",
+        "ipa": "/bæɡ/",
+        "vi": "túi"
+      }
+    },
+    {
+      "id": "receipt",
+      "cue": "Xin hóa đơn.",
+      "en": "Can I have a re*ceipt*, please?",
+      "vi": "Cho tôi xin hóa đơn nhé?",
+      "bad": "Give me receipt.",
+      "tip": "Chữ “p” trong “receipt” không đọc: ri-SEET.",
+      "word": {
+        "en": "receipt",
+        "ipa": "/rɪˈsiːt/",
+        "vi": "hóa đơn, biên lai"
+      }
+    },
+    {
+      "id": "wrong-change",
+      "cue": "Tiền thừa chưa đúng. Nói nhẹ nhàng.",
+      "en": "I think the *change* is *wrong*.",
+      "vi": "Hình như tiền thừa chưa đúng.",
+      "bad": "You give me wrong money.",
+      "tip": "“I think” giúp câu nhẹ hơn, không nghe như trách.",
+      "word": {
+        "en": "change",
+        "ipa": "/tʃeɪndʒ/",
+        "vi": "tiền thừa"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "That's twelve dollars, please.",
+      "vi": "Của quý khách 12 đô ạ."
+    },
+    {
+      "phrase": "pay-card"
+    },
+    {
+      "en": "Yes, of course. Do you need a bag?",
+      "vi": "Dạ được. Quý khách cần túi không?"
+    },
+    {
+      "phrase": "no-bag"
+    },
+    {
+      "en": "OK. Anything else?",
+      "vi": "Vâng. Còn gì nữa không ạ?"
+    },
+    {
+      "phrase": "receipt"
+    },
+    {
+      "en": "Here you are. Have a nice day!",
+      "vi": "Đây ạ. Chúc một ngày tốt lành!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hello! That's eight dollars. Cash or card?",
+      "vi": "Xin chào! Của quý khách 8 đô. Tiền mặt hay thẻ ạ?"
+    },
+    {
+      "phrase": "pay-cash"
+    },
+    {
+      "en": "Thank you. Ten dollars. Here's your change, one dollar.",
+      "vi": "Cảm ơn. Nhận 10 đô. Tiền thừa của quý khách đây, 1 đô."
+    },
+    {
+      "phrase": "wrong-change"
+    },
+    {
+      "en": "Oh, I'm sorry! Here's two dollars. Do you want a bag?",
+      "vi": "Ồ, xin lỗi! Đây là 2 đô ạ. Quý khách lấy túi không?"
+    },
+    {
+      "phrase": "no-bag"
+    },
+    {
+      "en": "All right.",
+      "vi": "Vâng ạ."
+    },
+    {
+      "phrase": "receipt"
+    },
+    {
+      "en": "Sure. Here it is.",
+      "vi": "Vâng, đây ạ."
+    }
+  ]
+}

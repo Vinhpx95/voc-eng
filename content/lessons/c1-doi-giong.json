@@ -1,0 +1,131 @@
+{
+  "id": "c1-doi-giong",
+  "order": 516,
+  "level": 5,
+  "group": "chung",
+  "name": "Đổi giọng trang trọng, thân mật",
+  "place": "Lúc nói với bạn, lúc nói với khách",
+  "who": "Bạn thân, rồi khách quen",
+  "free": "Bạn phải báo cùng một tin: thứ Bảy này bạn không dự tiệc được. Nói nửa phút với bạn thân, rồi nửa phút với một khách hàng lớn tuổi.",
+  "phrases": [
+    {
+      "id": "c1-doi-giong-1",
+      "cue": "Giọng thân mật: không sao, để bạn lo rồi tối nhắn lại.",
+      "en": "No *wor*ries, I'll sort it *out* and text you tonight.",
+      "vi": "Không sao, để mình lo rồi tối mình nhắn nhé.",
+      "bad": "No worries, I'll sort out it and text you tonight.",
+      "tip": "“It” đứng giữa cụm: “sort it out”. “No worries” hợp với bạn bè, đồng nghiệp thân hơn là thư trang trọng.",
+      "word": {
+        "en": "sort out",
+        "ipa": "/ˌsɔːrt ˈaʊt/",
+        "vi": "lo liệu, giải quyết"
+      }
+    },
+    {
+      "id": "c1-doi-giong-2",
+      "cue": "Giọng trang trọng: bạn sẵn lòng xem giúp và sớm trả lời.",
+      "en": "I'd be *hap*py to look into that and get back to you *short*ly.",
+      "vi": "Tôi rất sẵn lòng xem giúp và sẽ sớm trả lời anh ạ.",
+      "bad": "I'd be happy to looking into that and get back to you shortly.",
+      "tip": "Sau “happy to” là động từ nguyên thể. Cùng một ý, “I’d be happy to” và “shortly” trang trọng hơn “Sure, I’ll check”.",
+      "word": {
+        "en": "shortly",
+        "ipa": "/ˈʃɔːrtli/",
+        "vi": "sớm, trong chốc lát"
+      }
+    },
+    {
+      "id": "c1-doi-giong-3",
+      "cue": "Từ chối trang trọng: e là không được, nhưng bạn có thể thu xếp thứ Năm.",
+      "en": "I'm afraid that won't be *pos*sible, but I can offer you *Thurs*day.",
+      "vi": "Tôi e là không được ạ, nhưng tôi có thể thu xếp thứ Năm.",
+      "bad": "I'm afraid that won't possible, but I can offer you Thursday.",
+      "tip": "Trước tính từ cần “be”: “won’t be possible”. Nói về việc (“that”) thay cho “I can’t” thì lời từ chối bớt gắt.",
+      "word": {
+        "en": "offer",
+        "ipa": "/ˈɔːfɚ/",
+        "vi": "đề nghị, đưa ra"
+      }
+    },
+    {
+      "id": "c1-doi-giong-4",
+      "cue": "Từ chối thân mật: xin lỗi, bạn không đi được, rồi rủ sang thứ Năm.",
+      "en": "I can't *make* it, sorry. Are you *up* for Thursday instead?",
+      "vi": "Mình không đi được, xin lỗi nhé. Chuyển sang thứ Năm được không?",
+      "bad": "I can't make it, sorry. Are you up to Thursday instead?",
+      "tip": "Rủ rê dùng “up for”. “Up to” có nghĩa khác, như “It’s up to you” là tùy bạn.",
+      "word": {
+        "en": "be up for",
+        "ipa": "/bi ˈʌp fɔːr/",
+        "vi": "hứng thú, sẵn sàng (làm gì)"
+      }
+    },
+    {
+      "id": "c1-doi-giong-5",
+      "cue": "Chữa lời vừa nói nghe hơi khách sáo: ý bạn là bạn tham gia.",
+      "en": "Sorry, that came out a bit *for*mal. What I mean is, I'm *in*.",
+      "vi": "Xin lỗi, nói thế nghe hơi khách sáo. Ý mình là mình tham gia nhé.",
+      "bad": "Sorry, that came out a bit formally. What I mean is, I'm in.",
+      "tip": "Sau “came out” với nghĩa “nghe ra” dùng tính từ: “formal”. Tự chữa lời như vậy kéo hai người lại gần nhau.",
+      "word": {
+        "en": "come out",
+        "ipa": "/kʌm ˈaʊt/",
+        "vi": "(lời nói) nghe ra, thốt ra"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "You wrote, \"I shall attend the gathering.\" Are you OK?",
+      "vi": "Bạn viết là “Tôi sẽ tham dự buổi họp mặt”. Bạn có ổn không đấy?"
+    },
+    {
+      "phrase": "c1-doi-giong-5"
+    },
+    {
+      "en": "Ha, much better! It's Wednesday night at my place.",
+      "vi": "Ha, thế nghe hay hơn! Tối thứ Tư ở nhà mình nhé."
+    },
+    {
+      "phrase": "c1-doi-giong-4"
+    },
+    {
+      "en": "Sure, Thursday's fine with everyone. But I still need to find a cake.",
+      "vi": "Được, thứ Năm ai cũng rảnh. Nhưng mình vẫn phải tìm cái bánh."
+    },
+    {
+      "phrase": "c1-doi-giong-1"
+    },
+    {
+      "en": "You're the best. See you Thursday!",
+      "vi": "Bạn là nhất. Hẹn thứ Năm nhé!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Good morning. Could we move our meeting to Wednesday?",
+      "vi": "Chào buổi sáng. Mình chuyển buổi gặp sang thứ Tư được không?"
+    },
+    {
+      "phrase": "c1-doi-giong-3"
+    },
+    {
+      "en": "Thursday works. I also have a question about last month's bill.",
+      "vi": "Thứ Năm được đấy. Tôi còn thắc mắc về hóa đơn tháng trước nữa."
+    },
+    {
+      "phrase": "c1-doi-giong-2"
+    },
+    {
+      "en": "You sound so serious! We've known each other for years. Dinner after the meeting?",
+      "vi": "Nghe nghiêm túc thế! Mình quen nhau bao năm rồi. Họp xong đi ăn tối nhé?"
+    },
+    {
+      "phrase": "c1-doi-giong-5"
+    },
+    {
+      "en": "That's more like it. See you Thursday, then.",
+      "vi": "Thế chứ. Vậy hẹn thứ Năm nhé."
+    }
+  ]
+}

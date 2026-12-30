@@ -1,0 +1,144 @@
+{
+  "id": "noi-ve-de-tai",
+  "order": 335,
+  "level": 3,
+  "group": "hoc",
+  "name": "Nói về đề tài của mình",
+  "place": "Gặp giáo viên hướng dẫn",
+  "who": "Giáo viên hướng dẫn",
+  "phrases": [
+    {
+      "id": "focusing-on",
+      "cue": "Nói bạn tập trung vào thói quen ngủ của học sinh.",
+      "en": "I'm *fo*cusing on students' *sleep* habits.",
+      "vi": "Em tập trung vào thói quen ngủ của học sinh ạ.",
+      "bad": "I'm focusing in students' sleep habits.",
+      "tip": "“Focus on”, không phải “focus in”.",
+      "word": {
+        "en": "focus",
+        "ipa": "/ˈfoʊkəs/",
+        "vi": "tập trung"
+      }
+    },
+    {
+      "id": "found-out-that",
+      "cue": "Nói bạn phát hiện nhiều bạn ngủ chưa đến sáu tiếng.",
+      "en": "I found out that many sleep *less* than six *hours*.",
+      "vi": "Em phát hiện nhiều bạn ngủ chưa đến sáu tiếng.",
+      "bad": "I found out that many sleep less six hours.",
+      "tip": "“Find out” là phát hiện ra thông tin. “Less than” cần đủ hai từ.",
+      "word": {
+        "en": "find out",
+        "ipa": "/faɪnd ˈaʊt/",
+        "vi": "phát hiện ra"
+      }
+    },
+    {
+      "id": "collected-by",
+      "cue": "Nói bạn đã nhờ 100 bạn điền phiếu khảo sát.",
+      "en": "I asked a hundred *stu*dents to fill out a *sur*vey.",
+      "vi": "Em nhờ 100 bạn điền phiếu khảo sát ạ.",
+      "bad": "I asked a hundred students fill out a survey.",
+      "tip": "“Ask” + ai + “to” + động từ: nhờ ai làm gì.",
+      "word": {
+        "en": "survey",
+        "ipa": "/ˈsɝːveɪ/",
+        "vi": "khảo sát"
+      }
+    },
+    {
+      "id": "not-sure-how-to",
+      "cue": "Nói bạn không chắc nên viết phần kết thế nào.",
+      "en": "I'm not sure how to *end* it.",
+      "vi": "Em không chắc nên kết bài thế nào ạ.",
+      "bad": "I'm not sure how do I end it.",
+      "tip": "“How to” + động từ, gọn và đúng.",
+      "word": {
+        "en": "sure",
+        "ipa": "/ʃʊr/",
+        "vi": "chắc chắn"
+      }
+    },
+    {
+      "id": "on-the-right-track",
+      "cue": "Hỏi bạn làm vậy có đúng hướng không.",
+      "en": "Am I on the right *track*?",
+      "vi": "Em làm vậy có đúng hướng không ạ?",
+      "bad": "Do I on the right track?",
+      "tip": "“On the right track” là đúng hướng, dù chưa xong.",
+      "word": {
+        "en": "track",
+        "ipa": "/træk/",
+        "vi": "hướng đi, đường"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Tell me about your project.",
+      "vi": "Kể cô nghe về đề tài của em đi."
+    },
+    {
+      "phrase": "focusing-on"
+    },
+    {
+      "en": "That's a useful topic. How did you get your information?",
+      "vi": "Đề tài hữu ích đấy. Em lấy thông tin bằng cách nào?"
+    },
+    {
+      "phrase": "collected-by"
+    },
+    {
+      "en": "Great. And what did they say?",
+      "vi": "Tốt lắm. Các bạn trả lời thế nào?"
+    },
+    {
+      "phrase": "found-out-that"
+    },
+    {
+      "en": "That's worrying! Have you finished writing?",
+      "vi": "Đáng lo đấy! Em viết xong chưa?"
+    },
+    {
+      "phrase": "not-sure-how-to"
+    },
+    {
+      "en": "Give some advice to students. That's a good ending.",
+      "vi": "Em đưa ra lời khuyên cho học sinh. Kết vậy là hay."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I've read your first page. What is your main idea?",
+      "vi": "Cô đọc trang đầu rồi. Ý chính của em là gì?"
+    },
+    {
+      "phrase": "focusing-on"
+    },
+    {
+      "en": "Good. Did you learn anything surprising?",
+      "vi": "Tốt. Em có biết thêm điều gì bất ngờ không?"
+    },
+    {
+      "phrase": "found-out-that"
+    },
+    {
+      "en": "How do you know that?",
+      "vi": "Sao em biết điều đó?"
+    },
+    {
+      "phrase": "collected-by"
+    },
+    {
+      "en": "A hundred is a good number.",
+      "vi": "Một trăm là con số tốt."
+    },
+    {
+      "phrase": "on-the-right-track"
+    },
+    {
+      "en": "Yes, you are. Keep going!",
+      "vi": "Đúng hướng rồi. Cứ tiếp tục nhé!"
+    }
+  ]
+}

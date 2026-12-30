@@ -1,0 +1,158 @@
+{
+  "id": "san-bay",
+  "order": 218,
+  "level": 2,
+  "group": "chung",
+  "name": "Làm thủ tục ở sân bay",
+  "place": "Quầy làm thủ tục",
+  "who": "Nhân viên hãng bay",
+  "phrases": [
+    {
+      "id": "check-in-flight",
+      "cue": "Nói bạn muốn làm thủ tục chuyến bay đi Singapore.",
+      "en": "I'd like to check *in* for my flight to *Sing*apore.",
+      "vi": "Tôi muốn làm thủ tục chuyến bay đi Singapore.",
+      "bad": "I want check in flight Singapore.",
+      "tip": "“Check in for” + chuyến bay. “Flight to” + nơi đến.",
+      "word": {
+        "en": "flight",
+        "ipa": "/flaɪt/",
+        "vi": "chuyến bay"
+      }
+    },
+    {
+      "id": "one-bag",
+      "cue": "Nói bạn có một kiện hành lý ký gửi.",
+      "en": "I have *one* *bag* to *check*.",
+      "vi": "Tôi có một kiện hành lý ký gửi.",
+      "bad": "I have one bag to send.",
+      "tip": "“Check a bag” là gửi hành lý theo máy bay, không phải kiểm tra.",
+      "word": {
+        "en": "check",
+        "ipa": "/tʃek/",
+        "vi": "ký gửi (hành lý)"
+      }
+    },
+    {
+      "id": "window-seat",
+      "cue": "Xin ghế cạnh cửa sổ.",
+      "en": "Could I have a *win*dow seat?",
+      "vi": "Cho tôi ghế cạnh cửa sổ được không?",
+      "bad": "Could I have a seat window?",
+      "tip": "Ghế cạnh lối đi là “aisle seat”, đọc là /aɪl/.",
+      "word": {
+        "en": "window",
+        "ipa": "/ˈwɪndoʊ/",
+        "vi": "cửa sổ"
+      }
+    },
+    {
+      "id": "which-gate",
+      "cue": "Hỏi ra cửa số mấy.",
+      "en": "Which *gate* is it?",
+      "vi": "Ra cửa số mấy ạ?",
+      "bad": "What gate number it is?",
+      "tip": "Khi hỏi, “is” đứng trước “it”.",
+      "word": {
+        "en": "gate",
+        "ipa": "/ɡeɪt/",
+        "vi": "cửa ra máy bay"
+      }
+    },
+    {
+      "id": "on-time",
+      "cue": "Hỏi chuyến bay có đúng giờ không.",
+      "en": "Is the flight on *time*?",
+      "vi": "Chuyến bay có đúng giờ không?",
+      "bad": "Does the flight on time?",
+      "tip": "“On time” là đúng giờ, đi với “be”.",
+      "word": {
+        "en": "on time",
+        "ipa": "/ɑːn ˈtaɪm/",
+        "vi": "đúng giờ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Good morning. How can I help you?",
+      "vi": "Chào buổi sáng. Tôi giúp gì được ạ?"
+    },
+    {
+      "phrase": "check-in-flight"
+    },
+    {
+      "en": "Sure. Your passport, please. Do you have any bags?",
+      "vi": "Vâng. Cho tôi xem hộ chiếu. Quý khách có hành lý không?"
+    },
+    {
+      "phrase": "one-bag"
+    },
+    {
+      "en": "Please put it here. Where would you like to sit?",
+      "vi": "Quý khách đặt lên đây ạ. Quý khách muốn ngồi ở đâu?"
+    },
+    {
+      "phrase": "window-seat"
+    },
+    {
+      "en": "Yes. Seat fourteen A.",
+      "vi": "Được ạ. Ghế 14A."
+    },
+    {
+      "phrase": "which-gate"
+    },
+    {
+      "en": "Gate seven. Please be there by nine.",
+      "vi": "Cửa số 7. Quý khách có mặt trước 9 giờ nhé."
+    },
+    {
+      "phrase": "on-time"
+    },
+    {
+      "en": "Yes, it is. Have a nice trip!",
+      "vi": "Có ạ. Chúc quý khách đi vui!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Next, please.",
+      "vi": "Mời người tiếp theo."
+    },
+    {
+      "phrase": "check-in-flight"
+    },
+    {
+      "en": "Thank you. Window or aisle?",
+      "vi": "Cảm ơn quý khách. Ghế cửa sổ hay lối đi ạ?"
+    },
+    {
+      "phrase": "window-seat"
+    },
+    {
+      "en": "OK. Are you checking any bags today?",
+      "vi": "Vâng. Hôm nay quý khách có ký gửi hành lý không?"
+    },
+    {
+      "phrase": "one-bag"
+    },
+    {
+      "en": "It's eighteen kilos. That's fine.",
+      "vi": "18 cân. Được ạ."
+    },
+    {
+      "phrase": "on-time"
+    },
+    {
+      "en": "No, I'm sorry. It's thirty minutes late.",
+      "vi": "Rất tiếc là không ạ. Chuyến bay chậm 30 phút."
+    },
+    {
+      "phrase": "which-gate"
+    },
+    {
+      "en": "Gate twenty-two.",
+      "vi": "Cửa số 22."
+    }
+  ]
+}

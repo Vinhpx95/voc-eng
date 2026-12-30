@@ -1,0 +1,151 @@
+{
+  "id": "on-thi",
+  "order": 221,
+  "level": 2,
+  "group": "hoc",
+  "name": "Ôn thi cùng bạn",
+  "place": "Căng tin trường",
+  "who": "Bạn cùng lớp",
+  "phrases": [
+    {
+      "id": "on-the-test",
+      "cue": "Hỏi bài kiểm tra có những gì.",
+      "en": "What's *on* the *test*?",
+      "vi": "Bài kiểm tra có những gì?",
+      "bad": "What have on the test?",
+      "tip": "Nội dung bài thi đi với “on”: “on the test”.",
+      "word": {
+        "en": "test",
+        "ipa": "/test/",
+        "vi": "bài kiểm tra"
+      }
+    },
+    {
+      "id": "nervous-about",
+      "cue": "Nói bạn lo lắm.",
+      "en": "I'm *real*ly *ner*vous about it.",
+      "vi": "Mình lo lắm.",
+      "bad": "I'm really nervous with it.",
+      "tip": "“Nervous about” + việc làm bạn lo.",
+      "word": {
+        "en": "nervous",
+        "ipa": "/ˈnɝːvəs/",
+        "vi": "lo lắng, hồi hộp"
+      }
+    },
+    {
+      "id": "remember-words",
+      "cue": "Nói bạn không nhớ nổi hết mấy từ này.",
+      "en": "I can't re*mem*ber all these *words*.",
+      "vi": "Mình không nhớ nổi hết mấy từ này.",
+      "bad": "I can't remember all this words.",
+      "tip": "“Words” là số nhiều nên đi với “these”.",
+      "word": {
+        "en": "remember",
+        "ipa": "/rɪˈmembɚ/",
+        "vi": "nhớ"
+      }
+    },
+    {
+      "id": "study-tonight",
+      "cue": "Rủ bạn ấy tối nay học chung.",
+      "en": "Let's *stud*y together to*night*.",
+      "vi": "Tối nay mình học chung đi.",
+      "bad": "Let's studying together tonight.",
+      "tip": "Sau “let’s” là động từ nguyên mẫu.",
+      "word": {
+        "en": "tonight",
+        "ipa": "/təˈnaɪt/",
+        "vi": "tối nay"
+      }
+    },
+    {
+      "id": "test-each-other",
+      "cue": "Rủ hai người đố nhau.",
+      "en": "Let's *test* each *oth*er.",
+      "vi": "Mình đố nhau đi.",
+      "bad": "Let's we test each other.",
+      "tip": "“Let’s” đã có “us” (chúng ta) bên trong, không thêm “we”.",
+      "word": {
+        "en": "each other",
+        "ipa": "/iːtʃ ˈʌðɚ/",
+        "vi": "lẫn nhau"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "The English test is on Friday!",
+      "vi": "Thứ Sáu có bài kiểm tra tiếng Anh đấy!"
+    },
+    {
+      "phrase": "on-the-test"
+    },
+    {
+      "en": "Units one to five.",
+      "vi": "Từ bài 1 đến bài 5."
+    },
+    {
+      "phrase": "remember-words"
+    },
+    {
+      "en": "Try five words at a time.",
+      "vi": "Thử học mỗi lần năm từ xem."
+    },
+    {
+      "phrase": "study-tonight"
+    },
+    {
+      "en": "Good idea. Come to my house at seven.",
+      "vi": "Ý hay. 7 giờ đến nhà mình nhé."
+    },
+    {
+      "phrase": "test-each-other"
+    },
+    {
+      "en": "OK! Bring your word list.",
+      "vi": "Được! Nhớ mang danh sách từ nhé."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Are you ready for the test?",
+      "vi": "Bạn sẵn sàng cho bài kiểm tra chưa?"
+    },
+    {
+      "phrase": "nervous-about"
+    },
+    {
+      "en": "Don't worry. It's not a big test.",
+      "vi": "Đừng lo. Bài nhỏ thôi mà."
+    },
+    {
+      "phrase": "on-the-test"
+    },
+    {
+      "en": "Just new words from this month.",
+      "vi": "Chỉ có từ mới của tháng này thôi."
+    },
+    {
+      "phrase": "remember-words"
+    },
+    {
+      "en": "Me neither. There are so many!",
+      "vi": "Mình cũng không. Nhiều quá!"
+    },
+    {
+      "phrase": "test-each-other"
+    },
+    {
+      "en": "OK, but I have class now.",
+      "vi": "Được, nhưng giờ mình phải vào học."
+    },
+    {
+      "phrase": "study-tonight"
+    },
+    {
+      "en": "Sure. After dinner?",
+      "vi": "Được chứ. Sau bữa tối nhé?"
+    }
+  ]
+}

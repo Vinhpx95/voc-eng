@@ -1,0 +1,144 @@
+{
+  "id": "chia-tay",
+  "order": 348,
+  "level": 3,
+  "group": "chung",
+  "name": "Chia tay sau thời gian dài",
+  "place": "Bữa tiệc chia tay",
+  "who": "Người bạn sắp về nước",
+  "phrases": [
+    {
+      "id": "going-to-miss",
+      "cue": "Nói bạn sẽ nhớ bạn ấy lắm.",
+      "en": "I'm really going to *miss* you.",
+      "vi": "Mình sẽ nhớ bạn lắm.",
+      "bad": "I'm really going to remember you.",
+      "tip": "Nhớ nhung là “miss”. “Remember” là nhớ, không quên.",
+      "word": {
+        "en": "miss",
+        "ipa": "/mɪs/",
+        "vi": "nhớ nhung"
+      }
+    },
+    {
+      "id": "time-flies",
+      "cue": "Nói thời gian trôi nhanh quá.",
+      "en": "I can't believe how *fast* the *time* went.",
+      "vi": "Không ngờ thời gian trôi nhanh thế.",
+      "bad": "I can't believe how fast did the time go.",
+      "tip": "Sau “how fast” trong câu kể thì không đảo ngữ.",
+      "word": {
+        "en": "fast",
+        "ipa": "/fæst/",
+        "vi": "nhanh"
+      }
+    },
+    {
+      "id": "thanks-for-everything",
+      "cue": "Cảm ơn vì mọi thứ bạn ấy đã giúp.",
+      "en": "Thank you for *every*thing you've *done*.",
+      "vi": "Cảm ơn vì mọi điều bạn đã làm.",
+      "bad": "Thank you for everything you did for help me.",
+      "tip": "Nói “everything you’ve done” là đủ. Muốn thêm mục đích thì dùng “to help me”, không dùng “for help me”.",
+      "word": {
+        "en": "everything",
+        "ipa": "/ˈevriθɪŋ/",
+        "vi": "mọi thứ"
+      }
+    },
+    {
+      "id": "promise-visit",
+      "cue": "Hứa sẽ sang thăm khi có dịp.",
+      "en": "I'll come and *vis*it as soon as I *can*.",
+      "vi": "Có dịp là mình sang thăm ngay.",
+      "bad": "I'll come visit as soon as I will can.",
+      "tip": "Sau “as soon as” dùng hiện tại, không dùng “will”.",
+      "word": {
+        "en": "as soon as",
+        "ipa": "/əz ˈsuːn əz/",
+        "vi": "ngay khi"
+      }
+    },
+    {
+      "id": "stay-in-touch",
+      "cue": "Dặn nhau đừng để mất liên lạc.",
+      "en": "Let's not lose *touch*.",
+      "vi": "Đừng mất liên lạc nhé.",
+      "bad": "Let's don't lose touch.",
+      "tip": "Phủ định của “Let’s” là “Let’s not”.",
+      "word": {
+        "en": "lose touch",
+        "ipa": "/luːz ˈtʌtʃ/",
+        "vi": "mất liên lạc"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Well, my flight is tomorrow.",
+      "vi": "Vậy là mai mình bay rồi."
+    },
+    {
+      "phrase": "going-to-miss"
+    },
+    {
+      "en": "I'll miss you, too. A whole year!",
+      "vi": "Mình cũng nhớ bạn. Cả một năm rồi!"
+    },
+    {
+      "phrase": "time-flies"
+    },
+    {
+      "en": "I know. It feels like I came last month.",
+      "vi": "Ừ. Cứ như mình mới đến tháng trước."
+    },
+    {
+      "phrase": "thanks-for-everything"
+    },
+    {
+      "en": "No, I should thank you. You have to see my hometown one day.",
+      "vi": "Không, mình cảm ơn bạn mới đúng. Hôm nào bạn phải đến quê mình đấy."
+    },
+    {
+      "phrase": "promise-visit"
+    },
+    {
+      "en": "I'll show you everything!",
+      "vi": "Mình sẽ dẫn bạn đi khắp nơi!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "This party is so nice. I don't want to go home!",
+      "vi": "Bữa tiệc vui quá. Mình chẳng muốn về nước nữa!"
+    },
+    {
+      "phrase": "time-flies"
+    },
+    {
+      "en": "Me neither. You were my first friend here.",
+      "vi": "Mình cũng thế. Bạn là người bạn đầu tiên của mình ở đây."
+    },
+    {
+      "phrase": "thanks-for-everything"
+    },
+    {
+      "en": "It was fun! Please don't cry.",
+      "vi": "Vui mà! Đừng khóc nhé."
+    },
+    {
+      "phrase": "going-to-miss"
+    },
+    {
+      "en": "We can still talk every week.",
+      "vi": "Tuần nào mình cũng nói chuyện được mà."
+    },
+    {
+      "phrase": "stay-in-touch"
+    },
+    {
+      "en": "Never! I promise.",
+      "vi": "Không bao giờ! Mình hứa."
+    }
+  ]
+}

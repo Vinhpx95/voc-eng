@@ -1,0 +1,144 @@
+{
+  "id": "mang-xa-hoi",
+  "order": 326,
+  "level": 3,
+  "group": "chung",
+  "name": "Nói về mạng xã hội",
+  "place": "Quán cà phê, ai cũng nhìn điện thoại",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "spend-too-much",
+      "cue": "Nói bạn dành quá nhiều thời gian cho điện thoại.",
+      "en": "I spend too much *time* on my *phone*.",
+      "vi": "Mình dành quá nhiều thời gian cho điện thoại.",
+      "bad": "I spend too many time in my phone.",
+      "tip": "“Time” không đếm được nên dùng “much”. Dùng thiết bị thì nói “on my phone”.",
+      "word": {
+        "en": "spend",
+        "ipa": "/spend/",
+        "vi": "dành (thời gian)"
+      }
+    },
+    {
+      "id": "keep-in-touch",
+      "cue": "Nói nhờ nó bạn giữ liên lạc với bạn cũ.",
+      "en": "It helps me keep in *touch* with old *friends*.",
+      "vi": "Nó giúp mình giữ liên lạc với bạn cũ.",
+      "bad": "It helps me keep contact old friends.",
+      "tip": "“Keep in touch with” + người.",
+      "word": {
+        "en": "keep in touch",
+        "ipa": "/kiːp ɪn ˈtʌtʃ/",
+        "vi": "giữ liên lạc"
+      }
+    },
+    {
+      "id": "cant-imagine",
+      "cue": "Nói bạn không tưởng tượng nổi nếu thiếu nó.",
+      "en": "I can't i*mag*ine *life* with*out* it.",
+      "vi": "Mình không tưởng tượng nổi nếu thiếu nó.",
+      "bad": "I can't imagine life no have it.",
+      "tip": "“Without” + danh từ: thiếu, không có.",
+      "word": {
+        "en": "imagine",
+        "ipa": "/ɪˈmædʒɪn/",
+        "vi": "tưởng tượng"
+      }
+    },
+    {
+      "id": "turned-off-notif",
+      "cue": "Nói bạn đã tắt hết thông báo.",
+      "en": "I've turned *off* all my notifi*ca*tions.",
+      "vi": "Mình tắt hết thông báo rồi.",
+      "bad": "I've closed all my notifications.",
+      "tip": "Tắt thông báo, tắt máy đều là “turn off”.",
+      "word": {
+        "en": "notification",
+        "ipa": "/ˌnoʊtɪfɪˈkeɪʃən/",
+        "vi": "thông báo"
+      }
+    },
+    {
+      "id": "take-a-day-off",
+      "cue": "Đề nghị mỗi tuần nghỉ dùng một ngày.",
+      "en": "How about one day a week with*out* it?",
+      "vi": "Hay là mỗi tuần nghỉ dùng một ngày?",
+      "bad": "How about one day in a week no use it?",
+      "tip": "“One day a week” là mỗi tuần một ngày, không cần “in”.",
+      "word": {
+        "en": "without",
+        "ipa": "/wɪˈðaʊt/",
+        "vi": "không có"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "You looked at your phone five times in ten minutes!",
+      "vi": "10 phút mà bạn xem điện thoại năm lần!"
+    },
+    {
+      "phrase": "spend-too-much"
+    },
+    {
+      "en": "Me too. Why do we even use social media?",
+      "vi": "Mình cũng thế. Sao mình cứ phải dùng mạng xã hội nhỉ?"
+    },
+    {
+      "phrase": "keep-in-touch"
+    },
+    {
+      "en": "That's true. But it takes so much time.",
+      "vi": "Đúng thế. Nhưng tốn thời gian quá."
+    },
+    {
+      "phrase": "turned-off-notif"
+    },
+    {
+      "en": "Good idea. I'll try it tonight. What else can we do?",
+      "vi": "Ý hay. Tối nay mình thử. Còn cách nào nữa không?"
+    },
+    {
+      "phrase": "take-a-day-off"
+    },
+    {
+      "en": "Sunday! Let's do it.",
+      "vi": "Chủ nhật! Làm luôn đi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I deleted all my social media yesterday.",
+      "vi": "Hôm qua mình xóa hết mạng xã hội rồi."
+    },
+    {
+      "phrase": "cant-imagine"
+    },
+    {
+      "en": "Really? What do you use it for?",
+      "vi": "Thật à? Bạn dùng để làm gì?"
+    },
+    {
+      "phrase": "keep-in-touch"
+    },
+    {
+      "en": "I just call them. Doesn't your phone make noise all day?",
+      "vi": "Mình thì gọi luôn. Điện thoại của bạn không kêu cả ngày à?"
+    },
+    {
+      "phrase": "turned-off-notif"
+    },
+    {
+      "en": "That's a good start. But I still see you with it a lot!",
+      "vi": "Khởi đầu tốt đấy. Nhưng mình vẫn thấy bạn cầm suốt!"
+    },
+    {
+      "phrase": "spend-too-much"
+    },
+    {
+      "en": "At least you know it!",
+      "vi": "Ít ra bạn cũng biết thế!"
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nói tiếng Anh theo tình huống</title>
+<meta name="claude:search" content="Bản mẫu ứng dụng học nói tiếng Anh cho người Việt đi học và đi làm. Người học chọn cấp A1, A2, B1 hoặc chuyên đề phỏng vấn, họp, thuyết trình, xem câu nào đã qua, nghe hội thoại, tự nói câu rồi lật thẻ, thu âm nói theo, đóng vai và nhận lịch ôn. Giao diện xanh dương và hồng với bong bóng thoại. Giống ứng dụng flashcard, shadowing, English speaking practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lexend:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1230);--ink:light-dark(#141a3c,#f1f3ff);--mute:light-dark(#555c80,#b0b7dc);
+--blue:light-dark(#2450e6,#2a4fd6);--on:#fff;--link:light-dark(#2450e6,#9db4ff);
+--pink:light-dark(#ffc4d6,#ffb3ca);--onpink:#3d0b1f;
+--soft:light-dark(#e9eeff,#1b2250);--line:light-dark(#cfd7f7,#333c78);
+--bad:light-dark(#b3123f,#ff9db5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.en{font-family:Lexend,"Be Vietnam Pro",system-ui,sans-serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:600 16px/1.3 "Be Vietnam Pro",system-ui,sans-serif;color:inherit;min-height:48px;border:0;border-radius:14px;padding:10px 18px;cursor:pointer;background:var(--soft)}
+button:hover{filter:brightness(.96)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+main:focus{outline:none;box-shadow:none}
+.go{background:var(--blue);color:var(--on)}
+.me{background:var(--pink);color:var(--onpink)}
+.plain{background:none;color:var(--link);padding-inline:8px}
+.wide{width:100%}
+.mute{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:14px}
+
+.hero{background:var(--blue);color:var(--on);padding:28px max(5vw,18px) 0}
+.hero>div{max-width:1040px;margin:auto;display:grid;gap:22px;align-items:end}
+.hero h1{font-size:clamp(32px,7vw,48px);line-height:1.08}
+.hero .stack{padding-bottom:6px}
+.scene{position:relative}
+.scene svg{display:block;width:100%;max-height:230px}
+.talk{display:grid;gap:8px;margin-bottom:-6px}
+.bub{max-width:84%;padding:12px 16px;border-radius:20px;text-align:left;width:fit-content}
+.bub.a{background:var(--soft);color:var(--ink);border-bottom-left-radius:4px}
+.bub.b{background:var(--pink);color:var(--onpink);border-bottom-right-radius:4px;margin-left:auto}
+.hero .bub.a{background:#fff;color:#141a3c}
+.wrap{max-width:1040px;margin:auto;padding:28px max(5vw,18px) 40px;display:grid;gap:32px}
+.sits{display:grid;gap:12px;list-style:none;margin:14px 0 0;padding:0}
+.sits button{display:grid;gap:4px;width:100%;height:100%;text-align:left;padding:18px;border-radius:20px;align-content:start}
+.sits h3{font-size:20px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.words button{font-weight:500;text-align:left}
+.demo{border-top:1px solid var(--line);padding-top:20px}
+
+.lesson{max-width:640px;margin:auto;padding:14px 18px 32px;display:grid;gap:20px;align-content:start}
+.top{display:flex;align-items:center;gap:12px}
+.steps{display:flex;gap:5px;flex:1}
+.steps i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--blue)}
+.lesson h1{font-size:26px}
+.conv{display:grid;gap:10px}
+.conv .bub{font-weight:500;min-height:48px}
+.bub.now{outline:3px solid var(--link);outline-offset:2px}
+.bub small{display:block;font-size:14px;font-weight:400;opacity:.85}
+.hide b{filter:blur(7px);user-select:none}
+.bub b{font-weight:500}
+.card{border-radius:24px;padding:22px;display:grid;gap:16px;background:var(--soft)}
+.card.front{min-height:260px;align-content:center;text-align:center}
+.cue{font:600 23px/1.35 Lexend,"Be Vietnam Pro",sans-serif;text-wrap:balance}
+.en{font-size:27px;overflow-wrap:break-word}
+.en u{text-decoration-thickness:4px;text-decoration-color:var(--pink);text-underline-offset:5px}
+.tip{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:4px}
+s{color:var(--bad);text-decoration-thickness:1px}
+.card button{background:var(--bg)}
+.stick{position:sticky;bottom:0;background:var(--bg);padding:10px 0 max(10px,env(safe-area-inset-bottom,0px))}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rate button{padding:10px 4px;display:grid;justify-items:center}
+.rate small{font-weight:400;font-size:13px}
+.rec{background:#c4164a!important;color:#fff!important}
+.note{border-radius:14px;padding:12px 14px;background:var(--soft);font-size:15px}
+.mix{display:flex;height:16px;border-radius:9px;overflow:hidden;background:var(--line);margin:14px 0}
+.m3{background:var(--blue)!important}.m2{background:light-dark(#8ba4ff,#8199f5)!important}.m1{background:var(--pink)!important}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.nums dt{font-size:13px;color:var(--mute)}.nums dt i{display:block;width:12px;height:12px;border-radius:4px;background:var(--line);margin-bottom:4px}
+.nums dd{margin:0;font:600 26px/1.2 Lexend,sans-serif}
+.lvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.lvs button{display:grid;gap:2px;padding:12px 10px;align-content:space-between;text-align:left}.lvs small{font-weight:400;font-size:13px}
+.lvs [aria-pressed=true]{background:var(--blue);color:var(--on)}.lvs [aria-pressed=true] .bar{background:#ffffff4d}.lvs [aria-pressed=true] .bar i{background:var(--pink)}
+.lvname{margin-bottom:10px}button:disabled{opacity:.55;cursor:default;filter:none}
+.list{list-style:none;margin:0;padding:0;display:grid}
+.list li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tick{width:48px;height:48px;padding:0;border-radius:50%}.tick[aria-pressed=true],.dots .ok{background:var(--blue);color:var(--on)}
+.cur .tick{outline:3px solid var(--pink)}.st{color:var(--link)}
+.dots{display:flex;gap:6px}.dots i{font:600 14px/30px "Be Vietnam Pro",sans-serif;width:30px;text-align:center;border-radius:50%;background:var(--soft)}.dots .cur{outline:3px solid var(--pink)}
+.plan{list-style:none;padding:0;margin:0}
+.plan li{display:flex;gap:14px;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.plan span:last-child{flex:none;font-weight:600;color:var(--link)}
+@media(min-width:680px){
+.hero>div{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px}
+.hero .stack{padding-bottom:40px}
+.sits{grid-template-columns:repeat(3,minmax(0,1fr))}.sits.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lesson{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app" tabindex="-1"><h1 style="padding:28px 18px">Học nói theo tình huống</h1></main>
+<div id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script src="https://cdn.jsdelivr.net/npm/ts-fsrs@4.7.0/dist/index.umd.js"></script>
+<script>
+{
+/* ---------- Nội dung: 9 tình huống ở 3 cấp và 6 bài chuyên đề, 81 câu ----------
+   Mã câu (khóa của P) không đổi sau khi phát hành: tiến độ học lưu theo mã này.
+   Trong en, *...* là chỗ cần nhấn khi nói. bad = cách nói sai hay gặp. */
+const P = {
+ 'catch-that':{cue:'Người ta nói nhanh quá, bạn chưa nghe kịp.',en:"Sorry, I didn't *catch* that.",vi:'Xin lỗi, tôi chưa nghe kịp.',bad:"I don't hear clear.",tip:'“Catch” ở đây là nghe kịp. Lịch sự và tự nhiên hơn “What?”.',w:['catch','/kætʃ/','bắt; nghe kịp']},
+ 'say-again':{cue:'Nhờ người ta nói lại một lần nữa.',en:'Could you *say* that *again*, please?',vi:'Bạn nói lại giúp tôi được không?',bad:'Can you repeat again?',tip:'“Repeat” đã có nghĩa là nói lại, nên không thêm “again”.',w:['again','/əˈɡen/','lại, lần nữa']},
+ 'more-slowly':{cue:'Nhờ người ta nói chậm hơn một chút.',en:'Could you speak a little more *slowly*?',vi:'Bạn nói chậm hơn một chút được không?',bad:'Can you speak slow slow?',tip:'Tiếng Anh không lặp từ như “chậm chậm”. Dùng “a little more slowly”.',w:['slowly','/ˈsloʊli/','một cách chậm rãi']},
+ 'fifteen-fifty':{cue:'Bạn không chắc là 6:15 hay 6:50. Hỏi lại cho chắc.',en:'Did you say six fif*teen* or six *fif*ty?',vi:'Bạn vừa nói 6 giờ 15 hay 6 giờ 50?',tip:'Fifteen nhấn âm sau và có âm “n” ở cuối. Fifty nhấn âm đầu.',w:['fifteen','/ˌfɪfˈtiːn/','mười lăm']},
+ 'what-mean':{cue:'Bạn nghe thấy từ “check-out” mà không hiểu. Hỏi nghĩa của từ đó.',en:'What does “check-out” *mean*?',vi:'“Check-out” nghĩa là gì?',bad:'What means “check-out”?',tip:'Câu hỏi cần “does”, và “mean” đứng cuối câu.',w:['mean','/miːn/','có nghĩa là']},
+ 'spell-that':{cue:'Bạn cần viết lại một cái tên. Hỏi cách đánh vần.',en:'How do you *spell* that?',vi:'Từ đó đánh vần thế nào?',bad:'How to spell that?',tip:'“How to…” chưa phải câu hỏi đầy đủ. Khi hỏi, cần “do you”.',w:['spell','/spel/','đánh vần']},
+ 'got-it':{cue:'Bạn đã hiểu. Cảm ơn người ta đã giúp.',en:'*Got* it. Thank you for your *help*.',vi:'Tôi hiểu rồi. Cảm ơn bạn đã giúp.',bad:'Thank you for help me.',tip:'Nói “for your help” hoặc “for helping me”. Nhớ bật nhẹ âm “p” ở cuối.',w:['help','/help/','sự giúp đỡ']},
+
+ 'ask-question':{cue:'Bạn muốn hỏi giáo viên một câu.',en:'Excuse me, can I ask you a *question*?',vi:'Em xin phép hỏi một câu được không ạ?',bad:'Teacher, can I ask?',tip:'Người bản xứ ít gọi “Teacher”. Dùng “Excuse me”, hoặc Mr. / Ms. kèm họ.',w:['question','/ˈkwestʃən/','câu hỏi']},
+ 'dont-understand':{cue:'Chỉ vào một đoạn trong sách và nói bạn không hiểu.',en:"I don't under*stand* this part.",vi:'Em không hiểu phần này.',bad:"I'm not understand this part.",tip:'“Understand” là động từ, nên phủ định bằng “don’t”.',w:['understand','/ˌʌndərˈstænd/','hiểu']},
+ 'explain-more':{cue:'Nhờ giáo viên giải thích thêm một lần nữa.',en:'Could you ex*plain* it one more *time*?',vi:'Thầy/cô giải thích lại một lần nữa được không ạ?',bad:'Could you explain me again?',tip:'Không nói “explain me”. Muốn nhắc người nghe thì nói “explain it to me”.',w:['explain','/ɪkˈspleɪn/','giải thích']},
+ 'an-example':{cue:'Xin giáo viên một ví dụ.',en:'Could you give me an ex*ample*?',vi:'Thầy/cô cho em một ví dụ được không ạ?',bad:'Could you give me example?',tip:'Đừng quên “an”. Đọc nối: “an example” nghe như “a-nexample”.',w:['example','/ɪɡˈzæmpəl/','ví dụ']},
+ 'answer-correct':{cue:'Hỏi xem câu trả lời của bạn có đúng không.',en:'Is this answer cor*rect*?',vi:'Câu trả lời này đúng không ạ?',tip:'Nhấn âm sau: cor-RECT. Giữ âm “ct” ở cuối, đừng nói thành “co-réc”.',w:['correct','/kəˈrekt/','đúng, chính xác']},
+ 'when-due':{cue:'Hỏi hạn nộp bài tập.',en:'When is it *due*?',vi:'Khi nào phải nộp ạ?',bad:'When is deadline submit?',tip:'“Due” là đến hạn. Câu ngắn này dùng được cho bài tập, hóa đơn, báo cáo.',w:['due','/duː/','đến hạn']},
+ 'makes-sense':{cue:'Nghe giải thích xong, bạn đã hiểu.',en:'That makes *sense* now. Thank you!',vi:'Giờ thì em hiểu rồi. Em cảm ơn ạ!',bad:'That is make sense.',tip:'“Make” là động từ chính, không thêm “is”. Nhớ âm “s” trong “makes”.',w:['sense','/sens/','ý nghĩa, sự hợp lý']},
+
+ 'have-minute':{cue:'Bạn muốn nói chuyện nhanh với sếp.',en:'Do you have a *minute*?',vi:'Anh/chị có rảnh một phút không?',bad:'Do you have free time?',tip:'“Do you have free time?” dễ nghe như rủ đi chơi.',w:['minute','/ˈmɪnɪt/','phút']},
+ 'running-behind':{cue:'Báo với sếp rằng bản báo cáo đang bị chậm.',en:"I'm running be*hind* on the re*port*.",vi:'Em đang bị chậm bản báo cáo.',bad:"I'm late the report.",tip:'“Running behind on” + việc = đang chậm tiến độ việc đó.',w:['behind','/bɪˈhaɪnd/','phía sau; bị chậm']},
+ 'taking-longer':{cue:'Nói rằng việc này mất nhiều thời gian hơn bạn nghĩ.',en:"It's taking *longer* than I ex*pect*ed.",vi:'Việc này mất nhiều thời gian hơn em nghĩ.',bad:"It's more long than I think.",tip:'“Long” là từ ngắn nên thành “longer”, không dùng “more long”.',w:['expect','/ɪkˈspekt/','nghĩ là sẽ, mong đợi']},
+ 'waiting-for':{cue:'Giải thích lý do: bạn đang đợi số liệu từ Mai.',en:"I'm *waiting* for the *numbers* from Mai.",vi:'Em đang đợi số liệu từ Mai.',bad:"I'm waiting the numbers.",tip:'Đợi ai hoặc đợi cái gì đều cần “for”: wait for.',w:['wait','/weɪt/','đợi']},
+ 'send-by':{cue:'Xin gửi muộn nhất vào sáng thứ Sáu.',en:'Can I send it by *Friday* morning?',vi:'Em gửi trước hoặc trong sáng thứ Sáu được không?',bad:'Can I send it until Friday?',tip:'“By” = muộn nhất là. “Until” = kéo dài liên tục cho đến lúc đó.',w:['by','/baɪ/','muộn nhất là (thời điểm)']},
+ 'first-part':{cue:'Hứa sẽ xong phần đầu trong hôm nay.',en:"I'll finish the *first* part to*day*.",vi:'Hôm nay em sẽ làm xong phần đầu.',bad:"I'll finish today the first part.",tip:'Từ chỉ thời gian thường đứng cuối, không chen vào giữa động từ và việc cần làm.',w:['finish','/ˈfɪnɪʃ/','hoàn thành']},
+ 'keep-updated':{cue:'Nói rằng bạn sẽ báo tình hình thường xuyên.',en:"I'll keep you up*dat*ed.",vi:'Em sẽ cập nhật tình hình cho anh/chị.',bad:"I'll update for you.",tip:'“Update for you” nghe như làm cập nhật hộ. Học cả cụm “keep you updated”.',w:['update','/ʌpˈdeɪt/','cập nhật']},
+
+ 'im-new':{cue:'Ngày đầu đi làm. Nói tên bạn (Linh) và nói bạn mới vào.',en:"Hi, I'm *Linh*. I'm *new* here.",vi:'Chào bạn, mình là Linh. Mình mới vào làm.',bad:'Hi, my name Linh.',tip:'Đừng quên “is” hoặc “am”: “My name is…”, “I’m…”.',w:['new','/nuː/','mới']},
+ 'nice-meet':{cue:'Đồng nghiệp vừa cho bạn biết tên. Đáp lại lịch sự.',en:'Nice to *meet* you.',vi:'Rất vui được gặp bạn.',bad:'Nice to see you.',tip:'Lần đầu gặp thì dùng “meet”. “See” dành cho người đã quen.',w:['meet','/miːt/','gặp (lần đầu)']},
+ 'work-in':{cue:'Nói bạn làm ở bộ phận marketing.',en:'I *work* in *mar*keting.',vi:'Mình làm ở bộ phận marketing.',bad:'I work marketing.',tip:'Cần “in” trước tên bộ phận hoặc ngành.',w:['work','/wɝːk/','làm việc']},
+ 'where-room':{cue:'Hỏi phòng họp ở đâu.',en:'Where is the *meet*ing room?',vi:'Phòng họp ở đâu vậy?',bad:'Where the meeting room?',tip:'Câu hỏi với “where” cần “is” ngay sau.',w:['room','/ruːm/','phòng']},
+ 'see-lunch':{cue:'Tạm biệt, hẹn gặp lại vào giờ ăn trưa.',en:'See you at *lunch*!',vi:'Hẹn gặp bạn giờ ăn trưa nhé!',tip:'Đổi phần cuối là dùng được mãi: “See you tomorrow”, “See you later”. Nhớ âm “ch” ở cuối.',w:['lunch','/lʌntʃ/','bữa trưa']},
+
+ 'are-free':{cue:'Hỏi bạn mình thứ Bảy có rảnh không.',en:'Are you *free* on *Sat*urday?',vi:'Thứ Bảy bạn rảnh không?',bad:'Do you free on Saturday?',tip:'“Free” là tính từ nên đi với “are”, không đi với “do”.',w:['free','/friː/','rảnh']},
+ 'cant-make':{cue:'Từ chối: 12 giờ trưa bạn không đến được.',en:"Sorry, I can't *make* it at *noon*.",vi:'Tiếc quá, 12 giờ trưa mình không đến được.',tip:'“Make it” là đến được, kịp giờ. Nói rõ “can’t” để không bị nghe thành “can”.',w:['noon','/nuːn/','12 giờ trưa']},
+ 'how-about':{cue:'Đề xuất gặp lúc 3 giờ.',en:"How about *three* o'*clock*?",vi:'3 giờ thì sao?',bad:"How about in three o'clock?",tip:'Sau “how about” nói thẳng giờ. Đặt lưỡi giữa hai răng cho âm “th” trong “three”.',w:['three','/θriː/','số ba']},
+ 'where-meet':{cue:'Hỏi nên gặp nhau ở đâu.',en:'Where should we *meet*?',vi:'Mình nên gặp ở đâu?',bad:'Where we should meet?',tip:'Khi hỏi, “should” đứng trước “we”.',w:['should','/ʃʊd/','nên']},
+ 'see-then':{cue:'Đồng ý và hẹn gặp vào lúc đó.',en:'*Great*. See you *then*!',vi:'Tuyệt. Hẹn gặp bạn lúc đó nhé!',bad:'See you that time.',tip:'“Then” là lúc đó, dùng khi đã hẹn giờ xong.',w:['then','/ðen/','lúc đó']},
+
+ 'which-part':{cue:'Hỏi bạn cùng nhóm muốn làm phần nào.',en:'Which *part* do you want to *do*?',vi:'Bạn muốn làm phần nào?',bad:'Which part you want to do?',tip:'Cần “do” trước “you” khi hỏi.',w:['part','/pɑːrt/','phần']},
+ 'make-slides':{cue:'Nhận làm phần trình chiếu.',en:'I can *make* the *slides*.',vi:'Mình làm phần trình chiếu được.',bad:'I can do slide.',tip:'Nói “make the slides”, có “the” và âm “z” ở cuối.',w:['slide','/slaɪd/','trang trình chiếu']},
+ 'good-at':{cue:'Nói bạn vẽ không giỏi lắm.',en:"I'm not very *good* at *draw*ing.",vi:'Mình vẽ không giỏi lắm.',bad:"I'm not good in draw.",tip:'“Good at” + danh từ hoặc động từ thêm -ing.',w:['draw','/drɔː/','vẽ']},
+ 'lets-finish':{cue:'Rủ cả nhóm làm xong muộn nhất vào thứ Năm.',en:"Let's *fin*ish it by *Thurs*day.",vi:'Mình làm xong chậm nhất thứ Năm nhé.',bad:"Let's to finish it by Thursday.",tip:'Sau “let’s” là động từ nguyên mẫu, không có “to”.',w:["let's",'/lets/','(chúng ta) hãy']},
+ 'check-part':{cue:'Nhờ bạn xem lại phần của mình.',en:'Could you *check* my *part*?',vi:'Bạn xem lại phần của mình được không?',bad:'Could you check for me my part?',tip:'“Check” đi thẳng với thứ cần xem, không cần “for me” ở giữa.',w:['check','/tʃek/','kiểm tra']},
+
+ 'see-point':{cue:'Bạn hiểu ý đồng nghiệp nhưng không chắc cách đó hiệu quả.',en:"I see your *point*, but I'm not sure it will *work*.",vi:'Tôi hiểu ý anh, nhưng tôi không chắc cách đó sẽ hiệu quả.',bad:"I'm not agree with you.",tip:'“Agree” là động từ: “I don’t agree”. Công nhận ý người kia trước thì nghe mềm hơn.',w:['point','/pɔɪnt/','ý, quan điểm']},
+ 'main-concern':{cue:'Nói điều bạn lo nhất là chi phí.',en:'My main con*cern* is the *cost*.',vi:'Điều tôi lo nhất là chi phí.',bad:'I concern about the cost.',tip:'Nói “my concern is…” hoặc “I’m concerned about…”.',w:['concern','/kənˈsɝːn/','điều lo ngại']},
+ 'walk-through':{cue:'Nhờ người kia giải thích số liệu từng bước cho cả nhóm.',en:'Could you *walk* us through the *num*bers?',vi:'Anh giải thích từng số liệu cho chúng tôi được không?',tip:'“Walk someone through” là giải thích từng bước, rất hay gặp trong cuộc họp.',w:['through','/θruː/','xuyên qua; từ đầu đến cuối']},
+ 'what-if':{cue:'Đề xuất bắt đầu bằng một thử nghiệm nhỏ.',en:'What if we *start* with a *small* test?',vi:'Hay là mình bắt đầu bằng một thử nghiệm nhỏ?',bad:'What if we will start with a small test?',tip:'“What if” + câu ở hiện tại, không thêm “will”. Đây là cách đề xuất nhẹ nhàng.',w:['test','/test/','thử nghiệm']},
+ 'so-agree':{cue:'Chốt lại: cả nhóm đồng ý thử vào tháng sau.',en:'So we a*gree* to test it next *month*, right?',vi:'Vậy mình thống nhất tháng sau thử nhé?',bad:'So we are agree to test it.',tip:'Không có “are” trước “agree”. Chốt lại cuối buổi giúp tránh hiểu nhầm.',w:['agree','/əˈɡriː/','đồng ý']},
+
+ 'talk-about':{cue:'Mở đầu bài thuyết trình về rác thải nhựa.',en:"Today I'm going to *talk* about *plas*tic *waste*.",vi:'Hôm nay mình sẽ nói về rác thải nhựa.',bad:'Today I will present about plastic waste.',tip:'“Present” không đi với “about”. Dùng “talk about” là chắc nhất.',w:['waste','/weɪst/','rác thải']},
+ 'going-up':{cue:'Chỉ vào biểu đồ và nói con số đang tăng.',en:'As you can *see*, the number is going *up*.',vi:'Như các bạn thấy, con số đang tăng.',bad:'As you can see, the number is increase.',tip:'Nói “is going up” hoặc “is increasing”.',w:['increase','/ɪnˈkriːs/','tăng']},
+ 'move-on':{cue:'Chuyển sang phần tiếp theo của bài.',en:"Let's *move* on to the *next* part.",vi:'Mình chuyển sang phần tiếp theo nhé.',bad:"Let's move to next part.",tip:'Học cả cụm “move on to”, và nhớ “the” trước “next part”.',w:['next','/nekst/','tiếp theo']},
+ 'any-questions':{cue:'Hỏi cả lớp có ai có câu hỏi không.',en:'Does *any*one have any *ques*tions?',vi:'Có ai có câu hỏi không?',bad:'Who have question?',tip:'“Anyone” đi với “does”, và “questions” ở số nhiều.',w:['anyone','/ˈeniwʌn/','bất kỳ ai']},
+ 'let-me-think':{cue:'Khen câu hỏi hay và xin vài giây suy nghĩ.',en:"That's a *good* question. Let me *think* for a second.",vi:'Câu hỏi hay đấy. Cho mình nghĩ một chút.',tip:'Câu này cho bạn thêm vài giây mà không phải im lặng.',w:['second','/ˈsekənd/','giây; một chút']},
+
+ 'misunderstanding':{cue:'Nói rằng có lẽ hai bên đang hiểu lầm.',en:"I think there's been a misunder*stand*ing.",vi:'Mình nghĩ có hiểu lầm ở đây.',bad:'You misunderstand me.',tip:'Nói “you misunderstand” nghe như trách người kia. Câu mẫu không đổ lỗi cho ai.',w:['misunderstanding','/ˌmɪsʌndərˈstændɪŋ/','sự hiểu lầm']},
+ 'didnt-mean':{cue:'Nói bạn không cố ý làm người kia buồn.',en:"I didn't *mean* to up*set* you.",vi:'Mình không cố ý làm bạn buồn.',bad:"I don't have purpose to make you sad.",tip:'“Didn’t mean to” + động từ là không cố ý làm gì.',w:['upset','/ʌpˈset/','làm buồn lòng']},
+ 'what-meant':{cue:'Giải thích lại: ý bạn là nên đợi.',en:'What I *meant* was that we should *wait*.',vi:'Ý mình là tụi mình nên đợi.',bad:'My mean is we should wait.',tip:'“Mean” là động từ, không nói “my mean”. Quá khứ là “meant”, đọc /ment/.',w:['meant','/ment/','đã có ý là']},
+ 'should-called':{cue:'Nhận lỗi: đáng lẽ bạn nên gọi trước.',en:'I should have *called* you *first*.',vi:'Đáng lẽ mình nên gọi cho bạn trước.',bad:'I should called you first.',tip:'Tiếc việc đã qua: “should have” + quá khứ phân từ.',w:['call','/kɔːl/','gọi điện']},
+ 'make-up':{cue:'Hỏi xem bạn có thể bù lại cho người kia thế nào.',en:'How can I *make* it *up* to you?',vi:'Mình bù lại cho bạn thế nào đây?',tip:'“Make it up to someone” là làm gì đó để bù cho ai.',w:['make it up','/meɪk ɪt ʌp/','bù đắp']},
+
+ /* Chuyên đề */
+ 'thanks-having':{"cue": "Chào nhà tuyển dụng và cảm ơn họ đã mời bạn đến.", "en": "Thank you for *hav*ing me.", "vi": "Cảm ơn anh/chị đã mời tôi đến.", "bad": "Thank you for invite me.", "tip": "Sau “for” là động từ thêm -ing: “for having me”, “for inviting me”.", "w": ["invite", "/ɪnˈvaɪt/", "mời"]},
+ 'years-exp':{"cue": "Nói bạn có 3 năm kinh nghiệm bán hàng.", "en": "I have three *years* of ex*per*ience in *sales*.", "vi": "Tôi có 3 năm kinh nghiệm bán hàng.", "bad": "I have experience three years.", "tip": "Số năm đứng trước: “three years of experience in” + lĩnh vực. Nhớ âm “z” trong “years”.", "w": ["experience", "/ɪkˈspɪriəns/", "kinh nghiệm"]},
+ 'current-job':{"cue": "Kể việc đang làm: bạn phụ trách đơn hàng online.", "en": "In my *cur*rent job, I take *care* of online *or*ders.", "vi": "Ở công việc hiện tại, tôi phụ trách đơn hàng online.", "bad": "My job now is take care online orders.", "tip": "Cụm đủ là “take care of”. Nói “my current job” thay cho “my job now”.", "w": ["current", "/ˈkɝːənt/", "hiện tại"]},
+ 'my-strength':{"cue": "Nói điểm mạnh: giải quyết vấn đề nhanh.", "en": "I'm *good* at *solv*ing problems *quick*ly.", "vi": "Tôi giải quyết vấn đề nhanh.", "bad": "My strong point is solve problem.", "tip": "“Good at” + động từ thêm -ing. Nên chuẩn bị sẵn một ví dụ để chứng minh.", "w": ["solve", "/sɑːlv/", "giải quyết"]},
+ 'why-company':{"cue": "Nói lý do ứng tuyển: bạn muốn phát triển và nơi này học được nhiều.", "en": "I want to *grow*, and this is a great place to *learn*.", "vi": "Tôi muốn phát triển, và đây là nơi rất tốt để học hỏi.", "bad": "I want develop myself.", "tip": "Cần “to” sau “want”. “Grow” nghe tự nhiên hơn “develop myself”.", "w": ["grow", "/ɡroʊ/", "lớn lên, phát triển"]},
+ 'my-weakness':{"cue": "Nói điểm yếu: trước đây bạn hay run khi họp, nhưng đang tiến bộ.", "en": "I used to get *ner*vous in *meet*ings, but I'm getting *bet*ter.", "vi": "Trước đây tôi hay run khi họp, nhưng tôi đang tiến bộ.", "bad": "I don't have weakness.", "tip": "Chọn một điểm yếu thật nhưng nhỏ, rồi nói bạn đang cải thiện.", "w": ["nervous", "/ˈnɝːvəs/", "hồi hộp, lo"]},
+ 'angry-customer':{"cue": "Kể một lần khách giận và bạn đã lắng nghe trước.", "en": "Once, a *cus*tomer was *an*gry, so I *lis*tened first.", "vi": "Có lần một khách hàng nổi giận, nên tôi lắng nghe trước.", "bad": "One time, customer angry and I listen.", "tip": "Kể chuyện cũ thì dùng quá khứ: “was angry”, “listened”.", "w": ["customer", "/ˈkʌstəmɚ/", "khách hàng"]},
+ 'why-leaving':{"cue": "Được hỏi vì sao nghỉ chỗ cũ. Trả lời tích cực: bạn tìm thử thách mới.", "en": "I'm *look*ing for a new *chal*lenge.", "vi": "Tôi đang tìm một thử thách mới.", "bad": "Because my boss is bad.", "tip": "Câu sai ở trên đúng ngữ pháp, nhưng chê chỗ cũ dễ làm bạn mất điểm.", "w": ["challenge", "/ˈtʃælɪndʒ/", "thử thách"]},
+ 'my-salary':{"cue": "Nói mức lương mong muốn: khoảng 15 triệu đồng một tháng.", "en": "I'm *hop*ing for around fif*teen* million dong a *month*.", "vi": "Tôi mong mức khoảng 15 triệu đồng một tháng.", "bad": "I want salary fifteen millions.", "tip": "Sau con số, “million” không thêm -s. “I’m hoping for” mềm hơn “I want”.", "w": ["salary", "/ˈsæləri/", "lương"]},
+ 'next-steps':{"cue": "Cuối buổi, hỏi các bước tiếp theo là gì.", "en": "What are the *next* *steps*?", "vi": "Các bước tiếp theo là gì ạ?", "bad": "When you call me?", "tip": "Hỏi về bước tiếp theo vừa lịch sự, vừa cho thấy bạn quan tâm.", "w": ["step", "/step/", "bước"]},
+ 'hear-me':{"cue": "Vừa vào họp, hỏi mọi người có nghe rõ bạn không.", "en": "Can *every*one *hear* me OK?", "vi": "Mọi người nghe tôi rõ không?", "bad": "Everyone hear me?", "tip": "Cần “can” ở đầu câu. “Hear” là nghe thấy, “listen” là chú ý lắng nghe.", "w": ["hear", "/hɪr/", "nghe thấy"]},
+ 'on-mute':{"cue": "Nam nói mà không ra tiếng. Báo là Nam đang tắt mic.", "en": "I think you're on *mute*.", "vi": "Hình như bạn đang tắt mic.", "bad": "You forget open micro.", "tip": "Tiếng Anh không nói “open micro”. Dùng “you’re on mute” hoặc “turn on your mic”.", "w": ["mute", "/mjuːt/", "tắt tiếng"]},
+ 'quick-update':{"cue": "Xin cập nhật nhanh về trang web.", "en": "I have a *quick* *up*date on the *web*site.", "vi": "Tôi có cập nhật nhanh về trang web.", "bad": "I want update the website.", "tip": "“Update the website” là sửa trang web. Báo tình hình thì nói “an update on”.", "w": ["quick", "/kwɪk/", "nhanh"]},
+ 'breaking-up':{"cue": "Tiếng người kia bị ngắt quãng. Nhờ nói lại.", "en": "You're breaking *up*. Could you say that a*gain*?", "vi": "Tiếng bị ngắt quãng. Bạn nói lại được không?", "bad": "Your voice is broken.", "tip": "“Breaking up” dùng khi đường truyền chập chờn.", "w": ["break up", "/breɪk ʌp/", "(tiếng) bị ngắt quãng"]},
+ 'jump-in':{"cue": "Xin phép chen vào để nói.", "en": "Sorry, can I jump *in* here?", "vi": "Xin lỗi, tôi xen vào một chút được không?", "tip": "“Jump in” là xen vào cuộc nói chuyện. Câu này lịch sự hơn là cứ thế ngắt lời.", "w": ["jump in", "/dʒʌmp ɪn/", "xen vào"]},
+ 'agree-with':{"cue": "Nói bạn đồng ý với Nam về việc này.", "en": "I a*gree* with *Nam* on this.", "vi": "Tôi đồng ý với Nam về việc này.", "bad": "I agree Nam.", "tip": "Đồng ý với ai: “agree with” + người.", "w": ["agree with", "/əˈɡriː wɪð/", "đồng ý với"]},
+ 'take-care':{"cue": "Nhận làm việc vừa được nhắc đến.", "en": "I can take *care* of that.", "vi": "Tôi lo việc đó được.", "tip": "“Take care of” + việc là nhận lo việc đó. Rất gọn khi nhận việc.", "w": ["take care of", "/teɪk ker əv/", "lo, phụ trách"]},
+ 'in-charge':{"cue": "Hỏi ai phụ trách phần thiết kế.", "en": "Who's in *charge* of the de*sign*?", "vi": "Ai phụ trách phần thiết kế?", "bad": "Who charge the design?", "tip": "Cụm đủ là “be in charge of”. Riêng “charge” còn nghĩa là tính tiền, sạc pin.", "w": ["charge", "/tʃɑːrdʒ/", "trách nhiệm; tính phí; sạc"]},
+ 'few-days':{"cue": "Nói nhóm cần thêm vài ngày để làm xong.", "en": "We need a few more *days* to *fin*ish.", "vi": "Chúng tôi cần thêm vài ngày để làm xong.", "bad": "We need more few days.", "tip": "Thứ tự là “a few more” + danh từ số nhiều.", "w": ["a few", "/ə fjuː/", "một vài"]},
+ 'send-notes':{"cue": "Hứa gửi ghi chú cho mọi người sau cuộc họp.", "en": "I'll send everyone the *notes* after the *meet*ing.", "vi": "Tôi sẽ gửi ghi chú cho mọi người sau cuộc họp.", "bad": "I'll send for everyone the notes.", "tip": "“Send” + người + thứ cần gửi, không có “for”.", "w": ["notes", "/noʊts/", "ghi chú"]},
+ 'thanks-coming':{"cue": "Cảm ơn mọi người đã đến hôm nay.", "en": "*Thank* you all for *com*ing to*day*.", "vi": "Cảm ơn mọi người đã đến hôm nay.", "bad": "Thank you everyone come today.", "tip": "“Thank you for” + động từ thêm -ing.", "w": ["all", "/ɔːl/", "tất cả"]},
+ 'three-parts':{"cue": "Cho biết bài nói của bạn có ba phần.", "en": "My talk has *three* *parts*.", "vi": "Bài nói của tôi có ba phần.", "bad": "My talk have three part.", "tip": "“Talk” là số ít nên dùng “has”, và “parts” cần -s.", "w": ["talk", "/tɔːk/", "bài nói chuyện"]},
+ 'ask-anytime':{"cue": "Mời mọi người cứ hỏi bất cứ lúc nào.", "en": "Feel *free* to ask *ques*tions at any *time*.", "vi": "Mọi người cứ hỏi bất cứ lúc nào.", "bad": "You can free ask question.", "tip": "“Feel free to” + động từ là cứ tự nhiên làm gì.", "w": ["feel free", "/fiːl friː/", "cứ tự nhiên"]},
+ 'start-question':{"cue": "Mở đầu bằng một câu hỏi.", "en": "Let me *start* with a *ques*tion.", "vi": "Tôi xin bắt đầu bằng một câu hỏi.", "bad": "Let me to start with a question.", "tip": "Sau “let me” là động từ nguyên mẫu, không có “to”.", "w": ["start", "/stɑːrt/", "bắt đầu"]},
+ 'raise-hand':{"cue": "Nhờ người nghe giơ tay nếu họ mua hàng trên mạng.", "en": "Raise your *hand* if you *shop* on*line*.", "vi": "Ai mua hàng trên mạng thì giơ tay nhé.", "bad": "Who shop online, hand up.", "tip": "Cho người nghe làm một việc nhỏ ngay đầu bài giúp họ chú ý hơn.", "w": ["raise", "/reɪz/", "giơ lên, nâng lên"]},
+ 'chart-shows':{"cue": "Giới thiệu biểu đồ doanh số năm nay.", "en": "This *chart* shows our *sales* this *year*.", "vi": "Biểu đồ này cho thấy doanh số năm nay.", "bad": "This chart show our sale.", "tip": "“Chart” số ít nên “shows” có -s. Doanh số luôn là “sales”.", "w": ["chart", "/tʃɑːrt/", "biểu đồ"]},
+ 'went-up':{"cue": "Nói doanh số đã tăng 20%.", "en": "Sales went *up* by *twen*ty per*cent*.", "vi": "Doanh số đã tăng 20%.", "bad": "Sales up twenty percents.", "tip": "“Went up by” + con số. “Percent” không thêm -s.", "w": ["percent", "/pɚˈsent/", "phần trăm"]},
+ 'main-reason':{"cue": "Giải thích lý do chính là ứng dụng mới.", "en": "The main *rea*son is our new *app*.", "vi": "Lý do chính là ứng dụng mới của chúng tôi.", "bad": "The main reason because our new app.", "tip": "Đã có “reason” thì dùng “is”, không dùng “because”.", "w": ["reason", "/ˈriːzən/", "lý do"]},
+ 'sum-up':{"cue": "Tóm lại: công ty đang phát triển nhưng cần thêm người.", "en": "To sum *up*, we're *grow*ing, but we need more *staff*.", "vi": "Tóm lại, chúng tôi đang phát triển nhưng cần thêm nhân viên.", "bad": "In conclude, we grow but need more staffs.", "tip": "Dùng “To sum up” hoặc “In conclusion”. “Staff” không thêm -s.", "w": ["staff", "/stæf/", "nhân viên (cả nhóm)"]},
+ 'send-later':{"cue": "Bị hỏi một con số bạn không nhớ. Hứa sẽ gửi sau.", "en": "I don't have that number *with* me, but I'll *send* it to you.", "vi": "Tôi không có con số đó ở đây, nhưng tôi sẽ gửi cho bạn.", "bad": "I don't know.", "tip": "“I don’t know” không sai, nhưng nghe cụt. Hứa gửi sau thì chuyên nghiệp hơn.", "w": ["number", "/ˈnʌmbɚ/", "con số"]}
+};
+/* Chuyên đề không khóa theo cấp và không tính vào mốc 80%. */
+const PK=[
+ {id:'phong-van',name:'Phỏng vấn xin việc',tab:'Phỏng vấn'},
+ {id:'hop-hanh',name:'Họp hành',tab:'Họp'},
+ {id:'trinh-bay',name:'Thuyết trình công việc',tab:'Thuyết trình'}
+];
+const LV=[
+ {n:1,cefr:'A1',name:'Câu ngắn dùng ngay'},
+ {n:2,cefr:'A2',name:'Nói rõ việc của mình'},
+ {n:3,cefr:'B1',name:'Trao đổi ý kiến'}
+];
+/* talk: [lời người kia, bản dịch] hoặc mã câu của người học. key: 3 câu dùng ở bước nói theo. */
+const S = [
+ {id:'hoi-lai',lv:1,group:'Dùng chung',name:'Hỏi lại khi chưa nghe rõ',place:'Ở quầy lễ tân khách sạn',who:'Lễ tân',
+  ids:['catch-that','say-again','more-slowly','fifteen-fifty','what-mean','spell-that','got-it'],key:['catch-that','fifteen-fifty','what-mean'],
+  talk:[['Good morning! Breakfast starts at six fifteen, and check-out is at noon.','Chào buổi sáng! Bữa sáng bắt đầu lúc 6:15, và trả phòng lúc 12 giờ trưa.'],'catch-that',['Breakfast starts at six fifteen.','Bữa sáng bắt đầu lúc 6:15.'],'fifteen-fifty',['Six fifteen. One five. And check-out is at noon.','6:15. Một, năm. Và check-out lúc 12 giờ trưa.'],'what-mean',['It means you leave the hotel. Please leave before twelve.','Nghĩa là bạn rời khách sạn. Vui lòng rời trước 12 giờ.'],'got-it']},
+ {id:'hoi-bai',lv:1,group:'Đi học',name:'Hỏi bài giáo viên',place:'Cuối giờ, trong lớp tiếng Anh',who:'Giáo viên',
+  ids:['ask-question','dont-understand','explain-more','an-example','answer-correct','when-due','makes-sense'],key:['ask-question','dont-understand','an-example'],
+  talk:['ask-question',['Of course. What is it?','Được chứ. Em hỏi gì?'],'dont-understand',['This part? We use “did” to ask about the past.','Phần này à? Ta dùng “did” để hỏi về quá khứ.'],'an-example',['Sure. “Did you eat lunch?”','Được. “Did you eat lunch?” (Bạn ăn trưa chưa?)'],'makes-sense',['Great. Please do exercise two at home.','Tốt lắm. Về nhà em làm bài 2 nhé.'],'when-due',['On Friday.','Thứ Sáu.']]},
+ {id:'bao-tre',lv:2,group:'Đi làm',name:'Báo trễ việc với sếp',place:'Tại bàn làm việc, chiều thứ Tư',who:'Sếp',
+  ids:['have-minute','running-behind','taking-longer','waiting-for','send-by','first-part','keep-updated'],key:['running-behind','waiting-for','send-by'],
+  talk:['have-minute',["Sure. What's up?",'Có. Có chuyện gì vậy?'],'running-behind',['Oh. What happened?','Ồ. Có chuyện gì thế?'],'waiting-for',['I see. When can you finish it?','Tôi hiểu. Khi nào bạn làm xong?'],'send-by',['Friday morning is fine.','Sáng thứ Sáu là được.'],'keep-updated',['Thanks for telling me early.','Cảm ơn bạn đã báo sớm.']]},
+ {id:'ngay-dau',lv:1,group:'Đi làm',name:'Ngày đầu đi làm',place:'Ở văn phòng, buổi sáng',who:'Đồng nghiệp',
+  ids:['im-new','nice-meet','work-in','where-room','see-lunch'],key:['im-new','work-in','where-room'],
+  talk:[['Good morning! Can I help you?','Chào buổi sáng! Tôi giúp gì được bạn?'],'im-new',["Hi, Linh! I'm Tom.",'Chào Linh! Mình là Tom.'],'nice-meet',['Nice to meet you too. What do you do here?','Mình cũng vậy. Bạn làm gì ở đây?'],'work-in',['Great! We have a meeting at ten.','Hay quá! 10 giờ mình có cuộc họp.'],'where-room',["It's next to the elevator. After that, we all have lunch together.",'Ngay cạnh thang máy. Sau đó cả nhóm ăn trưa cùng nhau.'],'see-lunch']},
+ {id:'hen-gio',lv:2,group:'Dùng chung',name:'Hẹn giờ gặp',place:'Nhắn hẹn cà phê cuối tuần',who:'Bạn của bạn',
+  ids:['are-free','cant-make','how-about','where-meet','see-then'],key:['are-free','cant-make','where-meet'],
+  talk:['are-free',['Yes, I am. Do you want to get coffee at noon?','Có. Bạn muốn đi cà phê lúc 12 giờ trưa không?'],'cant-make',['No problem. What time is good for you?','Không sao. Mấy giờ thì tiện cho bạn?'],'how-about',['Three is perfect.','3 giờ là đẹp.'],'where-meet',['At the café near the park.','Ở quán cà phê gần công viên.'],'see-then']},
+ {id:'lam-nhom',lv:2,group:'Đi học',name:'Làm bài nhóm',place:'Trong thư viện trường',who:'Bạn cùng nhóm',
+  ids:['which-part','make-slides','good-at','lets-finish','check-part'],key:['which-part','good-at','lets-finish'],
+  talk:[['OK, our topic is food in Vietnam.','Rồi, chủ đề của mình là ẩm thực Việt Nam.'],'which-part',['I can write the text. And you?','Mình viết nội dung được. Còn bạn?'],'make-slides',['Great. Can you draw a picture too?','Tuyệt. Bạn vẽ thêm một bức tranh được không?'],'good-at',["That's OK. We can use a photo.",'Không sao. Mình dùng ảnh cũng được.'],'lets-finish',['Thursday works for me.','Thứ Năm thì mình ổn.'],'check-part',['Sure. Send it to me.','Được chứ. Gửi mình nhé.']]},
+ {id:'hop',lv:3,group:'Đi làm',name:'Nêu ý kiến trong cuộc họp',place:'Họp nhóm về ứng dụng mới',who:'Trưởng nhóm',
+  ids:['see-point','main-concern','walk-through','what-if','so-agree'],key:['see-point','main-concern','what-if'],
+  talk:[['I think we should launch the new app in all our stores next month.','Tôi nghĩ tháng sau nên ra mắt ứng dụng mới ở tất cả cửa hàng.'],'see-point',['Really? What worries you?','Vậy à? Bạn lo điều gì?'],'main-concern',['I have the numbers here.','Tôi có số liệu đây.'],'walk-through',["Sure. It's about ten thousand dollars for all twenty stores.",'Được. Khoảng 10.000 đô cho cả 20 cửa hàng.'],'what-if',["That's a good idea. We can try it in two stores.",'Ý hay đấy. Mình thử ở hai cửa hàng.'],'so-agree',["Right. Let's do it.",'Đúng vậy. Làm thôi.']]},
+ {id:'thuyet-trinh',lv:3,group:'Đi học',name:'Thuyết trình trước lớp',place:'Bài nói về rác thải nhựa',who:'Bạn trong lớp',
+  ids:['talk-about','going-up','move-on','any-questions','let-me-think'],key:['talk-about','going-up','any-questions'],
+  talk:[["We're ready. You can start.",'Cả lớp sẵn sàng rồi. Bạn bắt đầu đi.'],'talk-about',['Is it a big problem here?','Đó có phải vấn đề lớn ở đây không?'],'going-up',["Wow, that's a lot.",'Ồ, nhiều thật.'],'move-on',["OK, we're listening.",'Ừ, tụi mình đang nghe.'],'any-questions',['Yes. What can students do about it?','Có. Học sinh có thể làm gì?'],'let-me-think']},
+ {id:'hieu-lam',lv:3,group:'Dùng chung',name:'Gỡ một hiểu lầm',place:'Nói chuyện với bạn thân',who:'Bạn thân',
+  ids:['misunderstanding','didnt-mean','what-meant','should-called','make-up'],key:['misunderstanding','what-meant','should-called'],
+  talk:[["Your message said, “Don't come.” Are you angry with me?",'Tin nhắn của bạn ghi “Đừng đến”. Bạn giận mình à?'],'misunderstanding',['Really? It sounded quite cold.','Thật à? Nghe khá lạnh lùng.'],'didnt-mean',['So what did you want to say?','Vậy bạn muốn nói gì?'],'what-meant',['Oh, because of the rain. I see now.','À, vì trời mưa. Giờ mình hiểu rồi.'],'should-called',["It's OK. I feel better now.",'Không sao. Mình thấy đỡ hơn rồi.'],'make-up',['Buy me a coffee!','Mời mình ly cà phê đi!']]},
+ {"id": "pv-gioi-thieu", "pk": "phong-van", "name": "Giới thiệu bản thân", "place": "Đầu buổi phỏng vấn", "who": "Nhà tuyển dụng", "ids": ["thanks-having", "years-exp", "current-job", "my-strength", "why-company"], "key": ["years-exp", "current-job", "my-strength"], "talk": [["Good morning, Linh. Please have a seat.", "Chào buổi sáng, Linh. Mời bạn ngồi."], "thanks-having", ["Tell me about your experience.", "Hãy kể về kinh nghiệm của bạn."], "years-exp", ["What do you do now?", "Hiện giờ bạn làm gì?"], "current-job", ["What are your strengths?", "Điểm mạnh của bạn là gì?"], "my-strength", ["Why do you want to work here?", "Vì sao bạn muốn làm ở đây?"], "why-company", ["Thank you. That's very clear.", "Cảm ơn bạn. Rất rõ ràng."]]},
+ {"id": "pv-cau-kho", "pk": "phong-van", "name": "Trả lời câu hỏi khó", "place": "Nửa sau buổi phỏng vấn", "who": "Nhà tuyển dụng", "ids": ["my-weakness", "angry-customer", "why-leaving", "my-salary", "next-steps"], "key": ["my-weakness", "angry-customer", "why-leaving"], "talk": [["What is your biggest weakness?", "Điểm yếu lớn nhất của bạn là gì?"], "my-weakness", ["Can you tell me about a difficult situation at work?", "Bạn kể về một tình huống khó ở chỗ làm được không?"], "angry-customer", ["Good answer. Why are you leaving your job?", "Trả lời tốt. Vì sao bạn nghỉ việc hiện tại?"], "why-leaving", ["I see. What salary are you expecting?", "Tôi hiểu. Bạn mong mức lương bao nhiêu?"], "my-salary", ["OK. Do you have any questions for us?", "Được. Bạn có câu hỏi nào cho chúng tôi không?"], "next-steps", ["We'll email you by Friday.", "Chúng tôi sẽ gửi email cho bạn chậm nhất thứ Sáu."]]},
+ {"id": "hop-online", "pk": "hop-hanh", "name": "Họp trực tuyến", "place": "Cuộc họp đầu tuần qua mạng", "who": "Người chủ trì", "ids": ["hear-me", "on-mute", "quick-update", "breaking-up", "jump-in"], "key": ["hear-me", "quick-update", "jump-in"], "talk": ["hear-me", ["Yes, loud and clear. Nam, are you there? We can't hear you.", "Có, rất rõ. Nam, bạn có đó không? Mọi người không nghe thấy bạn."], "on-mute", ["Thanks, he's back. Who wants to start?", "Cảm ơn, Nam vào lại rồi. Ai muốn bắt đầu?"], "quick-update", ["Great. When will the new page…", "Tốt quá. Khi nào thì trang mới…"], "breaking-up", ["Sorry. When will the new page be ready? Nam thinks next month.", "Xin lỗi. Khi nào trang mới xong? Nam nghĩ là tháng sau."], "jump-in", ["Sure, go ahead.", "Được, bạn nói đi."]]},
+ {"id": "hop-chot", "pk": "hop-hanh", "name": "Phân việc và chốt cuộc họp", "place": "Mười phút cuối cuộc họp", "who": "Người chủ trì", "ids": ["agree-with", "take-care", "in-charge", "few-days", "send-notes"], "key": ["take-care", "in-charge", "send-notes"], "talk": [["Nam wants to change the home page first. What do you think?", "Nam muốn đổi trang chủ trước. Bạn nghĩ sao?"], "agree-with", ["OK. Who can write the new text?", "Được. Ai viết nội dung mới được?"], "take-care", ["Perfect. Anything else?", "Tuyệt. Còn gì nữa không?"], "in-charge", ["Mai is. Can we launch it this Friday?", "Mai phụ trách. Thứ Sáu này ra mắt được không?"], "few-days", ["No problem. Let's say next Wednesday.", "Không sao. Vậy thứ Tư tuần sau nhé."], "send-notes", ["Great. Thanks, everyone.", "Tốt lắm. Cảm ơn mọi người."]]},
+ {"id": "tt-mo-bai", "pk": "trinh-bay", "name": "Mở bài", "place": "Trước một nhóm khách hàng", "who": "Người nghe", "ids": ["thanks-coming", "three-parts", "ask-anytime", "start-question", "raise-hand"], "key": ["three-parts", "ask-anytime", "start-question"], "talk": [["Everyone is here. Please go ahead.", "Mọi người đến đủ rồi. Mời bạn bắt đầu."], "thanks-coming", ["Happy to be here. What will you talk about today?", "Rất vui được đến. Hôm nay bạn nói về gì?"], "three-parts", ["Sounds good. Can we ask questions during the talk?", "Hay đấy. Chúng tôi hỏi trong lúc bạn nói được không?"], "ask-anytime", ["Great, thank you.", "Tuyệt, cảm ơn bạn."], "start-question", ["OK, we're ready.", "Vâng, chúng tôi sẵn sàng."], "raise-hand", ["Wow, almost everyone!", "Ồ, gần như tất cả!"]]},
+ {"id": "tt-ket-bai", "pk": "trinh-bay", "name": "Nói số liệu và kết bài", "place": "Phần cuối bài thuyết trình", "who": "Người nghe", "ids": ["chart-shows", "went-up", "main-reason", "sum-up", "send-later"], "key": ["chart-shows", "went-up", "sum-up"], "talk": [["What are we looking at here?", "Đây là gì vậy?"], "chart-shows", ["Is that good or bad?", "Như vậy là tốt hay xấu?"], "went-up", ["Impressive! Why?", "Ấn tượng thật! Vì sao vậy?"], "main-reason", ["So where is the company now?", "Vậy công ty đang ở đâu rồi?"], "sum-up", ["How much did you spend on the app?", "Bạn đã chi bao nhiêu cho ứng dụng?"], "send-later", ["That's fine. Thank you for the talk.", "Không sao. Cảm ơn bài nói của bạn."]]}
+];
+const STEPS=['Nghe','Học câu','Nói theo','Đóng vai','Xong'];
+
+/* ---------- Lưu trên máy ---------- */
+const KEY='noi.banmau', DAY=864e5;
+const blank=()=>({v:1,cards:{},done:{},words:[],off:0,run:null,pass:{},got:{},log:{},lv:1,open:1,pk:'phong-van'});
+let D=blank();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1){D={...blank(),...o,pass:o.pass||{}};if(!o.pass)for(const i in D.cards)D.pass[i]=2,D.got[i]=1}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+/* pass[mã câu]: 1 đang học, 2 đã qua, 3 nhớ chắc (đã nhớ lại ở một buổi ôn sau) */
+const GOAL=5, UNLOCK=.8, ok=i=>(D.pass[i]||0)>1;
+const lvIds=n=>S.filter(s=>s.lv===n).flatMap(s=>s.ids), need=n=>Math.ceil(lvIds(n).length*UNLOCK), got=a=>a.filter(ok).length;
+const now=()=>new Date(Date.now()+D.off*DAY);
+
+/* ---------- Lịch ôn (FSRS) ---------- */
+const F=window.FSRS, algo=F&&F.fsrs({enable_short_term:false,enable_fuzz:false,maximum_interval:365});
+const G={again:1,good:3,easy:4};
+function next(id,g){
+  const c=D.cards[id], t=now();
+  if(algo){
+    const card=c?{...c,due:new Date(c.due),last_review:c.last_review?new Date(c.last_review):undefined}:F.createEmptyCard(t);
+    return algo.next(card,t,G[g]).card;
+  }
+  const d=g==='again'?1:Math.min(365,Math.max(g==='easy'?7:3,((c&&c.scheduled_days)||0)*(g==='easy'?3:2)));
+  return{due:new Date(+t+d*DAY),scheduled_days:d,last_review:t};
+}
+const inDays=due=>{const a=new Date(due),b=now();a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.round((a-b)/DAY)};
+const say2=n=>n<=0?'hôm nay':n===1?'ngày mai':n+' ngày nữa';
+const dayKey=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
+function count(id){const k=dayKey(now()),l=D.log[k]=D.log[k]||{n:0,r:0};if(D.got[id])l.r++;else{D.got[id]=1;l.n++}}
+function streak(){const d=now();let n=0;if(!D.log[dayKey(d)])d.setDate(d.getDate()-1);while(D.log[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+/* Cấp đã mở thì không khóa lại, kể cả khi sau này quên vài câu. */
+function unlock(){while(D.open<LV.length&&got(lvIds(D.open))>=need(D.open)){D.open++;ui.up=D.open}}
+const dueIds=()=>Object.keys(D.cards).filter(id=>P[id]&&inDays(D.cards[id].due)<=0);
+
+/* ---------- Giọng đọc: giọng Claude nếu có, không thì giọng trình duyệt ---------- */
+let tts=null, token=0, player=null;
+if(window.claude&&claude.use)claude.use('tts').then(t=>{tts=t}).catch(()=>{});
+const synth=window.speechSynthesis; if(synth)synth.getVoices();
+const plain=s=>s.replace(/\*/g,'');
+function hush(){token++;try{if(tts)tts.stop()}catch(e){}if(synth&&(synth.speaking||synth.pending))synth.cancel();if(player){player.pause();player=null}}
+function browserSay(text,slow,me){return new Promise((ok,no)=>{
+  if(!synth)return no(Error('none'));
+  const u=new SpeechSynthesisUtterance(text),v=synth.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));
+  u.lang='en-US';u.rate=slow?.65:.95;if(v.length)u.voice=v[me?0:Math.min(1,v.length-1)];
+  const stop=setTimeout(ok,2500+text.length*(slow?170:110));
+  u.onend=()=>{clearTimeout(stop);ok()};u.onerror=()=>{clearTimeout(stop);no(Error('voice'))};
+  synth.speak(u);synth.resume();
+})}
+async function voice(text,{slow=false,me=true}={}){
+  text=plain(text);
+  if(tts){try{return await tts.speak(text,{language:'en',rate:slow?.7:1,voice:me?'airy':'rounded'})}catch(e){if(e&&e.code==='viewer_stopped')throw e}}
+  return browserSay(text,slow,me);
+}
+async function speak(text,o){hush();const t=token;try{await voice(text,o)}catch(e){if(t===token)tell('Máy này chưa phát được giọng đọc. Thử mở bằng Chrome hoặc Safari.')}return t===token}
+
+/* ---------- Màn hình ---------- */
+const app=document.getElementById('app'), live=document.getElementById('live');
+let ui={vi:false,hide:false,msg:'',rec:null,clips:{},play:false};
+function tell(m){ui.msg=m;live.textContent=m;draw()}
+const mark=s=>s.replace(/\*(.+?)\*/g,'<u>$1</u>');
+const R=()=>D.run, sit=()=>S.find(s=>s.id===R().sid);
+const msg=()=>ui.msg?`<p class="note">${ui.msg}</p>`:'';
+
+function tile(s,locked){const n=got(s.ids);return `<li><button data-a="info" data-v="${s.id}" ${locked?'disabled':''}>${s.group?`<span class="small mute">${s.group}</span>`:''}<h3>${s.name}</h3><span class="small mute" style="font-weight:400">${s.place}</span><span class="small">${n===s.ids.length&&D.done[s.id]?'✓ Đã xong bài':`Đã qua ${n}/${s.ids.length} câu`}</span><span class="bar"><i style="width:${n/s.ids.length*100}%"></i></span></button></li>`}
+function home(){
+  const due=dueIds().length, here=S.filter(s=>s.lv===D.lv), left=s=>s.ids.some(i=>!ok(i))||!D.done[s.id];
+  const nx=here.find(left)||S.filter(s=>s.lv<=D.open).find(left)||here[0], fresh=!nx.ids.some(ok);
+  const all=Object.keys(P), firm=all.filter(i=>D.pass[i]===3).length, passed=got(all)-firm, learning=all.filter(i=>D.pass[i]===1).length;
+  const today=(D.log[dayKey(now())]||{n:0}).n, st=streak(), locked=D.lv>D.open, L=LV[D.lv-1], miss=locked?need(D.lv-1)-got(lvIds(D.lv-1)):0;
+  return `<header class="hero"><div>
+  <div class="stack"><h1>Học nói theo tình huống</h1>
+  <p>Câu tiếng Anh ngắn, dùng được ngay ở trường và chỗ làm. Mỗi bài chừng 5&nbsp;phút.</p>
+  <button class="me wide" data-a="${due?'review':'open'}" data-v="${nx.id}">${due?`Ôn ${due} câu đến hạn`:`${left(nx)?(fresh?'Bắt đầu':'Học tiếp'):'Xem lại'}: ${nx.name}`}</button></div>
+  <div class="scene"><div class="talk"><p class="bub a">Breakfast starts at six fifteen.</p><p class="bub b">Did you say six fifteen or six fifty?</p></div>
+  <svg viewBox="0 0 480 190" aria-hidden="true">
+  <path d="M0 190V150h480v40z" fill="#1a3bb0"/>
+  <path d="M34 190c0-52 28-74 68-74s68 22 68 74z" fill="#fff"/><path d="M118 118c30 8 52 30 52 72h-34c4-30-4-54-18-72z" fill="#cfd9ff"/>
+  <path d="M88 96h28v26c0 9-28 9-28 0z" fill="#d99a72"/><ellipse cx="102" cy="76" rx="29" ry="33" fill="#efb48c"/>
+  <path d="M70 78c-6-40 14-52 36-50 24 2 32 22 26 50-4-16-12-24-26-26-14 4-30 6-36 26z" fill="#141a3c"/><circle cx="113" cy="78" r="3" fill="#141a3c"/><path d="M108 92c5 4 10 3 13-1" stroke="#141a3c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M96 122l8 12 10-12 -4 40h-10z" fill="#2450e6"/>
+  <path d="M308 190c0-54 28-76 70-76s70 22 70 76z" fill="#ffc4d6"/><path d="M394 116c34 8 54 32 54 74h-36c4-32-4-56-18-74z" fill="#f29ab6"/>
+  <path d="M334 70c0-34 20-50 46-48 30 0 44 24 42 62 0 22 8 36 0 46h-78c-12-16-10-36-10-60z" fill="#141a3c"/>
+  <path d="M364 94h28v28c0 9-28 9-28 0z" fill="#d99a72"/><ellipse cx="376" cy="76" rx="28" ry="32" fill="#f3bd97"/><path d="M348 72c4-26 20-34 36-32 14 2 20 14 20 30-20 2-36-6-42-14-2 8-8 14-14 16z" fill="#141a3c"/>
+  <circle cx="363" cy="78" r="3" fill="#141a3c"/><ellipse cx="362" cy="94" rx="5" ry="6" fill="#8d2347"/>
+  <path d="M206 166h66v-6c0-18-14-30-33-30s-33 12-33 30z" fill="#ffc4d6"/><path d="M198 166h82v8h-82z" fill="#fff"/><circle cx="239" cy="126" r="5" fill="#fff"/></svg></div></div></header>
+  <div class="wrap"><section><h2>Tiến độ của bạn</h2>
+  <div class="mix" aria-hidden="true"><i class="m3" style="width:${firm/all.length*100}%"></i><i class="m2" style="width:${passed/all.length*100}%"></i><i class="m1" style="width:${learning/all.length*100}%"></i></div>
+  <dl class="nums"><div><dt><i class="m3"></i>Nhớ chắc</dt><dd>${firm}</dd></div><div><dt><i class="m2"></i>Đã qua</dt><dd>${passed}</dd></div><div><dt><i class="m1"></i>Đang học</dt><dd>${learning}</dd></div><div><dt><i></i>Chưa học</dt><dd>${all.length-firm-passed-learning}</dd></div></dl>
+  <p>Hôm nay <strong>${today}/${GOAL}</strong> câu mới${today>=GOAL?', đủ mục tiêu rồi':''}. Chuỗi học <strong>${st}</strong> ngày.</p></section>
+  <section><h2>Cấp độ</h2><div class="lvs">${LV.map(l=>{const x=lvIds(l.n),g=got(x),k=l.n>D.open;return `<button data-a="lv" data-v="${l.n}" aria-pressed="${l.n===D.lv}"><span>Cấp ${l.n}</span><small>${l.cefr} · ${k?'Khóa':`${g}/${x.length}`}</small><span class="bar"><i style="width:${g/x.length*100}%"></i></span></button>`}).join('')}</div>
+  <p class="lvname"><strong>${L.name}</strong> <span class="mute">${locked?`Qua thêm ${miss} câu ở cấp ${D.lv-1} để mở.`:D.lv<LV.length&&D.open===D.lv?`Qua ${need(D.lv)} câu để mở cấp ${D.lv+1}.`:''}</span></p>
+  ${locked?`<button data-a="jump">Tôi đã có nền, vào thẳng cấp ${D.lv}</button>`:''}
+  <ul class="sits">${here.map(s=>tile(s,locked)).join('')}</ul></section>
+  <section><h2>Chuyên đề</h2><p class="mute">Trình độ khoảng B1. Mở sẵn, cần gấp thì học trước.</p><div class="lvs">${PK.map(k=>{const x=S.filter(s=>s.pk===k.id).flatMap(s=>s.ids),g=got(x);return `<button data-a="pk" data-v="${k.id}" aria-pressed="${k.id===D.pk}"><span>${k.tab}</span><small>${g}/${x.length} câu</small><span class="bar"><i style="width:${g/x.length*100}%"></i></span></button>`}).join('')}</div>
+  <ul class="sits two">${S.filter(s=>s.pk===D.pk).map(s=>tile(s)).join('')}</ul></section>
+  ${D.words.length?`<section><h2>Từ đã lưu</h2><div class="words">${D.words.filter(i=>P[i]).map(i=>{const w=P[i].w;return `<button data-a="word" data-v="${i}">${w[0]} <span class="mute">${w[1]} ${w[2]}</span></button>`}).join('')}</div></section>`:''}
+  <section class="demo stack"><p class="small mute">Bản mẫu để duyệt. Nội dung do AI soạn, chưa có người giỏi tiếng Anh soát. Tiến độ chỉ lưu trên máy này${D.off?`. Đang giả lập ${D.off} ngày sau`:''}.</p>
+  <div class="row"><button data-a="tua">Tua sang ngày mai</button><button data-a="reset">${ui.sure?'Bấm lần nữa để xóa':'Xóa tiến độ'}</button></div>${msg()}</section></div>`;
+}
+function info(){
+  const s=sit(), n=got(s.ids), t=s.ids.length, i=s.ids.findIndex(x=>!ok(x));
+  const act=i<0?(D.done[s.id]?'Học lại cả bài':'Tiếp: nói theo và đóng vai'):n?`Học tiếp câu ${i+1}`:'Bắt đầu bài';
+  return `<div class="lesson"><div class="top"><button class="plain" data-a="home">Trang chính</button></div>
+  <div><p class="mute small">${s.pk?`Chuyên đề: ${PK.find(k=>k.id===s.pk).name}`:`Cấp ${s.lv} (${LV[s.lv-1].cefr}), ${s.group.toLowerCase()}`}</p><h1>${s.name}</h1><p class="mute">Đã qua ${n}/${t} câu</p><span class="bar" style="display:block"><i style="width:${n/t*100}%"></i></span></div>
+  <button class="go wide" data-a="open" data-v="${s.id}">${act}</button>
+  <ul class="list">${s.ids.map((id,k)=>{const o=ok(id),x=D.pass[id]||0;return `<li class="${k===i?'cur':''}"><button class="tick" data-a="mark" data-v="${id}" aria-pressed="${o}" aria-label="Câu ${k+1}: ${o?'bỏ dấu đã qua':'đánh dấu đã qua'}">${o?'✓':k+1}</button><div>${o?`<p lang="en"><strong>${plain(P[id].en)}</strong></p><p class="small mute">${P[id].vi}</p>`:`<p>${P[id].cue}</p>`}<p class="small st">${['Chưa học','Đang học','Đã qua','Nhớ chắc'][x]}${D.cards[id]&&x?`, ôn ${say2(inDays(D.cards[id].due))}`:''}</p></div></li>`}).join('')}</ul>
+  <p class="small mute">Câu nào đã biết sẵn, bấm vào số để đánh dấu đã qua. Bấm lại để học lại câu đó.</p>
+  ${n?`<div class="row"><button data-a="go" data-v="0">Nghe hội thoại</button><button data-a="go" data-v="2">Nói theo</button><button data-a="go" data-v="3">Đóng vai</button></div>`:''}${msg()}</div>`;
+}
+function shell(title,sub,body){
+  const r=R(), rev=r.mode==='review', total=rev?r.total:STEPS.length, on=rev?r.total-r.q.length:r.step+1;
+  return `<div class="lesson"><div class="top"><button class="plain" data-a="quit">Thoát</button><div class="steps" role="img" aria-label="${rev?`Còn ${r.q.length} câu`:`Bước ${r.step+1} trên ${STEPS.length}: ${STEPS[r.step]}`}">${Array.from({length:total},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('')}</div></div>
+  <div><h1>${title}</h1><p class="mute">${sub}</p></div>${body}</div>`;
+}
+function listen(){
+  const s=sit();
+  return shell('Nghe hội thoại',`${s.place}. Bạn là bong bóng hồng.`,`
+  <div class="row"><button class="go" data-a="all">${ui.play?'Dừng':'Nghe cả đoạn'}</button><button data-a="hide" aria-pressed="${ui.hide}">${ui.hide?'Hiện chữ':'Ẩn chữ'}</button><button data-a="vi" aria-pressed="${ui.vi}">${ui.vi?'Ẩn bản dịch':'Xem bản dịch'}</button></div>
+  <div class="conv ${ui.hide?'hide':''}">${s.talk.map((l,i)=>{const me=typeof l==='string',t=me?[plain(P[l].en),P[l].vi]:l;return `<button class="bub ${me?'b':'a'} ${ui.line===i?'now':''}" data-a="line" data-v="${i}" ${ui.hide?`aria-label="Nghe câu ${i+1}"`:''}><b>${t[0]}</b>${ui.vi?`<small>${t[1]}</small>`:''}</button>`}).join('')}</div>${msg()}
+  <button class="go wide" data-a="step">${R().q.length?'Học các câu này':'Sang nói theo'}</button>`);
+}
+function cards(){
+  const r=R(), id=r.q[0], p=P[id], again=r.first[id];
+  const head=r.mode==='review'?['Ôn câu đến hạn',`Còn ${r.q.length} câu`]:['Tự nói trước, lật sau',`Câu ${sit().ids.indexOf(id)+1}. Đã qua ${got(sit().ids)}/${sit().ids.length} câu`];
+  const dots=r.mode==='review'?'':`<div class="dots" aria-hidden="true">${sit().ids.map((x,k)=>`<i class="${ok(x)?'ok':''} ${x===id?'cur':''}">${ok(x)?'✓':k+1}</i>`).join('')}</div>`;
+  if(!r.shown)return shell(...head,`${dots}<div class="card front">${again?'<p class="small mute">Gặp lại</p>':''}<p class="cue">${p.cue}</p><p class="mute">Nói thành tiếng một câu tiếng Anh, chưa đúng cũng được.</p></div><button class="go wide" data-a="flip">Lật xem câu mẫu</button>`);
+  const saved=D.words.includes(id), when=g=>again?(g==='again'?'hỏi lại':'xong'):g==='again'?'hỏi lại ngay':say2(inDays(next(id,g).due));
+  return shell(...head,`${dots}<div class="card"><p class="mute">${p.cue}</p><p class="en" lang="en">${mark(p.en)}</p><p>${p.vi}</p>
+  <div class="row"><button data-a="say" data-v="${id}">Nghe</button><button data-a="slow" data-v="${id}">Nghe chậm</button></div>
+  <div class="tip">${p.bad?`<p>Đừng nói: <s lang="en">${p.bad}</s></p>`:''}<p>${p.tip}</p></div>
+  <div class="tip"><p><strong lang="en">${p.w[0]}</strong> <span class="mute">${p.w[1]}</span> ${p.w[2]}</p><div><button data-a="keep" data-v="${id}" aria-pressed="${saved}">${saved?'Đã lưu từ này':'Lưu từ này'}</button></div></div></div>${msg()}
+  <div class="rate stick"><button data-a="rate" data-v="again">Quên<small>${when('again')}</small></button><button class="go" data-a="rate" data-v="good">Nhớ<small>${when('good')}</small></button><button data-a="rate" data-v="easy">Dễ<small>${when('easy')}</small></button></div>`);
+}
+function shadow(){
+  const s=sit(), i=R().i, id=s.key[i], p=P[id], clip=ui.clips[id];
+  return shell('Nghe rồi nói theo',`Câu ${i+1} trên ${s.key.length}. Nhấn mạnh chỗ gạch chân.`,`
+  <div class="card"><p class="en" lang="en">${mark(p.en)}</p><p>${p.vi}</p><div class="row"><button data-a="say" data-v="${id}">Nghe mẫu</button><button data-a="slow" data-v="${id}">Nghe chậm</button></div></div>
+  <button class="me wide ${ui.rec?'rec':''}" data-a="rec" data-v="${id}">${ui.rec?'Đang thu. Bấm để dừng':clip?'Thu lại':'Thu âm giọng bạn'}</button>
+  ${clip&&!ui.rec?`<div class="row"><button data-a="mine" data-v="${id}">Nghe giọng bạn</button><button data-a="both" data-v="${id}">Nghe mẫu rồi đến bạn</button></div>`:''}${msg()}
+  <p class="small mute">Bản thu chỉ nằm trong trang này, mất khi đóng trang và không gửi đi đâu.</p>
+  <button class="go wide" data-a="nextkey">${i<s.key.length-1?'Câu tiếp theo':'Sang đóng vai'}</button>`);
+}
+function role(){
+  const s=sit(), r=R(), i=r.i, past=s.talk.slice(0,i), cur=s.talk[i], me=typeof cur==='string';
+  const b=(l,n)=>typeof l==='string'?`<p class="bub b">${plain(P[l].en)}</p>`:`<button class="bub a" data-a="line" data-v="${n}">${l[0]}${ui.vi?`<small>${l[1]}</small>`:''}</button>`;
+  return shell('Đóng vai',`${s.who} nói, bạn đáp lại thành tiếng.`,`
+  <div class="row"><button data-a="vi" aria-pressed="${ui.vi}">${ui.vi?'Ẩn bản dịch':'Xem bản dịch'}</button></div>
+  <div class="conv">${past.map(b).join('')}${me?(r.shown?`<p class="bub b">${plain(P[cur].en)}</p>`:''):b(cur,i)}</div>${msg()}
+  ${me?`<div class="card"><p class="small mute">Đến lượt bạn</p><p class="cue">${P[cur].cue}</p></div>
+  ${r.shown?`<p class="mute">Bạn nói được câu này không? Khác vài từ mà đủ ý vẫn tính là được.</p><div class="rate" style="grid-template-columns:1fr 1fr"><button data-a="role" data-v="no">Chưa trôi</button><button class="go" data-a="role" data-v="yes">Nói được</button></div>`:`<button class="go wide" data-a="flip">Nói xong, xem câu mẫu</button>`}`
+  :`<button class="go wide" data-a="role" data-v="next">${i<s.talk.length-1?'Tiếp':'Xem kết quả'}</button>`}`);
+}
+function done(){
+  const r=R(), ids=r.mode==='review'?r.all:sit().ids, n=r.ok.length, m=n+r.hard.length;
+  const mine=S.find(s=>s.id===r.sid), more=s=>s.id!==r.sid&&s.ids.some(i=>!ok(i));
+  const nxt=(mine&&mine.pk)?S.find(s=>s.pk===mine.pk&&more(s)):S.filter(s=>s.lv<=D.open&&s.id!==r.sid).sort((a,b)=>(a.lv===D.lv?0:a.lv)-(b.lv===D.lv?0:b.lv)).find(s=>s.ids.some(i=>!ok(i)));
+  const body=`<ul class="plan">${ids.filter(i=>D.cards[i]).map(i=>`<li><span lang="en">${plain(P[i].en)}</span><span>${say2(inDays(D.cards[i].due))}</span></li>`).join('')}</ul>${ui.up?`<p class="note"><strong>Đã mở cấp ${ui.up}: ${LV[ui.up-1].name}.</strong></p>`:''}${nxt?`<button class="go wide" data-a="info" data-v="${nxt.id}">Bài tiếp theo: ${nxt.name}</button>`:''}<button class="wide" data-a="home">Về trang chính</button>`;
+  if(r.mode==='review')return `<div class="lesson"><div><h1>Ôn xong rồi</h1><p class="mute">Lần ôn tiếp theo của từng câu:</p></div>${body}</div>`;
+  return shell(n===m?'Bạn nói được cả đoạn':`Bạn nói được ${n} trên ${m} lượt`,r.hard.length?'Các câu chưa trôi sẽ được ôn lại sớm. Lịch ôn từng câu:':'Lịch ôn từng câu:',body);
+}
+let view='';
+function draw(){
+  const r=R();
+  app.innerHTML=!r?home():r.mode==='info'?info():r.over||r.step===4?done():r.mode==='review'||r.step===1?cards():r.step===0?listen():r.step===2?shadow():role();
+  const v=!r?'home':[r.mode,r.sid,r.step,r.i,r.q&&r.q[0],r.q&&r.q.length,r.shown,r.over].join();
+  if(v!==view){view=v;app.focus({preventScroll:true});if(r&&r.step===3)app.lastElementChild.lastElementChild.scrollIntoView({block:'end'});else scrollTo(0,0)}
+}
+
+/* ---------- Thu âm ---------- */
+async function record(id){
+  if(ui.rec){ui.rec.stop();return}
+  hush();ui.msg='';
+  let st;
+  try{
+    if(!navigator.mediaDevices||!window.MediaRecorder)throw Error('none');
+    st=await navigator.mediaDevices.getUserMedia({audio:true});
+  }catch(e){tell('Chưa dùng được micro ở đây. Bạn cứ nghe mẫu rồi nói theo thành tiếng. Muốn thu âm, hãy mở trang bằng Chrome hoặc Safari và cho phép micro.');return}
+  const off=()=>st.getTracks().forEach(t=>t.stop());
+  if(!R()||R().step!==2||sit().key[R().i]!==id){off();return}
+  try{
+    const m=new MediaRecorder(st), parts=[];
+    m.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+    const limit=setTimeout(()=>{if(m.state!=='inactive')m.stop()},10000);
+    m.onstop=()=>{clearTimeout(limit);off();ui.rec=null;
+      if(parts.length){if(ui.clips[id])URL.revokeObjectURL(ui.clips[id]);ui.clips[id]=URL.createObjectURL(new Blob(parts,{type:m.mimeType}))}
+      draw()};
+    m.start();ui.rec=m;live.textContent='Đang thu âm';draw();
+  }catch(e){off();ui.rec=null;tell('Trình duyệt này không thu âm được. Bạn cứ nghe mẫu rồi nói theo.')}
+}
+const playClip=id=>new Promise(ok=>{player=new Audio(ui.clips[id]);player.onended=player.onerror=ok;player.play().catch(ok)});
+
+/* ---------- Thao tác ---------- */
+function start(sid,step,q){D.run={mode:'lesson',sid,step,i:0,shown:false,q,first:{},tries:{},ok:[],hard:[]};if(step===3)setTimeout(partner)}
+function toStep(n){const r=R();r.step=n;r.i=0;r.shown=false;if(n===4)D.done[r.sid]=+now()}
+function partner(){const r=R(),l=r&&r.step===3&&sit().talk[r.i];if(Array.isArray(l))speak(l[0],{me:false})}
+const act={
+  open(v){
+    const s=S.find(x=>x.id===v), todo=s.ids.filter(i=>!ok(i)), redo=!todo.length&&D.done[v];
+    // Bài dở thì vào thẳng câu chưa qua; bài đã xong thì học lại từ đầu.
+    start(v,redo||todo.length===s.ids.length?0:todo.length?1:2,redo?[...s.ids]:todo)},
+  go(v){start(R().sid,+v,sit().ids.filter(i=>!ok(i)))},
+  info(v){ui.up=0;D.run={mode:'info',sid:v};const s=sit();if(s.pk)D.pk=s.pk;else D.lv=s.lv},
+  home(){ui.up=0;D.run=null},
+  lv(v){D.lv=+v}, pk(v){D.pk=v}, jump(){D.open=Math.max(D.open,D.lv)},
+  mark(v){
+    if(ok(v)){D.pass[v]=1;if(D.cards[v])D.cards[v].due=now()}
+    else{D.pass[v]=2;D.cards[v]=next(v,'good');count(v);unlock();if(ui.up){ui.msg=`Đã mở cấp ${ui.up}: ${LV[ui.up-1].name}.`;ui.up=0}}
+  },
+  review(){const q=dueIds();D.run={mode:'review',q,all:[...q],total:q.length,first:{},tries:{},shown:false,ok:[],hard:[]}},
+  quit(){D.run=R().mode==='lesson'?{mode:'info',sid:R().sid}:null},
+  step(){const r=R();toStep(r.q.length?1:2)},
+  flip(){const r=R();r.shown=true;const id=r.step===3?sit().talk[r.i]:r.q[0];speak(P[id].en)},
+  rate(g){
+    const r=R(), id=r.q.shift();
+    // Mỗi buổi chỉ lần chấm đầu tiên của một câu được ghi vào lịch ôn.
+    if(!r.first[id]){D.cards[id]=next(id,g);r.first[id]=g}
+    const was=D.pass[id]||0;
+    D.pass[id]=g==='again'?1:r.mode==='review'&&was>1&&!r.tries[id]?3:Math.max(2,was);
+    if(g!=='again'){count(id);unlock()}
+    r.tries[id]=(r.tries[id]||0)+1;
+    if(g==='again'&&r.tries[id]<=3)r.q.splice(Math.min(4,r.q.length),0,id);
+    r.shown=false;
+    if(!r.q.length){if(r.mode==='review')r.over=true;else toStep(2)}
+  },
+  nextkey(){const r=R();if(r.i<sit().key.length-1)r.i++;else{toStep(3);partner()}},
+  role(v){
+    const r=R(), s=sit(), id=s.talk[r.i];
+    if(v==='yes')r.ok.push(id);
+    if(v==='no'){r.hard.push(id);const c=D.cards[id],t=new Date(+now()+DAY);if(c&&new Date(c.due)>t)c.due=t}
+    if(r.i<s.talk.length-1){r.i++;r.shown=false;partner()}else toStep(4);
+  },
+  tua(){D.off++;const n=dueIds().length;ui.msg=n?`Đã sang ngày mới: có ${n} câu đến hạn ôn.`:'Đã sang ngày mới: chưa có câu nào đến hạn.'},
+  reset(){if(ui.sure){D=blank();ui.sure=false;ui.msg='Đã xóa tiến độ.'}else ui.sure=true}
+};
+/* Các nút không đổi bước học */
+const tap={
+  say:v=>speak(P[v].en), slow:v=>speak(P[v].en,{slow:true}), word:v=>speak(P[v].w[0]),
+  line(v){const l=sit().talk[v];typeof l==='string'?speak(P[l].en):speak(l[0],{me:false})},
+  vi(){ui.vi=!ui.vi;draw()}, hide(){ui.hide=!ui.hide;draw()},
+  keep(v){D.words=D.words.includes(v)?D.words.filter(x=>x!==v):[...D.words,v];save();draw()},
+  rec:record,
+  async mine(v){hush();await playClip(v)},
+  async both(v){if(await speak(P[v].en))await playClip(v)},
+  async all(){
+    if(ui.play){hush();ui.play=false;ui.line=-1;return draw()}
+    hush();ui.msg='';const t=token;ui.play=true;
+    const talk=sit().talk;
+    try{for(let i=0;i<talk.length;i++){ui.line=i;draw();const l=talk[i],me=typeof l==='string';await voice(me?P[l].en:l[0],{me});if(t!==token)return}}
+    catch(e){if(t===token)ui.msg='Máy này chưa phát được giọng đọc. Thử mở bằng Chrome hoặc Safari.'}
+    finally{if(t===token){ui.play=false;ui.line=-1;draw()}}
+  }
+};
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v;
+  if(a!=='reset')ui.sure=false;
+  if(tap[a]){if(a!=='all'&&a!=='vi'&&a!=='hide'&&ui.play){ui.play=false;ui.line=-1;draw()}return tap[a](v)}
+  if(ui.rec)ui.rec.stop();
+  hush();ui.play=false;ui.line=-1;ui.msg='';
+  act[a](v);save();draw();
+});
+unlock();ui.up=0;draw();
+}
+</script>
+</body>
+</html>

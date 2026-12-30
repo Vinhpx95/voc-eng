@@ -1,0 +1,145 @@
+{
+  "id": "c1-go-be-tac",
+  "order": 505,
+  "level": 5,
+  "group": "lam",
+  "name": "Gỡ bế tắc đàm phán",
+  "place": "Phòng họp với đối tác",
+  "who": "Đối tác",
+  "free": "Bạn và nhà cung cấp đã cãi nhau cả buổi sáng về giá, họ sắp bỏ về. Nói một phút để giữ họ ở lại và mở ra một hướng mới.",
+  "phrases": [
+    {
+      "id": "c1-go-be-tac-1",
+      "cue": "Nói có vẻ hai bên đang luẩn quẩn, và đề nghị lùi lại một bước.",
+      "en": "It feels like we're going around in *cir*cles. Can we step *back*?",
+      "vi": "Có vẻ chúng ta đang luẩn quẩn. Mình lùi lại một bước được không?",
+      "bad": "It feels like we're going around in circle. Can we step back?",
+      "tip": "“In circles” ở số nhiều. Dùng “we” và “it feels like” để không đổ lỗi cho bên kia.",
+      "word": {
+        "en": "go around in circles",
+        "ipa": "/ɡoʊ əˌraʊnd ɪn ˈsɝːkəlz/",
+        "vi": "luẩn quẩn, không tiến triển"
+      }
+    },
+    {
+      "id": "c1-go-be-tac-2",
+      "cue": "Đề nghị tạm gác chuyện giá để xem chuyện thời gian.",
+      "en": "Let's set the *price* aside for a moment and look at *tim*ing.",
+      "vi": "Ta tạm gác chuyện giá một lát và xem chuyện thời gian nhé.",
+      "bad": "Let's set the price aside in a moment and look at timing.",
+      "tip": "“For a moment” là trong một lát, còn “in a moment” là lát nữa. Gác điểm khó lại giúp hai bên bớt căng.",
+      "word": {
+        "en": "set aside",
+        "ipa": "/ˌset əˈsaɪd/",
+        "vi": "tạm gác lại"
+      }
+    },
+    {
+      "id": "c1-go-be-tac-3",
+      "cue": "Hỏi cần điều gì để bên kia đồng ý ngay hôm nay.",
+      "en": "What would it *take* for you to say *yes* today?",
+      "vi": "Cần điều gì để hôm nay bên anh đồng ý?",
+      "bad": "What would it take for you say yes today?",
+      "tip": "“For you to say”: phải có “to”. Câu hỏi mở này để bên kia tự nói điều họ thật sự cần.",
+      "word": {
+        "en": "what would it take",
+        "ipa": "/ˌwʌt wʊd ɪt ˈteɪk/",
+        "vi": "cần điều gì"
+      }
+    },
+    {
+      "id": "c1-go-be-tac-4",
+      "cue": "Đưa giả định: nếu bên bạn trả trước một nửa thì có khác không.",
+      "en": "Suppose we paid *half* up *front*. Would that change things?",
+      "vi": "Giả sử chúng tôi trả trước một nửa. Như thế có khác không?",
+      "bad": "Suppose we paid half in front. Would that change things?",
+      "tip": "“Up front” là trả trước, còn “in front” là ở phía trước. “Suppose” thăm dò mà chưa cam kết gì.",
+      "word": {
+        "en": "up front",
+        "ipa": "/ʌp ˈfrʌnt/",
+        "vi": "(trả) trước"
+      }
+    },
+    {
+      "id": "c1-go-be-tac-5",
+      "cue": "Tỏ thiện chí: bạn muốn tìm cách giải quyết hơn là bỏ cuộc.",
+      "en": "I'd rather find a way *through* this than walk a*way*.",
+      "vi": "Tôi muốn tìm cách tháo gỡ hơn là bỏ cuộc.",
+      "bad": "I'd rather to find a way through this than walk away.",
+      "tip": "Sau “I’d rather” là động từ không “to”. Câu này nhắc khéo rằng bỏ đi vẫn là một lựa chọn.",
+      "word": {
+        "en": "walk away",
+        "ipa": "/wɔːk əˈweɪ/",
+        "vi": "bỏ cuộc, rút lui"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "As I said, fifty thousand dollars is our final price.",
+      "vi": "Như tôi đã nói, 50 nghìn đô là giá cuối của chúng tôi."
+    },
+    {
+      "phrase": "c1-go-be-tac-1"
+    },
+    {
+      "en": "Fine. We've been saying the same things for an hour.",
+      "vi": "Được thôi. Cả tiếng nay chúng ta nói đi nói lại rồi."
+    },
+    {
+      "phrase": "c1-go-be-tac-2"
+    },
+    {
+      "en": "OK. We could deliver in four weeks, but we'd have to buy materials right away.",
+      "vi": "Được. Chúng tôi giao được trong bốn tuần, nhưng phải mua nguyên liệu ngay."
+    },
+    {
+      "phrase": "c1-go-be-tac-4"
+    },
+    {
+      "en": "Yes, it would. We could even come down a little on the price.",
+      "vi": "Có chứ. Thậm chí chúng tôi có thể bớt giá một chút."
+    },
+    {
+      "phrase": "c1-go-be-tac-3"
+    },
+    {
+      "en": "Forty-six thousand, and the half payment in writing.",
+      "vi": "46 nghìn đô, và khoản trả trước một nửa phải ghi thành văn bản."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Maybe this deal just isn't going to happen.",
+      "vi": "Có lẽ vụ này không thành được rồi."
+    },
+    {
+      "phrase": "c1-go-be-tac-5"
+    },
+    {
+      "en": "So would I. But my boss won't go any lower.",
+      "vi": "Tôi cũng thế. Nhưng sếp tôi không chịu hạ thêm nữa."
+    },
+    {
+      "phrase": "c1-go-be-tac-2"
+    },
+    {
+      "en": "Timing isn't a problem. We can start whenever you like.",
+      "vi": "Thời gian không thành vấn đề. Bên anh muốn bắt đầu lúc nào cũng được."
+    },
+    {
+      "phrase": "c1-go-be-tac-3"
+    },
+    {
+      "en": "We'd need some money before we start. We've had bad experiences.",
+      "vi": "Chúng tôi cần một ít tiền trước khi bắt đầu. Chúng tôi từng gặp chuyện không hay rồi."
+    },
+    {
+      "phrase": "c1-go-be-tac-4"
+    },
+    {
+      "en": "It might. Let me call my boss right now.",
+      "vi": "Có thể đấy. Để tôi gọi cho sếp ngay."
+    }
+  ]
+}

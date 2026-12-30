@@ -1,0 +1,151 @@
+{
+  "id": "cau-lac-bo",
+  "order": 214,
+  "level": 2,
+  "group": "hoc",
+  "name": "Tham gia câu lạc bộ",
+  "place": "Ngày hội câu lạc bộ ở trường",
+  "who": "Trưởng câu lạc bộ",
+  "phrases": [
+    {
+      "id": "join-club",
+      "cue": "Nói bạn muốn vào câu lạc bộ âm nhạc.",
+      "en": "I'd like to *join* the *mus*ic club.",
+      "vi": "Mình muốn tham gia câu lạc bộ âm nhạc.",
+      "bad": "I'd like to join to the music club.",
+      "tip": "“Join” đi thẳng với tên nhóm, không có “to”.",
+      "word": {
+        "en": "join",
+        "ipa": "/dʒɔɪn/",
+        "vi": "tham gia"
+      }
+    },
+    {
+      "id": "play-guitar",
+      "cue": "Nói bạn biết chơi đàn ghi-ta một chút.",
+      "en": "I can play the gui*tar* a *lit*tle.",
+      "vi": "Mình biết chơi ghi-ta một chút.",
+      "bad": "I can play the guitar a few.",
+      "tip": "“A little” là một chút. “A few” chỉ đi với thứ đếm được.",
+      "word": {
+        "en": "guitar",
+        "ipa": "/ɡɪˈtɑːr/",
+        "vi": "đàn ghi-ta"
+      }
+    },
+    {
+      "id": "never-tried",
+      "cue": "Nói bạn chưa thử bao giờ.",
+      "en": "I've *nev*er *tried* it.",
+      "vi": "Mình chưa thử bao giờ.",
+      "bad": "I haven't never tried it.",
+      "tip": "“Never” đã là phủ định, không thêm “haven’t”.",
+      "word": {
+        "en": "never",
+        "ipa": "/ˈnevɚ/",
+        "vi": "chưa bao giờ"
+      }
+    },
+    {
+      "id": "how-often-meet",
+      "cue": "Hỏi câu lạc bộ bao lâu họp một lần.",
+      "en": "How *of*ten do you *meet*?",
+      "vi": "Các bạn bao lâu gặp nhau một lần?",
+      "bad": "How often you meet?",
+      "tip": "Sau “how often” vẫn cần “do”.",
+      "word": {
+        "en": "often",
+        "ipa": "/ˈɔːfən/",
+        "vi": "thường xuyên"
+      }
+    },
+    {
+      "id": "sign-up",
+      "cue": "Hỏi đăng ký ở đâu.",
+      "en": "Where do I sign *up*?",
+      "vi": "Mình đăng ký ở đâu?",
+      "bad": "Where I sign up?",
+      "tip": "“Sign up” là đăng ký. “Sign” một mình là ký tên.",
+      "word": {
+        "en": "sign up",
+        "ipa": "/saɪn ˈʌp/",
+        "vi": "đăng ký"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi! Are you looking for a club?",
+      "vi": "Chào bạn! Bạn đang tìm câu lạc bộ à?"
+    },
+    {
+      "phrase": "join-club"
+    },
+    {
+      "en": "Great! Can you play anything?",
+      "vi": "Tuyệt! Bạn biết chơi nhạc cụ gì không?"
+    },
+    {
+      "phrase": "play-guitar"
+    },
+    {
+      "en": "Perfect. We need a guitar player.",
+      "vi": "Hay quá. Nhóm đang cần người chơi ghi-ta."
+    },
+    {
+      "phrase": "how-often-meet"
+    },
+    {
+      "en": "Every Tuesday after class.",
+      "vi": "Thứ Ba nào cũng gặp, sau giờ học."
+    },
+    {
+      "phrase": "sign-up"
+    },
+    {
+      "en": "Right here. Just write your name.",
+      "vi": "Ngay đây. Bạn viết tên vào là được."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Welcome! We sing and play music here. Do you sing?",
+      "vi": "Chào bạn! Ở đây bọn mình hát và chơi nhạc. Bạn có hát không?"
+    },
+    {
+      "phrase": "never-tried"
+    },
+    {
+      "en": "That's OK. Do you play any music?",
+      "vi": "Không sao. Bạn có chơi nhạc cụ nào không?"
+    },
+    {
+      "phrase": "play-guitar"
+    },
+    {
+      "en": "That's great! So, what do you think?",
+      "vi": "Tuyệt! Vậy bạn thấy thế nào?"
+    },
+    {
+      "phrase": "join-club"
+    },
+    {
+      "en": "Wonderful!",
+      "vi": "Tuyệt vời!"
+    },
+    {
+      "phrase": "sign-up"
+    },
+    {
+      "en": "On this list.",
+      "vi": "Vào danh sách này nhé."
+    },
+    {
+      "phrase": "how-often-meet"
+    },
+    {
+      "en": "Twice a week.",
+      "vi": "Mỗi tuần hai lần."
+    }
+  ]
+}

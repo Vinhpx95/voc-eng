@@ -1,0 +1,144 @@
+{
+  "id": "mat-hanh-ly",
+  "order": 318,
+  "level": 3,
+  "group": "chung",
+  "name": "Mất hành lý ở sân bay",
+  "place": "Quầy hành lý thất lạc",
+  "who": "Nhân viên sân bay",
+  "phrases": [
+    {
+      "id": "suitcase-didnt",
+      "cue": "Báo vali của bạn không thấy ra.",
+      "en": "My *suit*case didn't show *up*.",
+      "vi": "Vali của tôi không thấy ra.",
+      "bad": "My suitcase didn't showed up.",
+      "tip": "“Show up” là xuất hiện. Sau “didn’t” dùng “show”, không dùng “showed”.",
+      "word": {
+        "en": "suitcase",
+        "ipa": "/ˈsuːtkeɪs/",
+        "vi": "vali"
+      }
+    },
+    {
+      "id": "flew-in-from",
+      "cue": "Nói bạn vừa bay từ Hà Nội sang.",
+      "en": "I just flew *in* from Ha*noi*.",
+      "vi": "Tôi vừa bay từ Hà Nội sang.",
+      "bad": "I just fly from Hanoi come here.",
+      "tip": "“Fly in from” + nơi xuất phát. “Fly – flew – flown”.",
+      "word": {
+        "en": "flew",
+        "ipa": "/fluː/",
+        "vi": "đã bay"
+      }
+    },
+    {
+      "id": "its-medium",
+      "cue": "Tả vali: cỡ vừa, màu xanh dương, có đai đỏ.",
+      "en": "It's a medium-sized *blue* one with a *red* *strap*.",
+      "vi": "Vali cỡ vừa, màu xanh dương, có đai đỏ.",
+      "bad": "It's blue medium size with strap red.",
+      "tip": "Thứ tự khi tả: cỡ, màu, rồi đến đồ vật. Đặc điểm thêm vào bằng “with”.",
+      "word": {
+        "en": "strap",
+        "ipa": "/stræp/",
+        "vi": "dây đai"
+      }
+    },
+    {
+      "id": "where-deliver",
+      "cue": "Nhờ gửi đến khách sạn của bạn.",
+      "en": "Could you have it de*liv*ered to my ho*tel*?",
+      "vi": "Gửi đến khách sạn cho tôi được không ạ?",
+      "bad": "Could you have it deliver to my hotel?",
+      "tip": "“Have something delivered”: cho người mang đến, dùng quá khứ phân từ.",
+      "word": {
+        "en": "deliver",
+        "ipa": "/dɪˈlɪvɚ/",
+        "vi": "giao, chuyển đến"
+      }
+    },
+    {
+      "id": "need-tonight",
+      "cue": "Nói tối nay bạn cần thuốc ở trong đó.",
+      "en": "My *med*icine is in there, and I need it to*night*.",
+      "vi": "Thuốc của tôi ở trong đó, tối nay tôi cần.",
+      "bad": "My medicine inside there, tonight I need.",
+      "tip": "Đừng bỏ “is” và “it”: “My medicine is in there, and I need it”.",
+      "word": {
+        "en": "medicine",
+        "ipa": "/ˈmedɪsən/",
+        "vi": "thuốc"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hello. Is something wrong?",
+      "vi": "Xin chào. Có chuyện gì ạ?"
+    },
+    {
+      "phrase": "suitcase-didnt"
+    },
+    {
+      "en": "I'm sorry to hear that. Where did you fly from?",
+      "vi": "Tôi rất tiếc. Quý khách bay từ đâu đến ạ?"
+    },
+    {
+      "phrase": "flew-in-from"
+    },
+    {
+      "en": "OK. What does your bag look like?",
+      "vi": "Vâng. Vali của quý khách trông thế nào ạ?"
+    },
+    {
+      "phrase": "its-medium"
+    },
+    {
+      "en": "I found it in our system. It's still in Bangkok. It will arrive tomorrow.",
+      "vi": "Tôi tìm thấy trên hệ thống rồi. Vali vẫn ở Bangkok, mai mới đến nơi ạ."
+    },
+    {
+      "phrase": "where-deliver"
+    },
+    {
+      "en": "Of course. Please write the address here.",
+      "vi": "Tất nhiên ạ. Quý khách ghi địa chỉ vào đây."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Lost luggage. How can I help?",
+      "vi": "Quầy hành lý thất lạc. Tôi giúp gì được ạ?"
+    },
+    {
+      "phrase": "suitcase-didnt"
+    },
+    {
+      "en": "Can you describe it for me?",
+      "vi": "Quý khách tả giúp tôi được không ạ?"
+    },
+    {
+      "phrase": "its-medium"
+    },
+    {
+      "en": "OK. We'll probably find it in a day or two.",
+      "vi": "Vâng. Chắc một hai ngày nữa sẽ tìm được ạ."
+    },
+    {
+      "phrase": "need-tonight"
+    },
+    {
+      "en": "I understand. Here's a list of pharmacies near here. We'll call you when we find your bag.",
+      "vi": "Tôi hiểu. Đây là danh sách hiệu thuốc gần đây. Khi tìm thấy chúng tôi sẽ gọi."
+    },
+    {
+      "phrase": "where-deliver"
+    },
+    {
+      "en": "Sure. We'll do that for free.",
+      "vi": "Vâng. Chúng tôi giao miễn phí ạ."
+    }
+  ]
+}

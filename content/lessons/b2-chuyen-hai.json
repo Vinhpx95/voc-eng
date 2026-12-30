@@ -1,0 +1,148 @@
+{
+  "id": "b2-chuyen-hai",
+  "order": 404,
+  "level": 4,
+  "group": "chung",
+  "name": "Kể chuyện hài về mình",
+  "place": "Ăn trưa cùng nhóm bạn",
+  "who": "Một người bạn",
+  "free": "Nhớ lại lần bạn xấu hổ nhất. Kể trong một phút sao cho người nghe phải bật cười.",
+  "phrases": [
+    {
+      "id": "b2-chuyen-hai-1",
+      "cue": "Mở đầu: hôm nọ bạn gặp chuyện buồn cười lắm.",
+      "en": "The *fun*niest thing happened to me the *oth*er day.",
+      "vi": "Hôm nọ mình gặp chuyện buồn cười lắm.",
+      "bad": "The most funny thing happened with me the other day.",
+      "tip": "“Funny – funniest”. Chuyện xảy ra “to” ai, không dùng “with”.",
+      "word": {
+        "en": "the other day",
+        "ipa": "/ði ˈʌðɚ deɪ/",
+        "vi": "hôm nọ"
+      }
+    },
+    {
+      "id": "b2-chuyen-hai-2",
+      "cue": "Kể: bạn vẫy tay chào một người mà bạn tưởng là bạn mình.",
+      "en": "I waved at someone I *thought* was my *friend*.",
+      "vi": "Mình vẫy tay chào một người mà mình tưởng là bạn mình.",
+      "bad": "I waved someone I thought he was my friend.",
+      "tip": "“Wave at” + người. Sau “someone I thought” không thêm “he”.",
+      "word": {
+        "en": "wave",
+        "ipa": "/weɪv/",
+        "vi": "vẫy tay"
+      }
+    },
+    {
+      "id": "b2-chuyen-hai-3",
+      "cue": "Kể: lúc đó bạn mới nhận ra đó là người lạ.",
+      "en": "That's when I *re*alized he was a total *stran*ger.",
+      "vi": "Lúc đó mình mới nhận ra anh ấy là người lạ hoắc.",
+      "bad": "That's when I realized he is totally stranger.",
+      "tip": "“Stranger” là danh từ: “a total stranger”. Kể chuyện đã qua thì dùng “was”.",
+      "word": {
+        "en": "stranger",
+        "ipa": "/ˈstreɪndʒɚ/",
+        "vi": "người lạ"
+      }
+    },
+    {
+      "id": "b2-chuyen-hai-4",
+      "cue": "Nói bạn chỉ muốn biến mất.",
+      "en": "I just *want*ed to disap*pear*.",
+      "vi": "Mình chỉ muốn biến mất cho rồi.",
+      "bad": "I just wanted disappear.",
+      "tip": "“Want to” + động từ. Đừng bỏ “to”.",
+      "word": {
+        "en": "disappear",
+        "ipa": "/ˌdɪsəˈpɪr/",
+        "vi": "biến mất"
+      }
+    },
+    {
+      "id": "b2-chuyen-hai-5",
+      "cue": "Nói giờ nghĩ lại thì bạn thấy buồn cười.",
+      "en": "I can *laugh* about it *now*.",
+      "vi": "Giờ thì mình cười được chuyện đó rồi.",
+      "bad": "I can laugh it now.",
+      "tip": "“Laugh about” hoặc “laugh at” + chuyện gì. Đừng bỏ giới từ.",
+      "word": {
+        "en": "laugh",
+        "ipa": "/læf/",
+        "vi": "cười"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "b2-chuyen-hai-1"
+    },
+    {
+      "en": "Oh, I love your stories. Go on!",
+      "vi": "Ồ, mình thích nghe bạn kể lắm. Kể đi!"
+    },
+    {
+      "phrase": "b2-chuyen-hai-2"
+    },
+    {
+      "en": "Wait, what happened when he turned around?",
+      "vi": "Khoan, lúc anh ấy quay lại thì sao?"
+    },
+    {
+      "phrase": "b2-chuyen-hai-3"
+    },
+    {
+      "en": "Oh no! How did you feel?",
+      "vi": "Trời ơi! Lúc đó bạn thấy thế nào?"
+    },
+    {
+      "phrase": "b2-chuyen-hai-4"
+    },
+    {
+      "en": "I would feel the same!",
+      "vi": "Mình cũng thế thôi!"
+    },
+    {
+      "phrase": "b2-chuyen-hai-5"
+    },
+    {
+      "en": "Good. Because I'm laughing, too!",
+      "vi": "Tốt. Vì mình cũng đang cười đây!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Why is your face so red?",
+      "vi": "Sao mặt bạn đỏ thế?"
+    },
+    {
+      "phrase": "b2-chuyen-hai-2"
+    },
+    {
+      "en": "And? Did he wave back?",
+      "vi": "Rồi sao? Anh ấy có vẫy lại không?"
+    },
+    {
+      "phrase": "b2-chuyen-hai-3"
+    },
+    {
+      "en": "No way! How did you feel?",
+      "vi": "Không thể nào! Lúc đó bạn thấy thế nào?"
+    },
+    {
+      "phrase": "b2-chuyen-hai-4"
+    },
+    {
+      "en": "Don't worry. He has probably forgotten it already.",
+      "vi": "Đừng lo. Chắc anh ấy quên rồi."
+    },
+    {
+      "phrase": "b2-chuyen-hai-5"
+    },
+    {
+      "en": "That's the spirit!",
+      "vi": "Phải thế chứ!"
+    }
+  ]
+}

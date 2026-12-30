@@ -1,0 +1,151 @@
+{
+  "id": "tt-chuyen-phan",
+  "order": 924,
+  "pack": "trinh-bay",
+  "group": "lam",
+  "name": "Chuyển từ phần này sang phần khác",
+  "place": "Giữa bài nói về việc dùng ít giấy",
+  "who": "Người nghe",
+  "phrases": [
+    {
+      "id": "tt-chuyen-phan-1",
+      "cue": "Dẫn sang ý tiếp theo.",
+      "en": "That *brings* me to my next *point*.",
+      "vi": "Điều đó dẫn tôi đến ý tiếp theo.",
+      "bad": "That brings to my next point.",
+      "tip": "Sau “brings” cần có người: “brings me to” hoặc “brings us to”.",
+      "word": {
+        "en": "bring",
+        "ipa": "/brɪŋ/",
+        "vi": "đưa đến, dẫn đến"
+      }
+    },
+    {
+      "id": "tt-chuyen-phan-2",
+      "cue": "Bị hỏi một ý sẽ nói sau. Hứa một lát nữa sẽ quay lại ý đó.",
+      "en": "I'll come *back* to that in a *min*ute.",
+      "vi": "Một lát nữa tôi sẽ quay lại ý đó.",
+      "bad": "I'll come back that in a minute.",
+      "tip": "Quay lại ý gì: “come back to” + ý đó.",
+      "word": {
+        "en": "come back to",
+        "ipa": "/kʌm bæk tuː/",
+        "vi": "quay lại (ý gì)"
+      }
+    },
+    {
+      "id": "tt-chuyen-phan-3",
+      "cue": "Tóm phần đã qua: từ đầu đến giờ, chúng ta đã xem xét vấn đề.",
+      "en": "So *far*, we've *looked* at the *prob*lem.",
+      "vi": "Từ đầu đến giờ, chúng ta đã xem xét vấn đề.",
+      "bad": "So far, we've look at the problem.",
+      "tip": "Sau “we’ve” là quá khứ phân từ: “looked”. Nhớ đọc âm cuối /t/.",
+      "word": {
+        "en": "so far",
+        "ipa": "/soʊ fɑːr/",
+        "vi": "đến giờ"
+      }
+    },
+    {
+      "id": "tt-chuyen-phan-4",
+      "cue": "Mời mọi người chuyển sang giải pháp.",
+      "en": "Now let's *turn* to the so*lu*tion.",
+      "vi": "Giờ chúng ta chuyển sang giải pháp.",
+      "bad": "Now let's turn the solution.",
+      "tip": "Chuyển sang phần nào: “turn to” + phần đó.",
+      "word": {
+        "en": "solution",
+        "ipa": "/səˈluːʃən/",
+        "vi": "giải pháp"
+      }
+    },
+    {
+      "id": "tt-chuyen-phan-5",
+      "cue": "Nhấn mạnh: nếu có một điều cần nhớ thì là điều này.",
+      "en": "If there's *one* thing to re*mem*ber, it's *this*.",
+      "vi": "Nếu có một điều cần nhớ thì là điều này.",
+      "bad": "If have one thing to remember, it's this.",
+      "tip": "“Nếu có…” là “if there’s”, không phải “if have”.",
+      "word": {
+        "en": "remember",
+        "ipa": "/rɪˈmembɚ/",
+        "vi": "nhớ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Ten boxes of paper a month? That must be expensive.",
+      "vi": "Mười thùng giấy một tháng á? Chắc phải tốn kém lắm."
+    },
+    {
+      "phrase": "tt-chuyen-phan-1"
+    },
+    {
+      "en": "I see, the cost. Can we save money without buying new machines?",
+      "vi": "À, chi phí. Mình có tiết kiệm được mà không phải mua máy mới không?"
+    },
+    {
+      "phrase": "tt-chuyen-phan-2"
+    },
+    {
+      "en": "OK, thanks. There's a lot of information here.",
+      "vi": "Vâng, cảm ơn bạn. Nhiều thông tin thật."
+    },
+    {
+      "phrase": "tt-chuyen-phan-3"
+    },
+    {
+      "en": "Yes, and now we know it's a big one.",
+      "vi": "Vâng, và giờ chúng tôi biết là nó lớn."
+    },
+    {
+      "phrase": "tt-chuyen-phan-4"
+    },
+    {
+      "en": "Good. I've been waiting for this part.",
+      "vi": "Hay quá. Tôi chờ phần này nãy giờ."
+    },
+    {
+      "phrase": "tt-chuyen-phan-5"
+    },
+    {
+      "en": "“Think before you print.” Nice slide!",
+      "vi": "“Nghĩ trước khi in.” Trang chiếu hay đấy!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Sorry I'm late. Did you already talk about the solution?",
+      "vi": "Xin lỗi, tôi đến muộn. Bạn nói về giải pháp chưa?"
+    },
+    {
+      "phrase": "tt-chuyen-phan-3"
+    },
+    {
+      "en": "Good, I didn't miss it. How much money are we losing?",
+      "vi": "May quá, tôi chưa lỡ. Chúng ta đang mất bao nhiêu tiền?"
+    },
+    {
+      "phrase": "tt-chuyen-phan-2"
+    },
+    {
+      "en": "No problem. Please go on.",
+      "vi": "Không sao. Mời bạn nói tiếp."
+    },
+    {
+      "phrase": "tt-chuyen-phan-4"
+    },
+    {
+      "en": "Reading on a screen? But some people like paper.",
+      "vi": "Đọc trên màn hình à? Nhưng có người thích giấy."
+    },
+    {
+      "phrase": "tt-chuyen-phan-1"
+    },
+    {
+      "en": "Oh, the next slide is about training. That will help them.",
+      "vi": "Ồ, trang tiếp theo nói về đào tạo. Thế thì sẽ giúp được họ."
+    }
+  ]
+}

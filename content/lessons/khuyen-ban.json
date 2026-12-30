@@ -1,0 +1,146 @@
+{
+  "id": "khuyen-ban",
+  "order": 239,
+  "level": 2,
+  "group": "chung",
+  "name": "Khuyên và động viên bạn",
+  "place": "Bạn mình đang có chuyện buồn",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "the-matter",
+      "cue": "Thấy bạn mình buồn. Hỏi có chuyện gì.",
+      "en": "What's the *mat*ter?",
+      "vi": "Có chuyện gì vậy?",
+      "bad": "What matter with you?",
+      "tip": "Đừng nói “What’s your problem?”, câu đó nghe gây sự.",
+      "word": {
+        "en": "matter",
+        "ipa": "/ˈmætɚ/",
+        "vi": "vấn đề, chuyện"
+      }
+    },
+    {
+      "id": "talk-to-boss",
+      "cue": "Khuyên bạn ấy nên nói chuyện với sếp.",
+      "en": "You should *talk* to your *boss*.",
+      "vi": "Bạn nên nói chuyện với sếp.",
+      "bad": "You should to talk to your boss.",
+      "tip": "“Should” là khuyên nhẹ. “Must” nghe như ra lệnh.",
+      "word": {
+        "en": "boss",
+        "ipa": "/bɔːs/",
+        "vi": "sếp"
+      }
+    },
+    {
+      "id": "take-a-break",
+      "cue": "Gợi ý bạn ấy nghỉ một chút.",
+      "en": "Why don't you take a *break*?",
+      "vi": "Hay là bạn nghỉ một chút đi?",
+      "bad": "Why you don't take a break?",
+      "tip": "“Why don’t you…?” là gợi ý, không phải hỏi lý do.",
+      "word": {
+        "en": "break",
+        "ipa": "/breɪk/",
+        "vi": "lúc nghỉ"
+      }
+    },
+    {
+      "id": "not-to-worry",
+      "cue": "Khuyên bạn ấy cố đừng lo quá.",
+      "en": "*Try* not to *wor*ry.",
+      "vi": "Cố đừng lo quá nhé.",
+      "bad": "Try don't worry.",
+      "tip": "Khuyên đừng làm gì sau “try” là “not to” + động từ.",
+      "word": {
+        "en": "worry",
+        "ipa": "/ˈwɝːi/",
+        "vi": "lo lắng"
+      }
+    },
+    {
+      "id": "here-if-need",
+      "cue": "Nói bạn luôn sẵn sàng giúp.",
+      "en": "I'm *here* if you *need* me.",
+      "vi": "Cần gì thì có mình đây.",
+      "tip": "Câu ngắn mà ấm áp. Dùng khi chưa biết khuyên gì.",
+      "word": {
+        "en": "need",
+        "ipa": "/niːd/",
+        "vi": "cần"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "the-matter"
+    },
+    {
+      "en": "I'm so tired. I work every weekend now.",
+      "vi": "Mình mệt quá. Giờ cuối tuần nào mình cũng làm."
+    },
+    {
+      "phrase": "talk-to-boss"
+    },
+    {
+      "en": "But what if she gets angry?",
+      "vi": "Nhưng lỡ chị ấy giận thì sao?"
+    },
+    {
+      "phrase": "not-to-worry"
+    },
+    {
+      "en": "OK, I'll try. My head hurts, too.",
+      "vi": "Ừ, mình sẽ cố. Mình còn đau đầu nữa."
+    },
+    {
+      "phrase": "take-a-break"
+    },
+    {
+      "en": "You're right. I'll stop for today.",
+      "vi": "Bạn nói đúng. Hôm nay mình nghỉ thôi."
+    },
+    {
+      "phrase": "here-if-need"
+    },
+    {
+      "en": "Thanks. You're a good friend.",
+      "vi": "Cảm ơn. Bạn tốt quá."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I made a big mistake at work today.",
+      "vi": "Hôm nay mình mắc lỗi lớn ở chỗ làm."
+    },
+    {
+      "phrase": "not-to-worry"
+    },
+    {
+      "en": "But nobody knows about it yet.",
+      "vi": "Nhưng chưa ai biết chuyện này."
+    },
+    {
+      "phrase": "talk-to-boss"
+    },
+    {
+      "en": "You're right. I'll tell her tomorrow. But I can't stop thinking about it.",
+      "vi": "Bạn nói đúng. Mai mình sẽ nói. Nhưng mình cứ nghĩ mãi."
+    },
+    {
+      "phrase": "take-a-break"
+    },
+    {
+      "en": "Maybe a short walk will help.",
+      "vi": "Có lẽ đi dạo một chút sẽ đỡ."
+    },
+    {
+      "phrase": "here-if-need"
+    },
+    {
+      "en": "Thank you. I feel better already.",
+      "vi": "Cảm ơn bạn. Mình thấy đỡ hơn rồi."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "bao-loi-may",
+  "order": 224,
+  "level": 2,
+  "group": "lam",
+  "name": "Báo lỗi máy tính",
+  "place": "Gọi bộ phận kỹ thuật",
+  "who": "Nhân viên kỹ thuật",
+  "phrases": [
+    {
+      "id": "computer-slow",
+      "cue": "Nói hôm nay máy tính của bạn chạy rất chậm.",
+      "en": "My com*put*er is really *slow* today.",
+      "vi": "Hôm nay máy tính của tôi chạy rất chậm.",
+      "bad": "My computer run very slow today.",
+      "tip": "Máy chậm thì nói “is slow”, đơn giản hơn “runs slowly”.",
+      "word": {
+        "en": "slow",
+        "ipa": "/sloʊ/",
+        "vi": "chậm"
+      }
+    },
+    {
+      "id": "cant-log-in",
+      "cue": "Nói bạn không đăng nhập được vào tài khoản.",
+      "en": "I can't log *in* to my ac*count*.",
+      "vi": "Tôi không đăng nhập được vào tài khoản.",
+      "bad": "I can't login my account.",
+      "tip": "“Log in to” + tài khoản. Khi là động từ, “log in” viết rời.",
+      "word": {
+        "en": "account",
+        "ipa": "/əˈkaʊnt/",
+        "vi": "tài khoản"
+      }
+    },
+    {
+      "id": "password-wrong",
+      "cue": "Nói máy báo sai mật khẩu.",
+      "en": "It *says* my *pass*word is *wrong*.",
+      "vi": "Máy báo sai mật khẩu.",
+      "bad": "It writes my password is wrong.",
+      "tip": "Màn hình, biển báo “nói” gì thì dùng “It says…”, đọc là /sez/.",
+      "word": {
+        "en": "says",
+        "ipa": "/sez/",
+        "vi": "ghi, báo là"
+      }
+    },
+    {
+      "id": "tried-that",
+      "cue": "Nói bạn đã thử cách đó rồi.",
+      "en": "I al*read*y *tried* that.",
+      "vi": "Tôi thử cách đó rồi.",
+      "bad": "I already try that.",
+      "tip": "Đã thử rồi nên dùng quá khứ “tried”. “Already” thường đứng trước động từ chính.",
+      "word": {
+        "en": "tried",
+        "ipa": "/traɪd/",
+        "vi": "đã thử"
+      }
+    },
+    {
+      "id": "take-to-fix",
+      "cue": "Hỏi sửa mất bao lâu.",
+      "en": "How *long* will it take to *fix*?",
+      "vi": "Sửa mất bao lâu?",
+      "bad": "How long time to fix it?",
+      "tip": "“How long” đã có nghĩa là bao lâu, không thêm “time”.",
+      "word": {
+        "en": "fix",
+        "ipa": "/fɪks/",
+        "vi": "sửa"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "IT desk. What's the problem?",
+      "vi": "Bộ phận kỹ thuật nghe. Có vấn đề gì vậy?"
+    },
+    {
+      "phrase": "cant-log-in"
+    },
+    {
+      "en": "What do you see on the screen?",
+      "vi": "Màn hình hiện gì?"
+    },
+    {
+      "phrase": "password-wrong"
+    },
+    {
+      "en": "OK. Try your old password.",
+      "vi": "Được. Bạn thử mật khẩu cũ xem."
+    },
+    {
+      "phrase": "tried-that"
+    },
+    {
+      "en": "All right. I'll make you a new one.",
+      "vi": "Được rồi. Tôi tạo cho bạn mật khẩu mới."
+    },
+    {
+      "phrase": "take-to-fix"
+    },
+    {
+      "en": "About ten minutes.",
+      "vi": "Khoảng 10 phút."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hi, this is IT. How can I help?",
+      "vi": "Xin chào, kỹ thuật đây. Tôi giúp gì được?"
+    },
+    {
+      "phrase": "computer-slow"
+    },
+    {
+      "en": "Turn it off and on again.",
+      "vi": "Bạn tắt đi rồi bật lại xem."
+    },
+    {
+      "phrase": "tried-that"
+    },
+    {
+      "en": "OK, I'll look at it from here. Please log in now.",
+      "vi": "Được, để tôi xem từ đây. Bạn đăng nhập đi."
+    },
+    {
+      "phrase": "cant-log-in"
+    },
+    {
+      "en": "Really? What does it say?",
+      "vi": "Thật à? Máy báo gì?"
+    },
+    {
+      "phrase": "password-wrong"
+    },
+    {
+      "en": "I see. There are two problems, then.",
+      "vi": "Tôi hiểu rồi. Vậy là có hai lỗi."
+    },
+    {
+      "phrase": "take-to-fix"
+    },
+    {
+      "en": "Half an hour. Sorry about that!",
+      "vi": "Nửa tiếng. Bạn thông cảm nhé!"
+    }
+  ]
+}

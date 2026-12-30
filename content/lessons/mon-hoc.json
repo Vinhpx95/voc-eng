@@ -1,0 +1,144 @@
+{
+  "id": "mon-hoc",
+  "order": 128,
+  "level": 1,
+  "group": "hoc",
+  "name": "Nói về môn học",
+  "place": "Giờ ra chơi",
+  "who": "Bạn cùng trường",
+  "phrases": [
+    {
+      "id": "fav-subject",
+      "cue": "Nói môn bạn thích nhất là toán.",
+      "en": "My *fa*vorite subject is *math*.",
+      "vi": "Môn mình thích nhất là toán.",
+      "bad": "I like best is math.",
+      "tip": "“My favorite … is …” dùng được cho món ăn, phim, bài hát.",
+      "word": {
+        "en": "subject",
+        "ipa": "/ˈsʌbdʒɪkt/",
+        "vi": "môn học"
+      }
+    },
+    {
+      "id": "english-hard",
+      "cue": "Nói tiếng Anh khó nhưng bạn thích.",
+      "en": "English is *hard*, but I *like* it.",
+      "vi": "Tiếng Anh khó, nhưng mình thích.",
+      "bad": "English is hard, but I like.",
+      "tip": "Sau “like” cần nói rõ thích gì, ở đây là “it”.",
+      "word": {
+        "en": "hard",
+        "ipa": "/hɑːrd/",
+        "vi": "khó"
+      }
+    },
+    {
+      "id": "study-hour",
+      "cue": "Nói tối nào bạn cũng học một tiếng.",
+      "en": "I study for an *hour* every *night*.",
+      "vi": "Tối nào mình cũng học một tiếng.",
+      "bad": "I study one hour in every night.",
+      "tip": "Chữ “h” trong “hour” không đọc, nên là “an hour”.",
+      "word": {
+        "en": "hour",
+        "ipa": "/ˈaʊɚ/",
+        "vi": "tiếng, giờ"
+      }
+    },
+    {
+      "id": "good-luck",
+      "cue": "Chúc bạn mình thi tốt.",
+      "en": "Good *luck* with your *test*!",
+      "vi": "Chúc bạn thi tốt!",
+      "bad": "Wish you lucky with your test!",
+      "tip": "“Good luck with” + việc sắp làm.",
+      "word": {
+        "en": "luck",
+        "ipa": "/lʌk/",
+        "vi": "may mắn"
+      }
+    },
+    {
+      "id": "test-tomorrow",
+      "cue": "Nói mai bạn có bài kiểm tra.",
+      "en": "I have a *test* to*mor*row.",
+      "vi": "Mai mình có bài kiểm tra.",
+      "bad": "I have test tomorrow.",
+      "tip": "Đừng quên “a” trước “test”.",
+      "word": {
+        "en": "tomorrow",
+        "ipa": "/təˈmɑːroʊ/",
+        "vi": "ngày mai"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "What subject do you like?",
+      "vi": "Bạn thích môn nào?"
+    },
+    {
+      "phrase": "fav-subject"
+    },
+    {
+      "en": "Really? Math is so hard for me! How about English?",
+      "vi": "Thật à? Toán khó với mình lắm! Còn tiếng Anh thì sao?"
+    },
+    {
+      "phrase": "english-hard"
+    },
+    {
+      "en": "You speak well! Do you study a lot?",
+      "vi": "Bạn nói tốt mà! Bạn học nhiều không?"
+    },
+    {
+      "phrase": "study-hour"
+    },
+    {
+      "en": "Wow. I have a test today, and I'm not ready.",
+      "vi": "Ghê thật. Hôm nay mình có bài kiểm tra mà chưa sẵn sàng."
+    },
+    {
+      "phrase": "good-luck"
+    },
+    {
+      "en": "Thanks, I need it!",
+      "vi": "Cảm ơn, mình cần lắm!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Do you want to see a movie tonight?",
+      "vi": "Tối nay đi xem phim không?"
+    },
+    {
+      "phrase": "test-tomorrow"
+    },
+    {
+      "en": "Oh, is it the English test?",
+      "vi": "À, bài kiểm tra tiếng Anh à?"
+    },
+    {
+      "phrase": "english-hard"
+    },
+    {
+      "en": "Me too. Do you study every day?",
+      "vi": "Mình cũng vậy. Ngày nào bạn cũng học à?"
+    },
+    {
+      "phrase": "study-hour"
+    },
+    {
+      "en": "You'll be fine. I have a test tomorrow too, in math.",
+      "vi": "Bạn sẽ ổn thôi. Mai mình cũng có bài kiểm tra, môn toán."
+    },
+    {
+      "phrase": "good-luck"
+    },
+    {
+      "en": "You too!",
+      "vi": "Bạn cũng vậy nhé!"
+    }
+  ]
+}

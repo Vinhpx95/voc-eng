@@ -1,0 +1,140 @@
+{
+  "id": "ban-cung-lop",
+  "order": 104,
+  "level": 1,
+  "group": "hoc",
+  "name": "Làm quen bạn cùng lớp",
+  "place": "Ngày đầu đến lớp",
+  "who": "Bạn cùng lớp",
+  "phrases": [
+    {
+      "id": "seat-taken",
+      "cue": "Muốn ngồi vào ghế trống. Hỏi ghế có ai chưa.",
+      "en": "Is this seat *tak*en?",
+      "vi": "Chỗ này có ai ngồi chưa?",
+      "bad": "This seat have people?",
+      "tip": "“Taken” là đã có người. Nếu còn trống, người ta sẽ đáp “No”.",
+      "word": {
+        "en": "seat",
+        "ipa": "/siːt/",
+        "vi": "chỗ ngồi"
+      }
+    },
+    {
+      "id": "first-year",
+      "cue": "Nói bạn là sinh viên năm nhất.",
+      "en": "I'm a *first*-year *stu*dent.",
+      "vi": "Mình là sinh viên năm nhất.",
+      "bad": "I'm student year one.",
+      "tip": "Cả cụm “first-year” đứng trước “student”, và cần “a”.",
+      "word": {
+        "en": "student",
+        "ipa": "/ˈstuːdənt/",
+        "vi": "học sinh, sinh viên"
+      }
+    },
+    {
+      "id": "what-year",
+      "cue": "Hỏi bạn ấy học năm mấy.",
+      "en": "What *year* are you in?",
+      "vi": "Bạn học năm mấy?",
+      "bad": "What year you are?",
+      "tip": "“In” đứng cuối câu hỏi. Khi trả lời: “I'm in my second year.”",
+      "word": {
+        "en": "year",
+        "ipa": "/jɪr/",
+        "vi": "năm"
+      }
+    },
+    {
+      "id": "sit-together",
+      "cue": "Rủ bạn ấy ngồi cùng.",
+      "en": "Do you want to sit to*geth*er?",
+      "vi": "Bạn muốn ngồi cùng không?",
+      "bad": "You want sit together?",
+      "tip": "“Want to” + động từ, nói nhanh nghe như “wanna”.",
+      "word": {
+        "en": "together",
+        "ipa": "/təˈɡeðɚ/",
+        "vi": "cùng nhau"
+      }
+    },
+    {
+      "id": "add-facebook",
+      "cue": "Xin kết bạn trên Facebook.",
+      "en": "Can I *add* you on *Face*book?",
+      "vi": "Mình kết bạn Facebook với bạn được không?",
+      "bad": "Can I make friend Facebook with you?",
+      "tip": "“Add someone on” + tên mạng xã hội.",
+      "word": {
+        "en": "add",
+        "ipa": "/æd/",
+        "vi": "thêm"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "seat-taken"
+    },
+    {
+      "en": "No, go ahead. I'm Ben.",
+      "vi": "Chưa, bạn ngồi đi. Mình là Ben."
+    },
+    {
+      "phrase": "first-year"
+    },
+    {
+      "en": "Me too! I don't know anyone here.",
+      "vi": "Mình cũng vậy! Mình chưa quen ai ở đây."
+    },
+    {
+      "phrase": "add-facebook"
+    },
+    {
+      "en": "Sure! We have another class at ten.",
+      "vi": "Được chứ! 10 giờ mình có một lớp nữa."
+    },
+    {
+      "phrase": "sit-together"
+    },
+    {
+      "en": "Yes, let's do that.",
+      "vi": "Ừ, vậy đi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Hi! Are you new here?",
+      "vi": "Chào bạn! Bạn mới đến à?"
+    },
+    {
+      "phrase": "first-year"
+    },
+    {
+      "en": "Welcome!",
+      "vi": "Chào mừng bạn!"
+    },
+    {
+      "phrase": "what-year"
+    },
+    {
+      "en": "I'm in my second year. Come on, class is starting.",
+      "vi": "Mình năm hai. Đi thôi, sắp vào học rồi."
+    },
+    {
+      "phrase": "sit-together"
+    },
+    {
+      "en": "Sure. There are two seats here.",
+      "vi": "Được chứ. Ở đây có hai chỗ."
+    },
+    {
+      "phrase": "add-facebook"
+    },
+    {
+      "en": "Of course!",
+      "vi": "Tất nhiên rồi!"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "phim",
+  "order": 237,
+  "level": 2,
+  "group": "chung",
+  "name": "Nói về phim",
+  "place": "Vừa ra khỏi rạp phim",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "think-of-movie",
+      "cue": "Hỏi bạn ấy thấy phim thế nào.",
+      "en": "What did you *think* of the *mov*ie?",
+      "vi": "Bạn thấy phim thế nào?",
+      "bad": "How do you think about the movie?",
+      "tip": "Hỏi ý kiến là “What do you think of…?”, không dùng “how”.",
+      "word": {
+        "en": "movie",
+        "ipa": "/ˈmuːvi/",
+        "vi": "phim"
+      }
+    },
+    {
+      "id": "funny-but-long",
+      "cue": "Nói phim hài nhưng dài quá.",
+      "en": "It was *fun*ny, but too *long*.",
+      "vi": "Phim hài, nhưng dài quá.",
+      "bad": "It funny, but long too.",
+      "tip": "“Too” đứng trước tính từ là “quá”. Đứng cuối câu là “cũng”.",
+      "word": {
+        "en": "funny",
+        "ipa": "/ˈfʌni/",
+        "vi": "hài hước"
+      }
+    },
+    {
+      "id": "favorite-part",
+      "cue": "Nói đoạn bạn thích nhất là cái kết.",
+      "en": "My *fa*vorite part was the *end*ing.",
+      "vi": "Đoạn mình thích nhất là cái kết.",
+      "bad": "I like best is the ending.",
+      "tip": "“My favorite part” dùng được cho phim, sách, chuyến đi.",
+      "word": {
+        "en": "ending",
+        "ipa": "/ˈendɪŋ/",
+        "vi": "cái kết"
+      }
+    },
+    {
+      "id": "whats-it-about",
+      "cue": "Hỏi phim nói về gì.",
+      "en": "What's it a*bout*?",
+      "vi": "Phim nói về gì vậy?",
+      "bad": "What about it?",
+      "tip": "“What about it?” nghĩa là “Thì sao?”, nghe khó chịu.",
+      "word": {
+        "en": "about",
+        "ipa": "/əˈbaʊt/",
+        "vi": "về"
+      }
+    },
+    {
+      "id": "already-seen",
+      "cue": "Nói bạn xem phim đó rồi.",
+      "en": "I've al*read*y *seen* it.",
+      "vi": "Mình xem phim đó rồi.",
+      "bad": "I already see it.",
+      "tip": "Đã xem rồi: “I’ve already seen it”. Người Mỹ cũng nói “I already saw it”.",
+      "word": {
+        "en": "seen",
+        "ipa": "/siːn/",
+        "vi": "đã xem"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "phrase": "think-of-movie"
+    },
+    {
+      "en": "I loved it! And you?",
+      "vi": "Mình thích lắm! Còn bạn?"
+    },
+    {
+      "phrase": "funny-but-long"
+    },
+    {
+      "en": "Yes, almost three hours! But the actors were great.",
+      "vi": "Ừ, gần ba tiếng! Nhưng diễn viên đóng hay."
+    },
+    {
+      "phrase": "favorite-part"
+    },
+    {
+      "en": "Me too! There's a new one next week, “Blue Door”.",
+      "vi": "Mình cũng vậy! Tuần sau có phim mới, “Blue Door”."
+    },
+    {
+      "phrase": "whats-it-about"
+    },
+    {
+      "en": "A boy and his dog. Let's see it!",
+      "vi": "Về một cậu bé và chú chó. Mình đi xem nhé!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "What a movie! Did you like it?",
+      "vi": "Phim hay quá! Bạn thích không?"
+    },
+    {
+      "phrase": "funny-but-long"
+    },
+    {
+      "en": "That's true. Which part did you like?",
+      "vi": "Đúng thật. Bạn thích đoạn nào?"
+    },
+    {
+      "phrase": "favorite-part"
+    },
+    {
+      "en": "It was so sweet! Let's see “The Last Train” next week.",
+      "vi": "Đoạn đó cảm động thật! Tuần sau mình xem “The Last Train” đi."
+    },
+    {
+      "phrase": "already-seen"
+    },
+    {
+      "en": "Oh. How about “Blue Door”?",
+      "vi": "Ồ. Thế còn “Blue Door”?"
+    },
+    {
+      "phrase": "whats-it-about"
+    },
+    {
+      "en": "It's about a boy and his dog.",
+      "vi": "Về một cậu bé và chú chó."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "b2-tom-tat",
+  "order": 430,
+  "level": 4,
+  "group": "hoc",
+  "name": "Diễn đạt lại bằng lời của mình",
+  "place": "Giờ học kỹ năng viết",
+  "who": "Giáo viên",
+  "free": "Chọn một câu châm ngôn bạn thích, giải thích bằng lời của mình trong một phút và nói vì sao nó đúng hoặc sai.",
+  "phrases": [
+    {
+      "id": "b2-tom-tat-1",
+      "cue": "Nói cách khác: giấc ngủ quan trọng hơn.",
+      "en": "In *oth*er words, sleep matters *more*.",
+      "vi": "Nói cách khác, giấc ngủ quan trọng hơn ạ.",
+      "bad": "In other word, sleep is matter more.",
+      "tip": "“In other words” có “s”. “Matter” là động từ, không đi với “is”.",
+      "word": {
+        "en": "in other words",
+        "ipa": "/ɪn ˈʌðɚ wɝːdz/",
+        "vi": "nói cách khác"
+      }
+    },
+    {
+      "id": "b2-tom-tat-2",
+      "cue": "Nói ý chính của đoạn là nghỉ ngơi giúp nhớ lâu.",
+      "en": "The *main* idea is that *rest* helps memory.",
+      "vi": "Ý chính là nghỉ ngơi giúp ghi nhớ ạ.",
+      "bad": "The main idea is rest help memory.",
+      "tip": "“The main idea is that…”: thêm “that” cho rõ, và “rest helps” có “s”.",
+      "word": {
+        "en": "memory",
+        "ipa": "/ˈmeməri/",
+        "vi": "trí nhớ"
+      }
+    },
+    {
+      "id": "b2-tom-tat-3",
+      "cue": "Hỏi bạn có cần ghi nguồn không.",
+      "en": "Do I need to *cite* the *source*?",
+      "vi": "Em có cần ghi nguồn không ạ?",
+      "bad": "Do I need cite the source?",
+      "tip": "“Need to” + động từ. Dùng ý của người khác thì nên ghi nguồn.",
+      "word": {
+        "en": "cite",
+        "ipa": "/saɪt/",
+        "vi": "trích dẫn"
+      }
+    },
+    {
+      "id": "b2-tom-tat-4",
+      "cue": "Hỏi cách nói đó có bị giống bản gốc quá không.",
+      "en": "Is this too *close* to the o*rig*inal?",
+      "vi": "Viết vậy có giống bản gốc quá không ạ?",
+      "bad": "Is this too near with the original?",
+      "tip": "“Close to” là sát với, giống với. Không đi với “with”.",
+      "word": {
+        "en": "original",
+        "ipa": "/əˈrɪdʒənəl/",
+        "vi": "bản gốc"
+      }
+    },
+    {
+      "id": "b2-tom-tat-5",
+      "cue": "Nói để bạn thử diễn đạt lại.",
+      "en": "Let me try to re*phrase* that.",
+      "vi": "Để em thử diễn đạt lại ạ.",
+      "bad": "Let me try rephrase that.",
+      "tip": "“Try to” + động từ. “Rephrase” là nói lại bằng từ khác.",
+      "word": {
+        "en": "rephrase",
+        "ipa": "/ˌriːˈfreɪz/",
+        "vi": "diễn đạt lại"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "What is this paragraph about?",
+      "vi": "Đoạn này nói về gì?"
+    },
+    {
+      "phrase": "b2-tom-tat-2"
+    },
+    {
+      "en": "Good. The writer also says we shouldn't study all night. What does that mean?",
+      "vi": "Tốt. Tác giả còn nói không nên học thâu đêm. Vậy nghĩa là gì?"
+    },
+    {
+      "phrase": "b2-tom-tat-1"
+    },
+    {
+      "en": "Yes! Now write it in your notebook.",
+      "vi": "Đúng rồi! Giờ em viết vào vở đi."
+    },
+    {
+      "phrase": "b2-tom-tat-4"
+    },
+    {
+      "en": "A little. You used the same six words.",
+      "vi": "Hơi giống. Em dùng lại sáu từ y hệt."
+    },
+    {
+      "phrase": "b2-tom-tat-5"
+    },
+    {
+      "en": "Good. Use your own words this time.",
+      "vi": "Tốt. Lần này em dùng lời của mình nhé."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I like your summary, but this sentence is hard to follow.",
+      "vi": "Cô thích bài tóm tắt của em, nhưng câu này hơi khó hiểu."
+    },
+    {
+      "phrase": "b2-tom-tat-5"
+    },
+    {
+      "en": "Take your time. What did you want to say?",
+      "vi": "Em cứ từ từ. Ý em muốn nói là gì?"
+    },
+    {
+      "phrase": "b2-tom-tat-1"
+    },
+    {
+      "en": "Now I understand. But that idea isn't yours, is it?",
+      "vi": "Giờ thì cô hiểu. Nhưng ý đó không phải của em, đúng không?"
+    },
+    {
+      "phrase": "b2-tom-tat-3"
+    },
+    {
+      "en": "Yes, always. Write the author's name and the year.",
+      "vi": "Có, lúc nào cũng cần. Em ghi tên tác giả và năm."
+    },
+    {
+      "phrase": "b2-tom-tat-4"
+    },
+    {
+      "en": "No, it's fine. Well done.",
+      "vi": "Không, ổn rồi. Em làm tốt lắm."
+    }
+  ]
+}

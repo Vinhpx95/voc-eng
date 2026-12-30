@@ -1,0 +1,147 @@
+{
+  "id": "hom-qua",
+  "order": 211,
+  "level": 2,
+  "group": "chung",
+  "name": "Kể chuyện cuối tuần qua",
+  "place": "Sáng thứ Hai",
+  "who": "Một người bạn",
+  "phrases": [
+    {
+      "id": "do-on-saturday",
+      "cue": "Hỏi thứ Bảy bạn ấy đã làm gì.",
+      "en": "What did you *do* on *Sat*urday?",
+      "vi": "Thứ Bảy bạn làm gì?",
+      "bad": "What did you did on Saturday?",
+      "tip": "Đã có “did” thì động từ sau trở về nguyên mẫu.",
+      "word": {
+        "en": "did",
+        "ipa": "/dɪd/",
+        "vi": "đã làm (dùng để hỏi)"
+      }
+    },
+    {
+      "id": "stayed-home",
+      "cue": "Nói bạn ở nhà dọn dẹp.",
+      "en": "I stayed *home* and *cleaned*.",
+      "vi": "Mình ở nhà dọn dẹp.",
+      "bad": "I stay home and clean yesterday.",
+      "tip": "Kể chuyện đã qua thì cả hai động từ đều ở quá khứ: “stayed”, “cleaned”.",
+      "word": {
+        "en": "clean",
+        "ipa": "/kliːn/",
+        "vi": "dọn dẹp"
+      }
+    },
+    {
+      "id": "went-to-lake",
+      "cue": "Kể bạn đi hồ với mấy anh chị em họ.",
+      "en": "I *went* to the *lake* with my *cous*ins.",
+      "vi": "Mình đi hồ với mấy anh chị em họ.",
+      "bad": "I go to the lake with my cousins last week.",
+      "tip": "Quá khứ của “go” là “went”, không thêm “-ed”.",
+      "word": {
+        "en": "went",
+        "ipa": "/went/",
+        "vi": "đã đi"
+      }
+    },
+    {
+      "id": "great-time",
+      "cue": "Nói cả nhóm đã chơi rất vui.",
+      "en": "We had a *great* *time*.",
+      "vi": "Bọn mình chơi vui lắm.",
+      "bad": "We have a great time yesterday.",
+      "tip": "Quá khứ của “have” là “had”.",
+      "word": {
+        "en": "great",
+        "ipa": "/ɡreɪt/",
+        "vi": "tuyệt vời"
+      }
+    },
+    {
+      "id": "didnt-rain",
+      "cue": "Nói may mà trời không mưa.",
+      "en": "*Luck*ily, it didn't *rain*.",
+      "vi": "May mà trời không mưa.",
+      "bad": "Luckily, it didn't rained.",
+      "tip": "Sau “didn’t” động từ giữ nguyên.",
+      "word": {
+        "en": "luckily",
+        "ipa": "/ˈlʌkɪli/",
+        "vi": "may mắn là"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi! How was your weekend?",
+      "vi": "Chào! Cuối tuần của bạn thế nào?"
+    },
+    {
+      "phrase": "went-to-lake"
+    },
+    {
+      "en": "Nice! Was it fun?",
+      "vi": "Hay quá! Có vui không?"
+    },
+    {
+      "phrase": "great-time"
+    },
+    {
+      "en": "There were dark clouds here on Saturday.",
+      "vi": "Thứ Bảy ở đây mây đen kịt."
+    },
+    {
+      "phrase": "didnt-rain"
+    },
+    {
+      "en": "That's good.",
+      "vi": "Vậy thì tốt."
+    },
+    {
+      "phrase": "do-on-saturday"
+    },
+    {
+      "en": "Nothing much. I watched TV all day.",
+      "vi": "Chẳng làm gì mấy. Mình xem TV cả ngày."
+    }
+  ],
+  "talk2": [
+    {
+      "phrase": "do-on-saturday"
+    },
+    {
+      "en": "I went shopping. How about you?",
+      "vi": "Mình đi mua sắm. Còn bạn?"
+    },
+    {
+      "phrase": "stayed-home"
+    },
+    {
+      "en": "Me too, on Sunday. Did you go out at all?",
+      "vi": "Chủ nhật mình cũng vậy. Thế bạn có đi đâu không?"
+    },
+    {
+      "phrase": "went-to-lake"
+    },
+    {
+      "en": "On Sunday? The sky was so dark!",
+      "vi": "Chủ nhật à? Hôm đó trời tối lắm mà!"
+    },
+    {
+      "phrase": "didnt-rain"
+    },
+    {
+      "en": "Lucky you! How was it?",
+      "vi": "May thế! Đi thế nào?"
+    },
+    {
+      "phrase": "great-time"
+    },
+    {
+      "en": "Take me with you next time!",
+      "vi": "Lần sau cho mình đi với!"
+    }
+  ]
+}

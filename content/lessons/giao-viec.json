@@ -1,0 +1,144 @@
+{
+  "id": "giao-viec",
+  "order": 321,
+  "level": 3,
+  "group": "lam",
+  "name": "Giao việc cho người khác",
+  "place": "Phân việc trong nhóm",
+  "who": "Đồng nghiệp",
+  "phrases": [
+    {
+      "id": "could-you-handle",
+      "cue": "Nhờ bạn ấy phụ trách phần đặt chỗ.",
+      "en": "Could you *han*dle the *book*ings?",
+      "vi": "Bạn phụ trách phần đặt chỗ được không?",
+      "bad": "Could you handle with the bookings?",
+      "tip": "“Handle” + việc, không có “with”. “Deal with” thì có.",
+      "word": {
+        "en": "handle",
+        "ipa": "/ˈhændəl/",
+        "vi": "phụ trách, xử lý"
+      }
+    },
+    {
+      "id": "top-priority",
+      "cue": "Nói việc này cần ưu tiên nhất.",
+      "en": "This is our top pri*or*ity.",
+      "vi": "Việc này cần ưu tiên nhất.",
+      "bad": "This is our most priority.",
+      "tip": "“Top priority” là ưu tiên hàng đầu. Học nguyên cụm.",
+      "word": {
+        "en": "priority",
+        "ipa": "/praɪˈɔːrəti/",
+        "vi": "sự ưu tiên"
+      }
+    },
+    {
+      "id": "need-by-noon",
+      "cue": "Nói bạn cần xong trước trưa mai.",
+      "en": "I need it by *noon* tomorrow.",
+      "vi": "Mình cần xong trước trưa mai.",
+      "bad": "I need it until noon tomorrow.",
+      "tip": "“By noon” là chậm nhất 12 giờ trưa. “Until noon” là kéo dài đến 12 giờ trưa.",
+      "word": {
+        "en": "noon",
+        "ipa": "/nuːn/",
+        "vi": "12 giờ trưa"
+      }
+    },
+    {
+      "id": "let-me-know-stuck",
+      "cue": "Dặn: vướng ở đâu thì báo bạn.",
+      "en": "Let me *know* if you get *stuck*.",
+      "vi": "Vướng ở đâu thì báo mình nhé.",
+      "bad": "Let me know if you are get stuck.",
+      "tip": "“Get stuck” là bị vướng, không làm tiếp được.",
+      "word": {
+        "en": "stuck",
+        "ipa": "/stʌk/",
+        "vi": "bị vướng, mắc kẹt"
+      }
+    },
+    {
+      "id": "does-that-sound",
+      "cue": "Hỏi làm vậy có ổn không.",
+      "en": "Does that sound *OK* to you?",
+      "vi": "Bạn thấy vậy có ổn không?",
+      "bad": "Is that sound OK to you?",
+      "tip": "Hỏi lại để người nhận việc có dịp nói thật.",
+      "word": {
+        "en": "sound",
+        "ipa": "/saʊnd/",
+        "vi": "nghe có vẻ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "The company trip is next month. How can I help?",
+      "vi": "Tháng sau công ty đi chơi rồi. Mình giúp gì được?"
+    },
+    {
+      "phrase": "could-you-handle"
+    },
+    {
+      "en": "Sure. I've never booked for so many people, though.",
+      "vi": "Được. Nhưng mình chưa đặt cho nhiều người thế bao giờ."
+    },
+    {
+      "phrase": "let-me-know-stuck"
+    },
+    {
+      "en": "Thanks. When do you need everything?",
+      "vi": "Cảm ơn. Bao giờ bạn cần xong?"
+    },
+    {
+      "phrase": "need-by-noon"
+    },
+    {
+      "en": "Wow, that's soon.",
+      "vi": "Ồ, gấp thế."
+    },
+    {
+      "phrase": "does-that-sound"
+    },
+    {
+      "en": "Yes, I'll start right away.",
+      "vi": "Ổn, mình làm ngay đây."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "I have a lot to do. Where should I start?",
+      "vi": "Mình nhiều việc quá. Nên bắt đầu từ đâu nhỉ?"
+    },
+    {
+      "phrase": "could-you-handle"
+    },
+    {
+      "en": "OK. Is that more important than the report?",
+      "vi": "Được. Việc đó quan trọng hơn báo cáo à?"
+    },
+    {
+      "phrase": "top-priority"
+    },
+    {
+      "en": "I see. Do you need it this week?",
+      "vi": "Mình hiểu rồi. Tuần này bạn cần à?"
+    },
+    {
+      "phrase": "need-by-noon"
+    },
+    {
+      "en": "Then I'll do the report on Friday.",
+      "vi": "Vậy báo cáo thì thứ Sáu mình làm."
+    },
+    {
+      "phrase": "let-me-know-stuck"
+    },
+    {
+      "en": "Thanks, I will.",
+      "vi": "Cảm ơn, mình sẽ báo."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "b2-so-lieu",
+  "order": 409,
+  "level": 4,
+  "group": "hoc",
+  "name": "Trình bày kết quả nghiên cứu",
+  "place": "Buổi báo cáo đề tài",
+  "who": "Giáo viên",
+  "free": "Bạn khảo sát 50 học sinh: 40 em thiếu ngủ, đa số hay dùng điện thoại buổi tối. Trình bày kết quả trong một phút cho người chưa biết gì.",
+  "phrases": [
+    {
+      "id": "b2-so-lieu-1",
+      "cue": "Nói kết quả cho thấy có mối liên hệ rõ ràng.",
+      "en": "The results *show* a clear con*nec*tion.",
+      "vi": "Kết quả cho thấy có mối liên hệ rõ ràng ạ.",
+      "bad": "The results shows a clear connection.",
+      "tip": "“Results” số nhiều nên “show” không thêm “s”.",
+      "word": {
+        "en": "connection",
+        "ipa": "/kəˈnekʃən/",
+        "vi": "mối liên hệ"
+      }
+    },
+    {
+      "id": "b2-so-lieu-2",
+      "cue": "Nói bốn trên năm học sinh ngủ thiếu.",
+      "en": "*Four* out of *five* students don't sleep e*nough*.",
+      "vi": "Cứ năm học sinh thì bốn bạn ngủ không đủ ạ.",
+      "bad": "Four on five students don't sleep enough.",
+      "tip": "Tỉ lệ nói bằng “out of”: “four out of five”.",
+      "word": {
+        "en": "out of",
+        "ipa": "/ˈaʊt əv/",
+        "vi": "trên (tỉ lệ)"
+      }
+    },
+    {
+      "id": "b2-so-lieu-3",
+      "cue": "Nói điều đó không có nghĩa cái này gây ra cái kia.",
+      "en": "That doesn't mean *one* causes the *oth*er.",
+      "vi": "Điều đó không có nghĩa cái này gây ra cái kia ạ.",
+      "bad": "That isn't mean one causes the other.",
+      "tip": "“Mean” là động từ nên phủ định bằng “doesn’t”.",
+      "word": {
+        "en": "cause",
+        "ipa": "/kɔːz/",
+        "vi": "gây ra"
+      }
+    },
+    {
+      "id": "b2-so-lieu-4",
+      "cue": "Nêu hạn chế: số người tham gia còn ít.",
+      "en": "One *lim*itation is the small *sam*ple.",
+      "vi": "Một hạn chế là số người tham gia còn ít ạ.",
+      "bad": "One limit is that few sample.",
+      "tip": "“Limitation” là hạn chế của nghiên cứu. “Sample” là nhóm người được khảo sát.",
+      "word": {
+        "en": "limitation",
+        "ipa": "/ˌlɪmɪˈteɪʃən/",
+        "vi": "hạn chế"
+      }
+    },
+    {
+      "id": "b2-so-lieu-5",
+      "cue": "Nói cần nghiên cứu thêm.",
+      "en": "More *re*search is *need*ed.",
+      "vi": "Cần nghiên cứu thêm ạ.",
+      "bad": "More research need.",
+      "tip": "Nghiên cứu là thứ được cần đến nên dùng bị động: “is needed”.",
+      "word": {
+        "en": "research",
+        "ipa": "/ˈriːsɝːtʃ/",
+        "vi": "nghiên cứu"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "So you studied sleep and phones. What did you find?",
+      "vi": "Em nghiên cứu về giấc ngủ và điện thoại. Em tìm ra điều gì?"
+    },
+    {
+      "phrase": "b2-so-lieu-1"
+    },
+    {
+      "en": "So phones make people sleep badly?",
+      "vi": "Vậy điện thoại làm người ta ngủ kém à?"
+    },
+    {
+      "phrase": "b2-so-lieu-3"
+    },
+    {
+      "en": "Good, that's careful thinking. Is there a problem with your study?",
+      "vi": "Tốt, em suy nghĩ cẩn thận đấy. Nghiên cứu có điểm yếu nào không?"
+    },
+    {
+      "phrase": "b2-so-lieu-4"
+    },
+    {
+      "en": "Yes, fifty people is not many. So what's next?",
+      "vi": "Ừ, 50 người thì không nhiều. Vậy tiếp theo là gì?"
+    },
+    {
+      "phrase": "b2-so-lieu-5"
+    },
+    {
+      "en": "I hope you'll do it yourself!",
+      "vi": "Cô mong em sẽ tự làm!"
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Give me one number I will remember.",
+      "vi": "Cho cô một con số dễ nhớ đi."
+    },
+    {
+      "phrase": "b2-so-lieu-2"
+    },
+    {
+      "en": "That's a lot! Does it have anything to do with their phones?",
+      "vi": "Nhiều thế! Có liên quan gì đến điện thoại không?"
+    },
+    {
+      "phrase": "b2-so-lieu-1"
+    },
+    {
+      "en": "Then we should ban phones, right?",
+      "vi": "Vậy nên cấm điện thoại, đúng không?"
+    },
+    {
+      "phrase": "b2-so-lieu-3"
+    },
+    {
+      "en": "Fair enough. Can we trust this number for the whole country?",
+      "vi": "Cũng đúng. Con số này có dùng cho cả nước được không?"
+    },
+    {
+      "phrase": "b2-so-lieu-4"
+    },
+    {
+      "en": "Thank you for being honest about that.",
+      "vi": "Cảm ơn em đã nói thật."
+    }
+  ]
+}

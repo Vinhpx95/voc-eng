@@ -1,0 +1,140 @@
+{
+  "id": "hoi-duong",
+  "order": 117,
+  "level": 1,
+  "group": "chung",
+  "name": "Hỏi đường",
+  "place": "Trên phố",
+  "who": "Người đi đường",
+  "phrases": [
+    {
+      "id": "im-lost",
+      "cue": "Nói rằng hình như bạn bị lạc.",
+      "en": "I think I'm *lost*.",
+      "vi": "Hình như tôi bị lạc.",
+      "bad": "I think I lost.",
+      "tip": "“I’m lost” là bị lạc. “I lost” là tôi đã thua hoặc làm mất.",
+      "word": {
+        "en": "lost",
+        "ipa": "/lɔːst/",
+        "vi": "bị lạc"
+      }
+    },
+    {
+      "id": "get-station",
+      "cue": "Hỏi đường đến nhà ga.",
+      "en": "How do I *get* to the *sta*tion?",
+      "vi": "Đi đến nhà ga thế nào?",
+      "bad": "How to go to the station?",
+      "tip": "Khi hỏi cần “How do I…”. “Get to” là đến được nơi nào đó.",
+      "word": {
+        "en": "station",
+        "ipa": "/ˈsteɪʃən/",
+        "vi": "nhà ga, trạm"
+      }
+    },
+    {
+      "id": "turn-left",
+      "cue": "Nhắc lại cho chắc: rẽ trái ở đèn giao thông.",
+      "en": "So I turn *left* at the *light*, right?",
+      "vi": "Vậy tôi rẽ trái ở chỗ đèn giao thông, đúng không?",
+      "bad": "So I turn to left at the light?",
+      "tip": "“Turn left” không có “to”. “Right?” ở cuối nghĩa là đúng không.",
+      "word": {
+        "en": "left",
+        "ipa": "/left/",
+        "vi": "bên trái"
+      }
+    },
+    {
+      "id": "is-it-far",
+      "cue": "Hỏi chỗ đó có xa không.",
+      "en": "Is it *far* from here?",
+      "vi": "Có xa đây không?",
+      "bad": "Is far from here?",
+      "tip": "Tiếng Anh cần chủ ngữ “it” dù tiếng Việt không nói.",
+      "word": {
+        "en": "far",
+        "ipa": "/fɑːr/",
+        "vi": "xa"
+      }
+    },
+    {
+      "id": "walk-there",
+      "cue": "Hỏi có đi bộ đến đó được không.",
+      "en": "Can I *walk* there?",
+      "vi": "Tôi đi bộ đến đó được không?",
+      "bad": "Can I walk to there?",
+      "tip": "Trước “there” và “here” không cần “to”.",
+      "word": {
+        "en": "walk",
+        "ipa": "/wɔːk/",
+        "vi": "đi bộ"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "Hi, do you need help?",
+      "vi": "Chào bạn, bạn cần giúp không?"
+    },
+    {
+      "phrase": "im-lost"
+    },
+    {
+      "en": "Where do you want to go?",
+      "vi": "Bạn muốn đi đâu?"
+    },
+    {
+      "phrase": "get-station"
+    },
+    {
+      "en": "Go straight and turn left at the light.",
+      "vi": "Đi thẳng rồi rẽ trái ở đèn giao thông."
+    },
+    {
+      "phrase": "turn-left"
+    },
+    {
+      "en": "Yes, that's right.",
+      "vi": "Đúng rồi."
+    },
+    {
+      "phrase": "is-it-far"
+    },
+    {
+      "en": "No, it's about five minutes.",
+      "vi": "Không, khoảng 5 phút thôi."
+    }
+  ],
+  "talk2": [
+    {
+      "phrase": "get-station"
+    },
+    {
+      "en": "It's on Park Street, next to the hospital.",
+      "vi": "Ở đường Park, cạnh bệnh viện."
+    },
+    {
+      "phrase": "walk-there"
+    },
+    {
+      "en": "Yes. Go down this street, then turn left at the light.",
+      "vi": "Được. Đi dọc đường này rồi rẽ trái ở đèn giao thông."
+    },
+    {
+      "phrase": "turn-left"
+    },
+    {
+      "en": "Exactly.",
+      "vi": "Chính xác."
+    },
+    {
+      "phrase": "is-it-far"
+    },
+    {
+      "en": "A little. It takes twenty minutes.",
+      "vi": "Hơi xa. Mất 20 phút."
+    }
+  ]
+}

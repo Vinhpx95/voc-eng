@@ -1,0 +1,145 @@
+{
+  "id": "b2-giai-thich",
+  "order": 433,
+  "level": 4,
+  "group": "chung",
+  "name": "Giải thích điều phức tạp",
+  "place": "Bạn hỏi về công việc của mình",
+  "who": "Bố của bạn mình",
+  "free": "Giải thích cho ông bà nghe trí tuệ nhân tạo là gì trong một phút, không dùng từ chuyên môn nào.",
+  "phrases": [
+    {
+      "id": "b2-giai-thich-1",
+      "cue": "Nói đơn giản thì bạn dạy máy tính nhận ra ảnh.",
+      "en": "In *sim*ple terms, I teach com*put*ers to recognize *pic*tures.",
+      "vi": "Nói đơn giản thì cháu dạy máy tính nhận ra hình ảnh.",
+      "bad": "In simple words speaking, I teach computers recognize pictures.",
+      "tip": "“In simple terms” là nói cho dễ hiểu. “Teach” + ai + “to” + động từ.",
+      "word": {
+        "en": "recognize",
+        "ipa": "/ˈrekəɡnaɪz/",
+        "vi": "nhận ra"
+      }
+    },
+    {
+      "id": "b2-giai-thich-2",
+      "cue": "Bảo hãy hình dung nó như dạy một đứa trẻ.",
+      "en": "*Think* of it like teaching a *child*.",
+      "vi": "Bác cứ hình dung như dạy một đứa trẻ.",
+      "bad": "Think it like teach a child.",
+      "tip": "“Think of it like” + -ing hoặc danh từ. So sánh giúp người nghe hiểu nhanh.",
+      "word": {
+        "en": "think of",
+        "ipa": "/ˈθɪŋk əv/",
+        "vi": "hình dung, nghĩ về"
+      }
+    },
+    {
+      "id": "b2-giai-thich-3",
+      "cue": "Giải thích: nó càng xem nhiều thì càng giỏi.",
+      "en": "The *more* it sees, the *bet*ter it gets.",
+      "vi": "Nó càng xem nhiều thì càng giỏi.",
+      "bad": "More it sees, more better it gets.",
+      "tip": "“The more…, the better…”: hai vế đều cần “the”.",
+      "word": {
+        "en": "the more",
+        "ipa": "/ðə ˈmɔːr/",
+        "vi": "càng nhiều"
+      }
+    },
+    {
+      "id": "b2-giai-thich-4",
+      "cue": "Hỏi giải thích vậy có dễ hiểu không.",
+      "en": "Am I making *sense*?",
+      "vi": "Cháu nói vậy có dễ hiểu không ạ?",
+      "bad": "Am I making a sense?",
+      "tip": "“Make sense” không có “a”. Hỏi vậy lịch sự hơn “Do you understand?”.",
+      "word": {
+        "en": "sense",
+        "ipa": "/sens/",
+        "vi": "ý nghĩa, sự dễ hiểu"
+      }
+    },
+    {
+      "id": "b2-giai-thich-5",
+      "cue": "Xin phép giải thích theo cách khác.",
+      "en": "Let me put it an*oth*er way.",
+      "vi": "Để cháu nói theo cách khác.",
+      "bad": "Let me say by another way.",
+      "tip": "“Put it” ở đây là diễn đạt. “Another way” không cần giới từ.",
+      "word": {
+        "en": "put",
+        "ipa": "/pʊt/",
+        "vi": "diễn đạt"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "So what do you do all day on that computer?",
+      "vi": "Thế cả ngày cháu làm gì trên cái máy tính đó?"
+    },
+    {
+      "phrase": "b2-giai-thich-1"
+    },
+    {
+      "en": "Teach a machine? How is that possible?",
+      "vi": "Dạy cái máy à? Làm thế nào được?"
+    },
+    {
+      "phrase": "b2-giai-thich-2"
+    },
+    {
+      "en": "Children learn from many examples. Is it the same?",
+      "vi": "Trẻ con học từ nhiều ví dụ. Cái này cũng thế à?"
+    },
+    {
+      "phrase": "b2-giai-thich-3"
+    },
+    {
+      "en": "Hmm. So it needs to see a lot of pictures.",
+      "vi": "Ừm. Vậy là nó phải xem thật nhiều ảnh."
+    },
+    {
+      "phrase": "b2-giai-thich-4"
+    },
+    {
+      "en": "Yes! Now I can tell my friends.",
+      "vi": "Có! Giờ bác kể cho bạn bè được rồi."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "My son says you work with smart machines.",
+      "vi": "Con trai bác bảo cháu làm việc với máy thông minh."
+    },
+    {
+      "phrase": "b2-giai-thich-1"
+    },
+    {
+      "en": "Recognize? I don't get it. A computer has no eyes.",
+      "vi": "Nhận ra á? Bác không hiểu. Máy tính làm gì có mắt."
+    },
+    {
+      "phrase": "b2-giai-thich-5"
+    },
+    {
+      "en": "Please do.",
+      "vi": "Cháu nói đi."
+    },
+    {
+      "phrase": "b2-giai-thich-2"
+    },
+    {
+      "en": "Ah, so you show it a cat many times?",
+      "vi": "À, vậy là cháu cho nó xem con mèo nhiều lần?"
+    },
+    {
+      "phrase": "b2-giai-thich-3"
+    },
+    {
+      "en": "That's amazing. You're a teacher, then!",
+      "vi": "Hay thật. Vậy cháu là giáo viên rồi!"
+    }
+  ]
+}

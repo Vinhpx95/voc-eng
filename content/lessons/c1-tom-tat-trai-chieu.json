@@ -1,0 +1,152 @@
+{
+  "id": "c1-tom-tat-trai-chieu",
+  "order": 517,
+  "level": 5,
+  "group": "hoc",
+  "name": "Tóm tắt ý kiến trái chiều",
+  "place": "Buổi học về giáo dục trực tuyến",
+  "who": "Thầy giáo",
+  "free": "Bạn vừa đọc hai bài báo: một bài khen học thêm, một bài phản đối. Nói một phút để tóm tắt công bằng cả hai bên cho người chưa đọc, rồi mới cho biết bạn nghiêng về bên nào.",
+  "phrases": [
+    {
+      "id": "c1-tom-tat-trai-chieu-1",
+      "cue": "Mở đầu: nói chung có hai phe về chuyện này.",
+      "en": "*Broad*ly speaking, there are *two* camps on this.",
+      "vi": "Nói chung thì có hai phe về chuyện này ạ.",
+      "bad": "Broad speaking, there are two camps on this.",
+      "tip": "Dùng trạng từ “broadly” trước “speaking”. Cụm này báo trước rằng bạn đang lược bớt chi tiết.",
+      "word": {
+        "en": "camp",
+        "ipa": "/kæmp/",
+        "vi": "phe, nhóm cùng quan điểm"
+      }
+    },
+    {
+      "id": "c1-tom-tat-trai-chieu-2",
+      "cue": "Nêu hai bên: người ủng hộ nói tiết kiệm tiền, người phản đối lo về chất lượng.",
+      "en": "Supporters say it saves *mon*ey, while *crit*ics worry about *qual*ity.",
+      "vi": "Người ủng hộ nói là tiết kiệm tiền, còn người phản đối lo về chất lượng ạ.",
+      "bad": "Supporters say it saves money, while critics worry quality.",
+      "tip": "“Worry about” + điều lo lắng, không bỏ “about”. “While” đặt hai ý ngang nhau, không thiên vị bên nào.",
+      "word": {
+        "en": "critic",
+        "ipa": "/ˈkrɪtɪk/",
+        "vi": "người phản đối, người phê bình"
+      }
+    },
+    {
+      "id": "c1-tom-tat-trai-chieu-3",
+      "cue": "Chỉ ra điểm khác nhau: thầy cô còn quan trọng đến mức nào.",
+      "en": "Where they *dif*fer is how much *teach*ers still matter.",
+      "vi": "Họ khác nhau ở chỗ thầy cô còn quan trọng đến mức nào ạ.",
+      "bad": "Where do they differ is how much teachers still matter.",
+      "tip": "“Where they differ” là chủ ngữ của câu nên không đảo ngữ. Dùng để chỉ ra gốc của bất đồng.",
+      "word": {
+        "en": "differ",
+        "ipa": "/ˈdɪfɚ/",
+        "vi": "khác nhau"
+      }
+    },
+    {
+      "id": "c1-tom-tat-trai-chieu-4",
+      "cue": "Nêu điểm chung bất ngờ: lạ là cả hai bên đều đồng ý sinh viên cần được hỗ trợ thêm.",
+      "en": "Oddly e*nough*, both sides a*gree* that students need more support.",
+      "vi": "Lạ là cả hai bên đều đồng ý rằng sinh viên cần được hỗ trợ thêm ạ.",
+      "bad": "Oddly enough, both sides are agree that students need more support.",
+      "tip": "“Agree” là động từ, không dùng với “are”. “Oddly enough” khiến người nghe chú ý đến điểm chung bất ngờ.",
+      "word": {
+        "en": "oddly enough",
+        "ipa": "/ˌɑːdli ɪˈnʌf/",
+        "vi": "lạ là, kỳ lạ thay"
+      }
+    },
+    {
+      "id": "c1-tom-tat-trai-chieu-5",
+      "cue": "Cho biết nếu phải chọn thì bạn nghiêng về quan điểm thứ hai.",
+      "en": "If I had to *choose*, I'd lean toward the *sec*ond view.",
+      "vi": "Nếu phải chọn thì em nghiêng về quan điểm thứ hai ạ.",
+      "bad": "If I had to choose, I'd lean on the second view.",
+      "tip": "“Lean toward” là nghiêng về, “lean on” là dựa vào. “If I had to” cho thấy bạn vẫn tôn trọng bên kia.",
+      "word": {
+        "en": "lean toward",
+        "ipa": "/ˈliːn tɔːrd/",
+        "vi": "nghiêng về"
+      }
+    }
+  ],
+  "talk": [
+    {
+      "en": "You've read all the articles on online degrees. What's the big picture?",
+      "vi": "Em đọc hết các bài về bằng đại học trực tuyến rồi. Bức tranh chung thế nào?"
+    },
+    {
+      "phrase": "c1-tom-tat-trai-chieu-1"
+    },
+    {
+      "en": "And what does each one say?",
+      "vi": "Thế mỗi phe nói gì?"
+    },
+    {
+      "phrase": "c1-tom-tat-trai-chieu-2"
+    },
+    {
+      "en": "That's what they say. But what's the real disagreement?",
+      "vi": "Đấy là điều họ nói ra. Nhưng bất đồng thật sự là gì?"
+    },
+    {
+      "phrase": "c1-tom-tat-trai-chieu-3"
+    },
+    {
+      "en": "Interesting. Do they have anything in common?",
+      "vi": "Thú vị đấy. Họ có điểm chung nào không?"
+    },
+    {
+      "phrase": "c1-tom-tat-trai-chieu-4"
+    },
+    {
+      "en": "Put that in your introduction. And where do you stand?",
+      "vi": "Em đưa ý đó vào phần mở bài nhé. Còn em đứng về bên nào?"
+    },
+    {
+      "phrase": "c1-tom-tat-trai-chieu-5"
+    },
+    {
+      "en": "Good. Just save your own view for the end.",
+      "vi": "Tốt. Em cứ để dành quan điểm của mình cho phần cuối."
+    }
+  ],
+  "talk2": [
+    {
+      "en": "Our school may replace some classes with videos. Why are people arguing about it?",
+      "vi": "Trường mình có thể thay một số lớp bằng video. Sao mọi người lại tranh cãi về chuyện đó?"
+    },
+    {
+      "phrase": "c1-tom-tat-trai-chieu-2"
+    },
+    {
+      "en": "But a good video can teach as well as a person.",
+      "vi": "Nhưng một video tốt có thể dạy hay không kém người thật."
+    },
+    {
+      "phrase": "c1-tom-tat-trai-chieu-3"
+    },
+    {
+      "en": "Then I suppose they'll never agree on anything.",
+      "vi": "Thế thì chắc họ chẳng bao giờ đồng ý với nhau điều gì."
+    },
+    {
+      "phrase": "c1-tom-tat-trai-chieu-4"
+    },
+    {
+      "en": "That's a good place to start. Personally, I'm with the critics. And you?",
+      "vi": "Bắt đầu từ đó là tốt. Riêng tôi thì đứng về phe phản đối. Còn em?"
+    },
+    {
+      "phrase": "c1-tom-tat-trai-chieu-5"
+    },
+    {
+      "en": "Then we're on the same side.",
+      "vi": "Vậy là thầy trò mình cùng phe rồi."
+    }
+  ]
+}
