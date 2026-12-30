@@ -2,6 +2,8 @@ node_modules/
 dist/
 dist-preview/
 dist-github/
+# Bản vẽ gốc của Voc-Lang HSK, không đưa lên repo công khai
+linh-vat/nguon/
 .astro/
 .wrangler/
 .env*

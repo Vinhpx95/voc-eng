@@ -47,6 +47,7 @@ button:disabled{opacity:.3;cursor:default}
 .hero{background:var(--primary);color:var(--onprimary);padding:max(28px,env(safe-area-inset-top,0px)) 20px 0;display:grid;gap:12px;overflow:hidden}
 .hero :focus-visible{outline-color:#fff}.hero h1{font-size:clamp(30px,8.500vw,38px)}.hero .btn{margin-top:8px}
 .scene{display:block;width:100%;max-height:200px;margin-top:6px}
+.mascot{display:block;width:150px;height:auto;margin-left:-6px}
 .picks{display:grid;gap:10px;margin-top:8px}
 .pick{display:grid;gap:2px;text-align:left;background:var(--card);color:var(--ink);box-shadow:var(--shadow);border-radius:18px;padding:14px 18px;min-height:64px}
 .pick strong{font-size:19px;font-weight:600}.pick span{font-size:15px;color:var(--mute)}

@@ -7,9 +7,11 @@ import type { LessonMeta, Track } from '../lib/types';
 import { base, preview, site } from '../site';
 import * as cloud from './cloud';
 import { html, icons, Safe, stress } from './html';
+import khen from '../../linh-vat/svg/khen.svg?raw';
 import { scene } from './scene';
 import { now, onOtherTab, replace, reset, save, skipDay, state } from './store';
 
+const mascot = new Safe(khen.replace('<svg ', '<svg class="mascot" aria-hidden="true" '));
 const app = document.getElementById('app')!;
 const live = document.getElementById('live')!;
 type View = 'hom-nay' | 'bai-hoc' | 'tien-do' | 'hoc' | 'dang-nhap';
@@ -116,7 +118,7 @@ function account() {
   <div class="split wrap"><button class="btn quiet" data-a="logout">Đăng xuất</button><button class="btn quiet" data-a="erase">${sure === 'erase' ? 'Bấm lần nữa để xóa tài khoản' : 'Xóa tài khoản'}</button></div></div>`;
 }
 function loginPage() {
-  return html`<section class="hero login"><p class="brand">${site.name}</p><h1>Đăng nhập để học tiếp</h1>
+  return html`<section class="hero login"><p class="brand">${site.name}</p>${mascot}<h1>Đăng nhập để học tiếp</h1>
   <p>${want ? `Bài “${want.name}” cần đăng nhập. ` : ''}Tiến độ của bạn được giữ lại và học tiếp được trên máy khác.</p>${noteBox()}
   ${cloud.inAppBrowser ? html`<p class="note">${OPEN_OUTSIDE}</p>` : google()}
   <p><small>Web chỉ nhận tên, email và ảnh đại diện từ Google. Bản thu âm không rời khỏi máy bạn.</small></p>
@@ -174,7 +176,7 @@ function done(s: Session): [Safe, Safe] {
   const last = s.acted.at(-1), end = last && !('phrase' in last) && last;
   const soon = Math.min(...s.ids.filter((i) => state.items[i]).map((i) => P.daysUntil(state.items[i].c.due, now())));
   return [html`<div class="finish">${end && html`<div class="talk"><p class="bub a" lang="en">${end.en}</p></div>`}
-  <h1>${s.review ? 'Ôn xong rồi' : s.hard.length ? `Bạn nói được ${s.said.length}/${s.turns.length} lượt` : 'Bạn nói được cả đoạn'}</h1>
+  ${mascot}<h1>${s.review ? 'Ôn xong rồi' : s.hard.length ? `Bạn nói được ${s.said.length}/${s.turns.length} lượt` : 'Bạn nói được cả đoạn'}</h1>
   <p>${s.review ? `${s.forgot.length ? `Nhớ ngay ${s.ids.length - s.forgot.length}/${s.ids.length} câu. ` : 'Bạn nhớ hết các câu. '}` : s.hard.length ? 'Câu chưa trôi sẽ ôn lại vào ngày mai. ' : ''}${soon > 0 && !s.hard.length ? `Lần ôn gần nhất: ${inDays(soon)}.` : ''}</p>
   ${levelUp > 0 && html`<p class="note"><strong>Đã mở cấp ${levelUp}: ${levels[levelUp - 1].name}</strong></p>`}</div>${s.lesson?.free && freeTalk(s.lesson.free)}`,
   html`${next && html`<a class="btn go big" href="${next.href}">${next.name}</a>`}${!(next && s.lesson?.free) && html`<a class="btn quiet big" href="#hom-nay">Về trang chính</a>`}`];
