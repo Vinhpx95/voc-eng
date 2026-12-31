@@ -112,7 +112,6 @@ function lessonsPage() {
   return html`<section class="pad stack learn"><h1>Bài học</h1>
   <div class="chips" role="group" aria-label="Cấp và chuyên đề">${levels.map((l) => chip(String(l.n), `Cấp ${l.n}`, l.n > state.open))}${packs.map((p) => chip(p.id, p.name))}</div>
   <div class="stack"><div><h2>${pack ? pack.name : levels[n - 1].name}</h2><p class="mute">${pack ? 'Trình độ khoảng B1, vào học được ngay' : `Trình độ ${levels[n - 1].cefr}`}. ${way}</p></div>${noteBox()}
-  ${shut && html`<button class="btn" data-a="jump" data-v="${n}">Tôi đã có nền, mở cấp ${n}</button>`}
   <ol class="lessons">${old > 0 && html`<li class="fold"><button data-a="old" aria-expanded="${String(unfold)}">${icons.check}<strong>${old} bài đã xong</strong>${icons.down}</button></li>`}${rows.slice(unfold ? 0 : old)}</ol></div></section>`;
 }
 /** Mở thẳng một bài chưa tới lượt, từ link chia sẻ hoặc trang đọc: nói vì sao và đưa về đúng bài đang học. */
@@ -273,7 +272,7 @@ async function route() {
       const ids = P.due(state, lessons, now()).slice(0, P.REVIEW_MAX);
       if (h === 'on' ? !ids.length : !meta) { location.replace('#hom-nay'); return; }
       if (meta && !P.reached(state, lessons, meta)) {
-        session = null; want = meta; tab = meta.pack ?? String(meta.level); view = 'chua-toi'; draw(); cloud.syncIfChanged();
+        session = null; want = meta; tab = meta.pack ?? (meta.level! > state.open ? '' : String(meta.level)); view = 'chua-toi'; draw(); cloud.syncIfChanged();
         return;
       }
       if (meta && gated(meta)) {
@@ -394,7 +393,6 @@ const act: Record<string, (v: string) => void> = {
   tab(v) { tab = v; opened = ''; unfold = false; draw(); scrollTo(0, 0); },
   old() { unfold = !unfold; draw(); },
   why(v) { opened = opened === v ? '' : v; draw(); app.querySelector('.why')?.scrollIntoView({ block: 'nearest' }); },
-  jump(v) { P.jump(state, +v, now()); save(); draw(); scrollTo(0, 0); },
   async peek(v) {
     if (opened === v) { opened = ''; draw(); return; }
     opened = v; peek = null; draw();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ahead, DAY, daysUntil, due, emptyState, grade, isTrial, jump, levelProgress, mergeStates, nextLesson, nextUp, passed, reached, readState, reviewSoon, same, streak, totals, unlock, unmark } from '../src/lib/progress';
+import { ahead, DAY, daysUntil, due, emptyState, grade, isTrial, levelProgress, mergeStates, nextLesson, nextUp, passed, reached, readState, reviewSoon, same, streak, totals, unlock, unmark } from '../src/lib/progress';
 import { Session } from '../src/lib/session';
 import type { Lesson, LessonMeta, Phrase } from '../src/lib/types';
 
@@ -117,9 +117,9 @@ describe('lộ trình: học xong bài này mới mở bài sau', () => {
   it('bài đã học dở từ trước vẫn vào được, các bài khác thì không', () => {
     const st = start(); learn(st, ['q0']); expect(opened(st)).toBe('apq');
   });
-  it('cấp mở ra, kể cả tự mở vì đã có nền, thì cũng chỉ mở bài đầu của cấp đó', () => {
+  it('cấp mới mở ra thì cũng chỉ mở bài đầu của cấp đó', () => {
     const st = start(); expect(reached(st, list, by('d'))).toBe(false);
-    jump(st, 2, T0); expect(opened(st)).toBe('adp');
+    st.open = 2; expect(opened(st)).toBe('adp');
     finish(st, 'd'); expect(opened(st)).toBe('adpe');
   });
   it('đổi phần đang học thì lộ trình đổi theo, bài đã xong vẫn mở', () => {
@@ -138,18 +138,14 @@ describe('lộ trình: học xong bài này mới mở bài sau', () => {
     expect(next()).toBe('a');
     finish(st, 'p', at(4)); expect(next()).toBe('q');
     finish(st, 'a', at(5)); expect(next()).toBe('b');
-    jump(st, 2, at(6)); expect(next()).toBe('d');                // tự mở cấp 2 thì học từ cấp 2
-    finish(st, 'd', at(7)); finish(st, 'e', at(8)); expect(next()).toBe('b'); // hết cấp 2 thì quay lại bài còn sót
+    st.open = 2; expect(next()).toBe('b');                       // cấp 2 vừa mở, vẫn học nốt cấp 1
+    finish(st, 'd', at(6)); expect(next()).toBe('e');            // đã sang cấp 2 thì đi tiếp cấp 2
+    finish(st, 'e', at(7)); expect(next()).toBe('b');            // hết cấp 2 thì quay lại bài còn sót
   });
   it('đi hết mà còn câu quên thì gợi ý học lại đúng bài đó', () => {
     const st = start(); for (const i of ['a', 'b']) finish(st, i);
     expect(nextLesson(st, list)).toBeUndefined();
     grade(st, 'b1', false, at(2), { first: true, review: true }); expect(nextLesson(st, list)?.id).toBe('b');
-  });
-  it('cấp tự mở còn nguyên khi gộp hai máy, và mất khi xóa tiến độ', () => {
-    const a = start(); jump(a, 2, T0);
-    expect(nextLesson(mergeStates(a, start()), list)?.id).toBe('d');
-    const m = mergeStates(a, { ...emptyState(), wiped: +at(1) }); expect(m.open).toBe(1); expect(nextLesson(m, list)?.id).toBe('a');
   });
 });
 
