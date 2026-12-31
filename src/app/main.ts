@@ -170,13 +170,19 @@ function progressPage() {
 
 const google = () => html`<button class="google" data-a="login" ${new Safe(signing ? 'disabled' : '')}>${icons.google}<span>${signing ? 'Đang đăng nhập…' : 'Tiếp tục với Google'}</span></button>`;
 const OPEN_OUTSIDE = 'Google không cho đăng nhập trong ứng dụng này. Hãy mở trang bằng Chrome hoặc Safari.';
+/** Ảnh đại diện Google. Không có ảnh hoặc không tải được thì hiện chữ cái đầu của tên. */
+function avatar({ name, email, photo }: cloud.User) {
+  const [first = '?'] = name || email, letter = first.toUpperCase();
+  return html`<span class="avatar" aria-hidden="true">${photo ? html`<img src="${photo}" alt="" decoding="sync" referrerpolicy="no-referrer" data-letter="${letter}" onerror="this.replaceWith(this.dataset.letter)">` : letter}</span>`;
+}
 function account() {
   const u = cloud.user();
   if (!cloud.enabled) return html`<p class="mute">Tiến độ chỉ lưu trên máy này. Xóa dữ liệu trình duyệt là mất.</p>`;
   if (!u) return html`<div class="account"><h2>Lưu tiến độ của bạn</h2><p>Đăng nhập để đi tiếp lộ trình và học được trên máy khác. Hiện tiến độ chỉ có ở máy này.</p>${cloud.inAppBrowser ? html`<p>${OPEN_OUTSIDE}</p>` : google()}</div>`;
   const st = { idle: 'Tiến độ được lưu vào tài khoản này.', busy: 'Đang lưu…', ok: 'Đã lưu tiến độ.', fail: 'Chưa lưu được lên mạng. Tiến độ vẫn còn trên máy này.' }[cloud.status];
-  return html`<div class="account"><h2>Tài khoản</h2><p>${u.email}<br><span class="mute">${st}</span></p>${cloud.status === 'fail' && html`<button class="btn go" data-a="sync">Thử lưu lại</button>`}
-  <div class="split wrap"><button class="btn quiet" data-a="logout">Đăng xuất</button><button class="btn quiet" data-a="erase">${sure === 'erase' ? 'Bấm lần nữa để xóa tài khoản' : 'Xóa tài khoản'}</button></div></div>`;
+  const mail = u.email.split('@').map((x, i) => html`${i > 0 && html`<wbr>@`}${x}`); // email dài thì xuống dòng ngay trước dấu @
+  return html`<div class="account"><h2>Tài khoản</h2><div class="who">${avatar(u)}<p>${u.name ? html`<strong>${u.name}</strong><small>${mail}</small>` : html`<strong>${mail}</strong>`}<small class="mute">${st}</small></p></div>${cloud.status === 'fail' && html`<button class="btn go" data-a="sync">Thử lưu lại</button>`}
+  <button class="btn quiet" data-a="logout">Đăng xuất</button></div>`;
 }
 function loginPage() {
   return html`<section class="hero login">${mascot}<div class="lead">${brand}<h1>Đăng nhập để học tiếp</h1>
@@ -454,12 +460,6 @@ const act: Record<string, (v: string) => void> = {
   },
   sync() { void cloud.sync(); },
   async logout() { say((await cloud.signOut().catch(() => false)) ? 'Đã đăng xuất. Tiến độ nằm trong tài khoản của bạn.' : 'Chưa lưu được tiến độ lên mạng nên chưa đăng xuất. Hãy thử lại khi có mạng.'); draw(); },
-  async erase() {
-    if (sure !== 'erase') { sure = 'erase'; draw(); return; }
-    sure = '';
-    try { await cloud.deleteAccount(); say('Đã xóa tài khoản và tiến độ.'); } catch { say('Chưa xóa được tài khoản. Hãy thử lại.'); }
-    draw();
-  },
   skip() { skipDay(); const n = P.due(state, lessons, now()).length; say(n ? `Đã sang ngày mới, có ${n} câu đến hạn.` : 'Đã sang ngày mới, chưa có câu nào đến hạn.'); draw(); },
 
   async play() {

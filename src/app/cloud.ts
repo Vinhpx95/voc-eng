@@ -10,8 +10,14 @@ const get = (k: string) => { try { return localStorage.getItem(k); } catch { ret
 const put = (k: string, v: string | null) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* trình duyệt chặn lưu */ } };
 
 export const enabled = !!firebase;
-/** Người đang đăng nhập. Nhớ ở máy để mất mạng vẫn học được. */
-export const user = (): { uid: string; email: string } | null => { try { return enabled ? JSON.parse(get(USER) ?? 'null') : null; } catch { return null; } };
+/** Người đang đăng nhập. Nhớ ở máy để mất mạng vẫn học được. Tên và ảnh lấy từ tài khoản Google, có thể trống. */
+export type User = { uid: string; email: string; name?: string; photo?: string };
+export const user = (): User | null => { try { return enabled ? JSON.parse(get(USER) ?? 'null') : null; } catch { return null; } };
+function keep(u: any) {
+  const g = u.providerData?.[0] ?? u; // tên và ảnh ở đây mới hơn, vì được cập nhật mỗi lần đăng nhập
+  // Google đưa ảnh 96px, xin bản to gấp đôi cho màn hình điện thoại nét cao.
+  put(USER, JSON.stringify({ uid: u.uid, email: u.email ?? '', name: g.displayName ?? '', photo: (g.photoURL ?? '').replace(/=s\d+-c$/, '=s192-c') } satisfies User));
+}
 export type Sync = 'idle' | 'busy' | 'ok' | 'fail';
 export let status: Sync = 'idle';
 let notify = () => {};
@@ -64,6 +70,7 @@ export function sync(): Promise<boolean> {
       const { auth } = await prepare();
       // Phiên đăng nhập đã hết: giữ tiến độ trên máy, chờ đăng nhập lại.
       if (auth.currentUser?.uid !== u.uid) { put(USER, null); status = 'idle'; return false; }
+      if (user()?.uid === u.uid) keep(auth.currentUser); // người đăng nhập từ trước khi có ảnh đại diện
       await exchange(u.uid); status = 'ok'; return true;
     } catch { status = 'fail'; return false; }
     finally { running = null; notify(); }
@@ -77,7 +84,7 @@ export async function signIn() {
   // Máy dùng chung: tiến độ của người trước không được trộn vào tài khoản này.
   const owner = get(OWNER);
   if (owner && owner !== u.uid) replace(emptyState());
-  put(OWNER, u.uid); put(USER, JSON.stringify({ uid: u.uid, email: u.email ?? '' }));
+  put(OWNER, u.uid); keep(u);
   await sync();
 }
 function forget() { put(USER, null); put(OWNER, null); replace(emptyState()); status = 'idle'; }
@@ -87,15 +94,6 @@ export async function signOut() {
   if (user() && !(await sync())) return false;
   const { A, auth } = await prepare();
   await A.signOut(auth); forget(); return true;
-}
-export async function deleteAccount() {
-  await running;
-  const { A, auth } = await prepare(), me = auth.currentUser;
-  // Firebase đòi vừa đăng nhập mới cho xóa. Hỏi lại trước, để không xóa dở dang.
-  await A.reauthenticateWithPopup(me, new A.GoogleAuthProvider());
-  const r = await call(url(me.uid), { method: 'DELETE' });
-  if (!r.ok && r.status !== 404) throw new Error(`xóa ${r.status}`);
-  await A.deleteUser(me); forget();
 }
 
 export function start(onChange: () => void) {
