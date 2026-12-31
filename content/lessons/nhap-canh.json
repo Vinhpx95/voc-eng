@@ -1,0 +1,80 @@
+{
+  "id": "nhap-canh",
+  "order": 241,
+  "level": 2,
+  "group": "chung",
+  "name": "Ở quầy nhập cảnh",
+  "place": "Sân bay ở Singapore",
+  "who": "Nhân viên nhập cảnh",
+  "phrases": [
+    {
+      "id": "just-sightseeing",
+      "cue": "Nói bạn chỉ đi tham quan, lần đầu ra nước ngoài.",
+      "en": "Just *sight*seeing. It's my *first* trip a*broad*.",
+      "vi": "Tôi chỉ đi tham quan thôi. Lần đầu tôi ra nước ngoài.",
+      "bad": "Just go sightsee. It's my first trip to abroad.",
+      "tip": "“Abroad” đã có nghĩa là ra nước ngoài, không thêm “to”. Đi thăm bạn thì nói “I'm visiting a friend”.",
+      "word": { "en": "abroad", "ipa": "/əˈbrɔːd/", "vi": "ở nước ngoài" }
+    },
+    {
+      "id": "leave-on-sunday",
+      "cue": "Nói bạn ở khoảng một tuần, Chủ nhật về.",
+      "en": "About a *week*. I *leave* on *Sun*day.",
+      "vi": "Khoảng một tuần. Chủ nhật tôi về.",
+      "bad": "About a week. I leave in Sunday.",
+      "tip": "Trước tên ngày trong tuần dùng “on”.",
+      "word": { "en": "leave", "ipa": "/liːv/", "vi": "rời đi" }
+    },
+    {
+      "id": "hotel-downtown",
+      "cue": "Nói bạn ở một khách sạn nhỏ trong trung tâm.",
+      "en": "I'm staying at a small ho*tel* down*town*.",
+      "vi": "Tôi ở một khách sạn nhỏ trong trung tâm.",
+      "bad": "I'm staying at small hotel in the downtown.",
+      "tip": "Nhớ “a” trước “small hotel”. “Downtown” đã là “ở trung tâm”, không thêm “in the”.",
+      "word": { "en": "downtown", "ipa": "/ˌdaʊnˈtaʊn/", "vi": "ở khu trung tâm" }
+    },
+    {
+      "id": "return-ticket-phone",
+      "cue": "Nói có, vé về ở trong điện thoại của bạn.",
+      "en": "Yes, my re*turn* ticket is on my *phone*.",
+      "vi": "Có, vé về của tôi ở trong điện thoại.",
+      "bad": "Yes, my ticket return is in my phone.",
+      "tip": "Tiếng Anh nói “on my phone”, không nói “in my phone”.",
+      "word": { "en": "return", "ipa": "/rɪˈtɝːn/", "vi": "trở về" }
+    },
+    {
+      "id": "which-finger",
+      "cue": "Hỏi phải dùng ngón nào để lấy vân tay.",
+      "en": "*Which* finger should I *use*?",
+      "vi": "Tôi dùng ngón nào ạ?",
+      "bad": "Which finger I should use?",
+      "tip": "Câu hỏi thì đưa “should” lên trước “I”.",
+      "word": { "en": "finger", "ipa": "/ˈfɪŋɡɚ/", "vi": "ngón tay" }
+    }
+  ],
+  "talk": [
+    { "en": "Welcome to Singapore! What brings you here?", "vi": "Chào mừng đến Singapore! Bạn sang đây làm gì?" },
+    { "phrase": "just-sightseeing" },
+    { "en": "Nice. How long will you be here?", "vi": "Hay quá. Bạn ở đây bao lâu?" },
+    { "phrase": "leave-on-sunday" },
+    { "en": "OK. Do you have a place to stay?", "vi": "Vâng. Bạn có chỗ ở chưa?" },
+    { "phrase": "hotel-downtown" },
+    { "en": "Good. Put your finger on the scanner, please.", "vi": "Tốt. Mời bạn đặt ngón tay lên máy quét." },
+    { "phrase": "which-finger" },
+    { "en": "Your right thumb, please. Perfect, thank you. Enjoy your trip!", "vi": "Ngón cái bên phải nhé. Được rồi, cảm ơn bạn. Chúc bạn đi chơi vui!" }
+  ],
+  "talk2": [
+    { "en": "Good evening. How many days will you be here?", "vi": "Chào buổi tối. Bạn ở đây mấy ngày?" },
+    { "phrase": "leave-on-sunday" },
+    { "en": "Do you have a ticket home?", "vi": "Bạn có vé về chưa?" },
+    { "phrase": "return-ticket-phone" },
+    { "en": "Thank you, I see it. Are you here for work?", "vi": "Cảm ơn, tôi thấy rồi. Bạn sang làm việc à?" },
+    { "phrase": "just-sightseeing" },
+    { "en": "You'll love it here. Where will you be staying?", "vi": "Bạn sẽ thích nơi này đấy. Bạn ở chỗ nào?" },
+    { "phrase": "hotel-downtown" },
+    { "en": "All right. I just need your fingerprint.", "vi": "Được rồi. Tôi chỉ cần lấy vân tay của bạn nữa thôi." },
+    { "phrase": "which-finger" },
+    { "en": "Your left thumb, please. Thank you. Welcome!", "vi": "Ngón cái bên trái nhé. Cảm ơn bạn. Chào mừng bạn!" }
+  ]
+}
