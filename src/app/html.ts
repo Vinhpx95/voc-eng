@@ -29,6 +29,22 @@ export const icons = {
   chart: icon('<path d="M5 20v-7M12 20V5M19 20v-10"/>'),
   sun: icon('<circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/>'),
   moon: icon('<path d="M20 14.200A8.500 8.500 0 0 1 9.800 4a8.500 8.500 0 1 0 10.200 10.200z"/>'),
+  person: icon('<circle cx="12" cy="8.500" r="4"/><path d="M4.500 20a7.500 7.500 0 0 1 15 0"/>'),
+  device: icon('<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/>'),
+  cup: icon('<path d="M4 9.500h13V15a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.500a2.500 2.500 0 0 1 0 5H17M8 3.500v2.500M12.500 3.500v2.500"/>'),
+  leave: icon('<path d="M14 4H6.500A1.500 1.500 0 0 0 5 5.500v13A1.500 1.500 0 0 0 6.500 20H14M10 12h10M16.500 8.500L20 12l-3.500 3.500"/>'),
 };
-/** Nút sáng tối, hiện hình của kiểu sẽ đổi sang. Phần bấm ở theme.ts, ẩn hiện từng hình ở global.css. */
-export const themeButton = html`<button type="button" class="theme" title="Đổi giao diện sáng, tối"><span class="moon">${icons.moon}<span class="sr">Chuyển sang giao diện tối</span></span><span class="sun">${icons.sun}<span class="sr">Chuyển sang giao diện sáng</span></span></button>`;
+/** Người đang đăng nhập, xem cloud.ts. */
+export type Me = { email: string; name?: string; photo?: string };
+/** Ảnh đại diện Google. Không có ảnh hoặc không tải được thì hiện chữ cái đầu của tên. */
+export function avatar({ name, email, photo }: Me) {
+  const [first = '?'] = name || email, letter = first.toUpperCase();
+  return html`<span class="avatar" aria-hidden="true">${photo ? html`<img src="${photo}" alt="" decoding="sync" referrerpolicy="no-referrer" data-letter="${letter}" onerror="this.replaceWith(this.dataset.letter)">` : letter}</span>`;
+}
+/** Ảnh, tên, email và một dòng về tình trạng lưu. */
+export function who(u: Me, state: string) {
+  const mail = u.email.split('@').map((x, i) => html`${i > 0 && html`<wbr>@`}${x}`); // email dài thì xuống dòng ngay trước dấu @
+  return html`<div class="who">${avatar(u)}<p>${u.name ? html`<strong>${u.name}</strong><small>${mail}</small>` : html`<strong>${mail}</strong>`}<small class="mute">${state}</small></p></div>`;
+}
+/** Nút mở tấm Tài khoản, ở góc phải mọi trang. Phần bấm ở me.ts. */
+export const meButton = (u: Me | null = null) => html`<button type="button" class="me-btn" aria-haspopup="dialog" aria-label="Tài khoản và cài đặt" title="Tài khoản và cài đặt">${u ? avatar(u) : html`<span class="avatar">${icons.person}</span>`}</button>`;

@@ -33,15 +33,13 @@ button:disabled{opacity:.3;cursor:default}
 .over{font-size:15px;font-weight:600}
 .brand{font:700 18px/1.3 'Lexend Variable',sans-serif;margin-bottom:8px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.theme{flex:none;width:48px;height:48px;border-radius:50%}.theme>span{display:grid;place-items:center}.head .theme{margin:-12px -12px -12px 0}
-:root:not([data-theme]) .theme,[data-theme=dark] .moon,[data-theme=light] .sun,.menu .theme{display:none}
 .note{background:var(--info-bg);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:16px}
 
 .btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 18px;border-radius:16px;font-weight:600;line-height:1.3;text-decoration:none;background:var(--soft);color:var(--ink)}
 .btn.big{min-height:60px;font-size:18px;width:100%}
 .btn.go{background:var(--primary);color:var(--onprimary)}.btn.me{background:var(--accent);color:var(--onaccent);box-shadow:var(--shadow)}
 .btn.ok{background:var(--ok);color:var(--onok)}.btn.no{background:var(--bad-bg);color:var(--bad-ink)}
-@media(hover:hover){.menu .theme:hover,.reset:hover{background:var(--soft)}.btn.go:hover{background:var(--primary-hover)}.btn.me:hover{background:var(--accent-hover)}.btn.quiet:hover{box-shadow:inset 0 0 0 2px var(--tone)}.btn.ok:hover{box-shadow:inset 0 0 0 2px var(--onok)}.btn.no:hover{box-shadow:inset 0 0 0 2px var(--bad)}}
+@media(hover:hover){.reset:hover{background:var(--soft)}.btn.go:hover{background:var(--primary-hover)}.btn.me:hover{background:var(--accent-hover)}.btn.quiet:hover{box-shadow:inset 0 0 0 2px var(--tone)}.btn.ok:hover{box-shadow:inset 0 0 0 2px var(--onok)}.btn.no:hover{box-shadow:inset 0 0 0 2px var(--bad)}}
 .btn:active,.main:active{transform:translateY(1px)}
 
 .google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;border-radius:16px;background:#fff;color:#1f1f1f;border:1px solid #747775;font-size:18px;font-weight:600}
@@ -61,7 +59,7 @@ button:disabled{opacity:.3;cursor:default}
    chỗ còn trống, để nút chính luôn nằm trên menu. Trên máy tính --m là bề ngang của nó. */
 .greet{isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--nav) - var(--safe) - 1px);display:flex;flex-direction:column;background:var(--primary)}
 .greet.daily{min-height:calc(100svh - var(--nav) - var(--safe) - 77px)}
-.sky{flex:1 0 auto;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top,0px)) var(--x) 13px;overflow:hidden;color:#fff}.sky .brand{flex:1 0 auto;align-items:flex-start;margin-bottom:14px}.sky .theme:focus-visible{outline-color:#fff}
+.sky{flex:1 0 auto;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top,0px)) var(--x) 13px;overflow:hidden;color:#fff}.sky .brand{flex:1 0 auto;align-items:flex-start;margin-bottom:14px}.sky .me-btn:focus-visible{outline-color:#fff}
 .hello{position:relative;display:grid;grid-template:"e b" auto "v b" auto/minmax(0,1fr) 48px;align-items:center;column-gap:12px;padding:14px 14px 14px 20px;border-radius:24px;background:#fff;color:#1f2937;box-shadow:0 8px 24px #0002;transform-origin:75% 100%}
 .hello strong{grid-area:e;font:600 clamp(20px,11.400vw - 16px,28px)/1.25 "Lexend Variable",sans-serif;text-wrap:balance}.hello span{grid-area:v;font-size:15px;color:#5a677b;text-wrap:pretty}
 .hello:is(.mid,.long){grid-template:"e b" auto "v v" auto/minmax(0,1fr) 48px;row-gap:2px}.hello.mid strong{font-size:clamp(20px,5.850vw,25px)}.hello.long strong{font-size:clamp(17px,5vw,22px)}
@@ -190,7 +188,7 @@ nav a[aria-current]{color:var(--link);font-weight:600}
 /* Trang đọc: thư viện tình huống và từng bài. Màu ô biểu tượng theo loại tình huống. */
 .wide{max-width:calc(var(--w) + 40px);margin:auto;padding:0 20px}
 .lib .top{background:var(--primary);color:var(--onprimary);padding:max(14px,env(safe-area-inset-top,0px)) 0 24px}.lib .top :focus-visible{outline-color:#fff}
-.lib .row{display:flex;align-items:center;gap:8px;white-space:nowrap}.lib .row a{flex:none}.lib .row .theme{margin:0 -12px 0 -8px}.lib .brand{margin:0 auto 0 0;color:inherit;text-decoration:none;min-height:48px;display:flex;align-items:center}
+.lib .row{display:flex;align-items:center;gap:8px;white-space:nowrap}.lib .row a{flex:none}.lib .brand{margin:0 auto 0 0;color:inherit;text-decoration:none;min-height:48px;display:flex;align-items:center}
 .pill{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--primary-hover);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
 .lib .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0 16px}.lib .intro>div:first-child{display:grid;gap:8px}
 .lib h1{font-size:clamp(27px,7.400vw,42px)}.guy{width:clamp(112px,30vw,220px);margin-right:-8px}.guy svg{display:block;width:100%;height:auto}
@@ -235,7 +233,7 @@ nav.menu{position:sticky;inset:0 0 auto;display:block;border:0;border-bottom:1px
 .menu a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:14px;font-size:16px;color:var(--ink)}
 .menu a[aria-current]:not(.logo){background:var(--soft);color:var(--link)}
 .menu .logo{display:flex!important;margin-right:auto;padding-left:0;font:700 20px/1 "Lexend Variable",sans-serif;color:var(--ink)}
-.lib .row,.hero .brand,.head .theme{display:none}[data-theme] .menu .theme{display:block;margin-left:6px}.wide{max-width:calc(var(--w) + 80px);padding-inline:40px}.tabs .wide{max-width:calc(var(--w) + 80px)}
+.lib .row,.hero .brand{display:none}.wide{max-width:calc(var(--w) + 80px);padding-inline:40px}.tabs .wide{max-width:calc(var(--w) + 80px)}
 nav.tabs{top:var(--nav)}.part{scroll-margin-top:140px}.lib .top{padding-top:28px}.lib .intro{min-height:150px}
 .pad{padding:36px max(40px,calc((100% - var(--w))/2)) 64px}h1{font-size:34px}h2{font-size:22px}
 .hero{padding:0 max(40px,calc((100% - var(--w))/2));grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;min-height:min(480px,calc(100dvh - var(--nav) - 180px))}

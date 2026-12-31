@@ -20,7 +20,8 @@ function keep(u: any) {
 }
 export type Sync = 'idle' | 'busy' | 'ok' | 'fail';
 export let status: Sync = 'idle';
-let notify = () => {};
+let onChange = () => {};
+const notify = () => { onChange(); dispatchEvent(new Event('noi:sync')); };
 let synced = 0;
 
 let sdk: Promise<any> | null = null;
@@ -101,8 +102,8 @@ export async function signOut() {
   await A.signOut(auth); forget(); return true;
 }
 
-export function start(onChange: () => void) {
-  notify = onChange;
+export function start(f: () => void) {
+  onChange = f;
   if (!enabled) return;
   void sync();
   addEventListener('online', () => void sync());

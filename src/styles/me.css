@@ -1,0 +1,30 @@
+/* Nút tròn mở tấm Tài khoản. Trên nền xanh đậm thì vòng tròn trong suốt, chữ trắng. */
+.me-btn{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:50%}.me-btn .avatar{width:36px;height:36px;font-size:17px}.me-btn .avatar:has(svg){background:var(--soft);color:var(--link)}.me-btn svg{width:21px;height:21px}
+.head .me-btn{margin:-12px -7px -12px 0}.sky .me-btn .avatar:has(svg),.hero .me-btn .avatar:has(svg),.lib .row .me-btn .avatar:has(svg){background:#ffffff2e;color:#fff}:is(.sky,.hero,.lib .row) .me-btn .avatar{box-shadow:0 0 0 2px #ffffff73}
+.lib .row .me-btn{margin:0 -7px 0 -4px}.menu .me-btn,:root:not([data-theme]) .me-btn.me-btn{display:none}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.sheet-me fieldset label{position:relative;cursor:pointer}.sheet-me fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sheet-me fieldset span{display:grid;align-content:center;min-height:68px;padding:8px 14px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.35}.sheet-me fieldset strong{font-size:18px;font-weight:600}
+.sheet-me input:checked+span{box-shadow:inset 0 0 0 2.500px var(--accent)}.sheet-me fieldset input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+.other{display:grid;gap:6px;font-weight:600}.other[hidden]{display:none}.other>span{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 1px var(--mute);padding:0 16px}.other input{flex:1;height:54px;border:0;background:none;color:var(--ink);font:inherit;font-size:19px;outline:none}.other>span:focus-within{box-shadow:inset 0 0 0 2.500px var(--accent)}.other small{color:var(--bad-ink);min-height:0}
+/* Hộp trả tiền: điện thoại là tấm trượt từ dưới lên, máy tính là hộp giữa màn hình */
+.sheet-pay{width:100%;max-width:560px;margin:auto auto 0;border-radius:26px 26px 0 0;max-height:calc(100dvh - 20px);overscroll-behavior:contain}.sheet-pay .in{gap:12px;padding:6px 20px calc(20px + var(--safe));text-align:center}
+.sheet-pay header{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;margin:0 -12px -6px 0;padding-top:4px;background:var(--card);text-align:left}
+.sheet-pay .sum{font:600 30px/1.2 "Lexend Variable",sans-serif}.sheet-pay .mute{font-size:15px}.sheet-pay .mark{background:var(--ok-bg);color:var(--ok-ink)}.sheet-pay .note{text-align:left;text-wrap:pretty}
+.qr{justify-self:center;width:min(230px,38dvh);padding:8px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line)}.qr>*{display:block;width:100%;height:auto;border-radius:10px;overflow:hidden}
+.sheet-pay dl{margin:0;border-radius:18px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-align:left;padding:4px 0 4px 16px}.sheet-pay dl div{display:grid;grid-template-columns:minmax(0,1fr) 48px;grid-template-rows:auto auto;align-items:center;min-height:56px;padding:6px 0}.sheet-pay dl div+div{border-top:1px solid var(--line)}
+.sheet-pay dt{font-size:14px;color:var(--mute)}.sheet-pay dd{margin:0;font-weight:600;overflow-wrap:anywhere;grid-column:1}.sheet-pay dl .icon{grid-column:2;grid-row:1/3;color:var(--link)}
+.sheet-pay .foot{position:sticky;bottom:0;margin:0 -20px calc(-20px - var(--safe));padding:12px 20px calc(16px + var(--safe));background:var(--card);border-top:1px solid var(--line)}.foot .btn{width:100%}
+.sheet-pay header:has(.prev){grid-template-columns:48px minmax(0,1fr) 48px;margin-left:-14px}.sheet-pay .prev svg{transform:rotate(90deg)}
+/* Tấm Tài khoản */
+.sheet-me h3{margin:6px 0 -4px;font-size:15px;font-weight:600;color:var(--mute);text-align:left}.person{display:grid;gap:14px;text-align:left}.person .google{min-height:54px;font-size:17px}.person p{text-wrap:pretty}.person [role=alert]{color:var(--bad-ink)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:18px;background:var(--soft)}.seg label{position:relative;cursor:pointer}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;justify-items:center;align-content:center;gap:2px;min-height:62px;border-radius:14px;font-size:15px;font-weight:500}.seg input:checked+span{background:var(--card);color:var(--link);font-weight:600;box-shadow:var(--shadow)}.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:-1px}.seg svg{width:22px;height:22px}
+.treat{display:grid;grid-template-columns:auto minmax(0,1fr) 22px;gap:12px;align-items:center;min-height:76px;margin-top:6px;padding:12px 14px;border-radius:20px;background:light-dark(#fff1ee,#3a2422);text-align:left}.treat>span:nth-child(2){display:grid;gap:2px}.treat strong{font-weight:600;line-height:1.3}.treat small{color:var(--mute)}.treat>svg{width:22px;height:22px;transform:rotate(-90deg);color:var(--mute)}
+.cup{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--onaccent)}
+.leave{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:16px;font-weight:600;color:var(--mute)}
+.at-choose .guy{width:132px;margin:-4px auto -10px}.at-choose form{display:grid;gap:12px;margin-top:4px;text-align:left}.at-choose fieldset span{background:var(--bg)}
+@media(prefers-reduced-motion:no-preference){.sheet-pay[open]{animation:up .24s ease-out}@keyframes up{from{transform:translateY(60px);opacity:.4}}}
+@media(hover:hover){.menu .me-btn:hover,.leave:hover{background:var(--soft)}.treat:hover{box-shadow:inset 0 0 0 2px var(--accent)}}
+@media(min-width:640px){.sheet-pay{margin:auto;border-radius:26px;max-width:440px}}
+@media(min-width:900px){.head .me-btn,.lib .row .me-btn{display:none}.menu .me-btn{display:grid;margin-left:8px}
+.sheet-me{width:400px;margin:calc(var(--nav) + 8px) max(40px,calc((100% - var(--w))/2)) auto auto;max-height:calc(100dvh - var(--nav) - 24px)}.sheet-me::backdrop{background:#0b151466}.sheet-me[open]{animation-name:drop}@keyframes drop{from{transform:translateY(-10px);opacity:.4}}}

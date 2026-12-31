@@ -3,9 +3,8 @@ import Nav from './_Nav.astro';
 import Page from './_Page.astro';
 import '../styles/shop.css';
 import khen from '../../linh-vat/svg/khen.svg?raw';
-import tra from '../../linh-vat/svg/tra.svg?raw';
-import { icons, themeButton } from '../app/html';
-import { coffee, count, demo, sellable, full, saved, shop, vnd } from '../lib/shop';
+import { icons, meButton } from '../app/html';
+import { count, demo, sellable, full, saved, shop, vnd } from '../lib/shop';
 import { base, site } from '../site';
 const at = (f: string) => `${base}xem-thu/${f}`, guy = (s: string) => s.replace('<svg ', '<svg aria-hidden="true" ');
 const svg = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -41,7 +40,7 @@ const faq = [
   <Nav here="tai-lieu" />
   <main class="lib shop">
     <header class="top"><div class="wide">
-      <div class="row"><a class="brand" href={`${base}#hom-nay`}>{site.name}</a><Fragment set:html={themeButton.s} /></div>
+      <div class="row"><a class="brand" href={`${base}#hom-nay`}>{site.name}</a><Fragment set:html={meButton().s} /></div>
       <div class="front"><div class="lead-in"><h1>Nghe chuyện, rồi đến lượt bạn nói</h1><p>Tài liệu luyện nói tiếng Anh có file nghe, dùng trên điện thoại hoặc in ra giấy.</p>
           <a class="btn me" href="#goi">Xem 4 gói, từ {vnd(shop[0].price)}</a></div>
         <div class="fan"><img src={at('a4-1.webp')} width="900" height="1274" alt="" /><img src={at('dt-1.webp')} width="540" height="964" alt="Bìa bài 1 của bộ Phỏng vấn: Khi họ bảo, kể về bạn đi" /></div></div>
@@ -77,16 +76,6 @@ const faq = [
     <section class="wide sec"><h2>Bạn có thể muốn hỏi</h2>
       <div class="faq">{faq.map(([q, a]) => <details><summary>{q}<Fragment set:html={icons.down.s} /></summary><p>{a}</p></details>)}</div>
     </section>
-
-    <section class="wide sec" id="ca-phe"><div class="cafe">
-      <div class="guy" set:html={guy(tra)} />
-      <div class="words"><h2>Mời tác giả cà phê</h2><p>{site.name} mở cho mọi người học miễn phí, không quảng cáo. Nếu trang giúp bạn nói thêm được vài câu, mời tác giả một ly nhé. Tiền này dùng để giữ web chạy và làm thêm bài mới.</p></div>
-      <form><fieldset><legend class="sr">Chọn mức mời</legend>
-        {coffee.tiers.map((t, i) => <label><input type="radio" name="muc" value={t.price} checked={i === 1} /><span><strong>{vnd(t.price)}</strong>{t.name}</span></label>)}
-        <label><input type="radio" name="muc" value="" /><span><strong>Số khác</strong>Tùy bạn</span></label></fieldset>
-        <label class="other" hidden>Số tiền bạn muốn mời<span><input type="text" inputmode="numeric" autocomplete="off" placeholder="100.000" />đ</span><small role="alert"></small></label>
-        <button class="btn me">Mời cà phê</button></form>
-    </div></section>
   </main>
 
   <dialog class="ask sheet-pay" aria-labelledby="hop-ten"><div class="in"></div></dialog>

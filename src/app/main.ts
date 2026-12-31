@@ -8,7 +8,7 @@ import type { LessonMeta, Line } from '../lib/types';
 import { base, preview, site } from '../site';
 import * as cloud from './cloud';
 import * as dict from './dict';
-import { html, icons, themeButton, Safe } from './html';
+import { html, icons, meButton, Safe, who } from './html';
 import { allVi, chips, line, sentence, type Dict } from './line';
 import khen from '../../linh-vat/svg/khen.svg?raw';
 import tra from '../../linh-vat/svg/tra.svg?raw';
@@ -60,11 +60,11 @@ const wayOf = (l: LessonMeta) => (l.pack ? packs.find((p) => p.id === l.pack)!.n
 const begun = () => !!(Object.keys(state.items).length || Object.keys(state.done).length);
 
 /* ---------- Ba trang chính ---------- */
-/** Dòng đầu trang trên điện thoại, có nút sáng tối ở góc phải. Trên máy tính nút nằm ở menu. */
-const brand = html`<div class="brand head"><p>${site.name}</p>${themeButton}</div>`;
-const head = (name: string, tool?: Safe) => html`<div class="head"><div class="name"><h1>${name}</h1>${tool}</div>${themeButton}</div>`;
+/** Dòng đầu trang trên điện thoại, có nút Tài khoản ở góc phải. Trên máy tính nút nằm ở menu. */
+const brand = () => html`<div class="brand head"><p>${site.name}</p>${meButton(cloud.user())}</div>`;
+const head = (name: string, tool?: Safe) => html`<div class="head"><div class="name"><h1>${name}</h1>${tool}</div>${meButton(cloud.user())}</div>`;
 /** Màn hình chào mỗi lần vào trang: linh vật nói một câu của bài sắp học, người học vào bài để biết cách đáp lại. */
-const greet = (l: LessonMeta, kind: string, hook: string, rest: Safe) => html`<section class="greet ${kind}"><div class="sky">${brand}
+const greet = (l: LessonMeta, kind: string, hook: string, rest: Safe) => html`<section class="greet ${kind}"><div class="sky">${brand()}
   <div class="hello ${l.hi.en.length > 40 ? 'long' : l.hi.en.length > 17 ? 'mid' : ''}"><strong lang="en">${l.hi.en}</strong><span>${l.hi.vi}</span><button class="hear" data-a="hello" data-v="${l.id}" aria-label="Nghe câu này">${icons.sound}</button></div>
   <div class="duo"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="pal">${waving}</div></div></div>
   <div class="sheet">${noteBox()}<p class="hook">${hook}</p>${rest}</div></section>`;
@@ -142,7 +142,7 @@ function notYetPage() {
   const why = !begun() && !l.pack ? `“${l.name}” ở cấp ${l.level}. Bạn học lần lượt từ bài đầu, xong bài nào thì bài sau mở ra.`
     : shut ? `“${l.name}” ở cấp ${l.level}, bạn đang học cấp ${state.open}.`
     : left > 1 ? `“${l.name}” là bài ${noOf(l)}. Còn ${left} bài nữa là tới.` : `“${l.name}” là bài ${noOf(l)}, ngay sau bài bạn đang học.`;
-  return html`<section class="hero login">${resting}<div class="lead">${brand}<h1>Chưa tới bài này</h1><p>${why}</p>
+  return html`<section class="hero login">${resting}<div class="lead">${brand()}<h1>Chưa tới bài này</h1><p>${why}</p>
   ${turn && html`<a class="btn me big" href="#hoc-${turn.id}">Học bài ${noOf(turn)}: ${turn.name}</a>`}
   <a href="#bai-hoc">Xem lộ trình</a></div></section>`;
 }
@@ -186,22 +186,16 @@ ask.addEventListener('close', () => app.querySelector<HTMLElement>('[data-a=rese
 
 const google = () => html`<button class="google" data-a="login" ${new Safe(signing ? 'disabled' : '')}>${icons.google}<span>${signing ? 'Đang đăng nhập…' : 'Tiếp tục với Google'}</span></button>`;
 const OPEN_OUTSIDE = 'Google không cho đăng nhập trong ứng dụng này. Hãy mở trang bằng Chrome hoặc Safari.';
-/** Ảnh đại diện Google. Không có ảnh hoặc không tải được thì hiện chữ cái đầu của tên. */
-function avatar({ name, email, photo }: cloud.User) {
-  const [first = '?'] = name || email, letter = first.toUpperCase();
-  return html`<span class="avatar" aria-hidden="true">${photo ? html`<img src="${photo}" alt="" decoding="sync" referrerpolicy="no-referrer" data-letter="${letter}" onerror="this.replaceWith(this.dataset.letter)">` : letter}</span>`;
-}
 function account() {
   const u = cloud.user();
   if (!cloud.enabled) return html`<p class="mute">Tiến độ chỉ lưu trên máy này. Xóa dữ liệu trình duyệt là mất.</p>`;
   if (!u) return html`<div class="account"><h2>Lưu tiến độ của bạn</h2><p>Đăng nhập để đi tiếp lộ trình và học được trên máy khác. Hiện tiến độ chỉ có ở máy này.</p>${cloud.inAppBrowser ? html`<p>${OPEN_OUTSIDE}</p>` : google()}</div>`;
   const st = { idle: 'Tiến độ được lưu vào tài khoản này.', busy: 'Đang lưu…', ok: 'Đã lưu tiến độ.', fail: 'Chưa lưu được lên mạng. Tiến độ vẫn còn trên máy này.' }[cloud.status];
-  const mail = u.email.split('@').map((x, i) => html`${i > 0 && html`<wbr>@`}${x}`); // email dài thì xuống dòng ngay trước dấu @
-  return html`<div class="account"><h2>Tài khoản</h2><div class="who">${avatar(u)}<p>${u.name ? html`<strong>${u.name}</strong><small>${mail}</small>` : html`<strong>${mail}</strong>`}<small class="mute">${st}</small></p></div>${cloud.status === 'fail' && html`<button class="btn go" data-a="sync">Thử lưu lại</button>`}
+  return html`<div class="account"><h2>Tài khoản</h2>${who(u, st)}${cloud.status === 'fail' && html`<button class="btn go" data-a="sync">Thử lưu lại</button>`}
   <button class="btn quiet" data-a="logout">Đăng xuất</button></div>`;
 }
 function loginPage() {
-  return html`<section class="hero login">${mascot}<div class="lead">${brand}<h1>Đăng nhập để học tiếp</h1>
+  return html`<section class="hero login">${mascot}<div class="lead">${brand()}<h1>Đăng nhập để học tiếp</h1>
   <p>${want ? `Bài “${want.name}” cần đăng nhập. ` : ''}Tiến độ của bạn được giữ lại và học tiếp được trên máy khác.</p>${noteBox()}
   ${cloud.inAppBrowser ? html`<p class="note">${OPEN_OUTSIDE}</p>` : google()}
   <p><small>Web chỉ nhận tên, email và ảnh đại diện từ Google. Bản thu âm không rời khỏi máy bạn.</small></p>
@@ -558,6 +552,8 @@ addEventListener('pagehide', stopAll);
 /** Tiến độ vừa đổi từ máy khác hoặc tab khác: bài đang chờ mà đã tới lượt thì vào học luôn. */
 function refresh() { if (view === 'chua-toi' && P.reached(state, lessons, want!)) void route(); else if (view !== 'hoc') draw(); }
 cloud.start(refresh);
+// Vừa đăng nhập hoặc đăng xuất ở tấm Tài khoản.
+addEventListener('noi:me', () => { note = ''; if (view === 'dang-nhap' || view === 'chua-toi') void route(); else refresh(); });
 onOtherTab(() => { if (view === 'hoc') void route(); else refresh(); });
 P.unlock(state, lessons, levels.length);
 void route();
