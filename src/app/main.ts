@@ -195,7 +195,7 @@ function player() {
   const inner = s.review || s.step !== 'cards' ? 0 : P.countPassed(state, s.ids) / s.ids.length;
   return html`<div class="player"><header><a class="icon" href="#hom-nay" aria-label="Thoát">${icons.close}</a>
   ${s.step !== 'done' && html`<div class="track"><span class="segs">${Array.from({ length: s.review ? 1 : total }, (_, i) => html`<b><i style="width:${s.review ? (at / total) * 100 : i < at ? 100 : i === at ? inner * 100 : 0}%"></i></b>`)}</span><small>${part}</small></div>
-  <button class="icon" data-a="undo" aria-label="Quay lại câu trước" ${new Safe(undo ? '' : 'disabled')}>${icons.undo}</button>`}</header>
+  ${undo && html`<button class="icon" data-a="undo" aria-label="Quay lại câu trước">${icons.undo}</button>`}`}</header>
   <div class="body">${body}${noteBox()}</div><footer>${foot}</footer></div>`;
 }
 const sayRow = (id: string) => html`<div class="tools"><button data-a="say" data-v="${id}">${icons.sound}<span>Nghe</span></button><button data-a="slow" data-v="${id}">${icons.slow}<span>Chậm</span></button>

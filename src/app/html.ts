@@ -10,7 +10,7 @@ export const stress = (s: string) => new Safe(esc(s).replace(/\*(.+?)\*/g, '<u>$
 const icon = (d: string) => new Safe(`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`);
 export const icons = {
   close: icon('<path d="M6 6l12 12M18 6L6 18"/>'),
-  undo: icon('<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/>'),
+  undo: icon('<path d="M8.500 4.500L4 9l4.500 4.500"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/>'),
   sound: icon('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),
   slow: icon('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9 2.500h6"/>'),
   mic: icon('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),
