@@ -12,8 +12,8 @@
       "cue": "Vừa vào họp, hỏi mọi người có nghe rõ bạn không.",
       "en": "Can *every*one *hear* me OK?",
       "vi": "Mọi người nghe tôi rõ không?",
-      "bad": "Everyone hear me?",
-      "tip": "Cần “can” ở đầu câu. “Hear” là nghe thấy, “listen” là chú ý lắng nghe.",
+      "bad": "Can everyone listen me?",
+      "tip": "Hỏi có nghe thấy không thì dùng “hear”. “Listen” là chú ý lắng nghe, và phải đi với “to”.",
       "word": {
         "en": "hear",
         "ipa": "/hɪr/",
@@ -85,7 +85,7 @@
     },
     {
       "en": "Thanks, he's back. Who wants to start?",
-      "vi": "Cảm ơn, Nam vào lại rồi. Ai muốn bắt đầu?"
+      "vi": "Cảm ơn, nghe được Nam rồi. Ai muốn bắt đầu?"
     },
     {
       "phrase": "quick-update"
