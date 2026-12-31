@@ -27,4 +27,8 @@ export const icons = {
   work: icon('<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 6v2M4 13h16"/>'),
   school: icon('<path d="M12 5L2.500 9.500 12 14l9.500-4.500z"/><path d="M6.500 11.500V16c3 2.500 8 2.500 11 0v-4.500"/>'),
   chart: icon('<path d="M5 20v-7M12 20V5M19 20v-10"/>'),
+  sun: icon('<circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/>'),
+  moon: icon('<path d="M20 14.200A8.500 8.500 0 0 1 9.800 4a8.500 8.500 0 1 0 10.200 10.200z"/>'),
 };
+/** Nút sáng tối, hiện hình của kiểu sẽ đổi sang. Phần bấm ở theme.ts, ẩn hiện từng hình ở global.css. */
+export const themeButton = html`<button type="button" class="theme" title="Đổi giao diện sáng, tối"><span class="moon">${icons.moon}<span class="sr">Chuyển sang giao diện tối</span></span><span class="sun">${icons.sun}<span class="sr">Chuyển sang giao diện sáng</span></span></button>`;

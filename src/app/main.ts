@@ -8,7 +8,7 @@ import type { LessonMeta, Line, Track } from '../lib/types';
 import { base, preview, site } from '../site';
 import * as cloud from './cloud';
 import * as dict from './dict';
-import { html, icons, Safe } from './html';
+import { html, icons, themeButton, Safe } from './html';
 import { allVi, chips, line, sentence, type Dict } from './line';
 import khen from '../../linh-vat/svg/khen.svg?raw';
 import tra from '../../linh-vat/svg/tra.svg?raw';
@@ -58,8 +58,11 @@ const noOf = (l: LessonMeta) => P.pathOf(l, lessons, state.track).indexOf(l) + 1
 const wayOf = (l: LessonMeta) => (l.pack ? packs.find((p) => p.id === l.pack)!.name : `Cấp ${l.level}`);
 
 /* ---------- Ba trang chính ---------- */
+/** Dòng đầu trang trên điện thoại, có nút sáng tối ở góc phải. Trên máy tính nút nằm ở menu. */
+const brand = html`<div class="brand head"><p>${site.name}</p>${themeButton}</div>`;
+const head = (name: string) => html`<div class="head"><h1>${name}</h1>${themeButton}</div>`;
 /** Màn hình chào mỗi lần vào trang: linh vật nói một câu của bài sắp học, người học vào bài để biết cách đáp lại. */
-const greet = (l: LessonMeta, kind: string, hook: string, rest: Safe) => html`<section class="greet ${kind}"><div class="sky"><p class="brand">${site.name}</p>
+const greet = (l: LessonMeta, kind: string, hook: string, rest: Safe) => html`<section class="greet ${kind}"><div class="sky">${brand}
   <div class="hello ${l.hi.en.length > 40 ? 'long' : l.hi.en.length > 17 ? 'mid' : ''}"><strong lang="en">${l.hi.en}</strong><span>${l.hi.vi}</span><button class="hear" data-a="hello" data-v="${l.id}" aria-label="Nghe câu này">${icons.sound}</button></div>
   <div class="duo"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="pal">${waving}</div></div></div>
   <div class="sheet">${noteBox()}<p class="hook">${hook}</p>${rest}</div></section>`;
@@ -131,7 +134,7 @@ function lessonsPage() {
   const past = turn ? list.indexOf(turn) - 1 : 0, old = past > 1 ? past : 0, rows = list.map((l, i) => row(l, i + 1, turn, shut));
   const need = !pack && n === state.open && n < levels.length ? P.levelProgress(state, lessons, n).left : 0;
   const way = before ? `Qua thêm ${before.left} câu ở cấp ${n - 1} để mở.` : `${done ? `Đã xong ${done}/${list.length} bài.` : `Có ${list.length} bài.`} ${turn ? 'Học xong một bài thì bài sau mở ra.' : need ? `Ôn thêm ${need} câu để mở cấp ${n + 1}.` : 'Bạn đã đi hết chặng này.'}`;
-  return html`<section class="pad stack learn"><h1>Bài học</h1>
+  return html`<section class="pad stack learn">${head('Bài học')}
   <div class="chips" role="group" aria-label="Cấp và chuyên đề">${levels.map((l) => chip(String(l.n), `Cấp ${l.n}`, l.n > state.open))}${packs.map((p) => chip(p.id, p.name))}</div>
   <div class="stack"><div><h2>${pack ? pack.name : levels[n - 1].name}</h2><p class="mute">${pack ? 'Trình độ khoảng B1, vào học được ngay' : `Trình độ ${levels[n - 1].cefr}`}. ${way}</p></div>${noteBox()}
   <ol class="lessons">${old > 0 && html`<li class="fold"><button data-a="old" aria-expanded="${String(unfold)}">${icons.check}<strong>${old} bài đã xong</strong>${icons.down}</button></li>`}${rows.slice(unfold ? 0 : old)}</ol></div></section>`;
@@ -144,7 +147,7 @@ function notYetPage() {
     : other ? `“${l.name}” thuộc phần ${groupName[l.group].toLowerCase()}, chưa có trong lộ trình bạn chọn.`
     : shut ? `“${l.name}” ở cấp ${l.level}, bạn đang học cấp ${state.open}.`
     : left > 1 ? `“${l.name}” là bài ${noOf(l)}. Còn ${left} bài nữa là tới.` : `“${l.name}” là bài ${noOf(l)}, ngay sau bài bạn đang học.`;
-  return html`<section class="hero login">${resting}<div class="lead"><p class="brand">${site.name}</p><h1>Chưa tới bài này</h1><p>${why}</p>
+  return html`<section class="hero login">${resting}<div class="lead">${brand}<h1>Chưa tới bài này</h1><p>${why}</p>
   ${!state.track && !l.pack ? html`<a class="btn me big" href="#hom-nay">Bắt đầu từ bài 1</a>` : turn && html`<a class="btn me big" href="#hoc-${turn.id}">Học bài ${noOf(turn)}: ${turn.name}</a>`}
   <a href="${other ? '#tien-do' : '#bai-hoc'}">${other ? 'Đổi lộ trình' : 'Xem lộ trình'}</a></div></section>`;
 }
@@ -155,7 +158,7 @@ function progressPage() {
   const top = Math.max(P.GOAL, ...week.map((w) => w.n)), names = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   const num = (k: string, name: string, n: number) => html`<div><dt><i class="${k}"></i>${name}</dt><dd>${n}</dd></div>`;
   const tr = (v: Track, name: string) => html`<button data-a="track" data-v="${v}" aria-pressed="${String(state.track === v)}">${name}</button>`;
-  return html`<section class="pad stack stats"><h1>Tiến độ</h1>${noteBox()}
+  return html`<section class="pad stack stats">${head('Tiến độ')}${noteBox()}
   <div class="stack panel"><div class="mix" aria-hidden="true"><i class="m3" style="width:${pc(t.firm)}%"></i><i class="m2" style="width:${pc(t.passed)}%"></i><i class="m1" style="width:${pc(t.learning)}%"></i></div>
   <dl class="nums">${num('m3', 'Nhớ chắc', t.firm)}${num('m2', 'Đã qua', t.passed)}${num('m1', 'Đang học', t.learning)}${num('', 'Chưa học', t.fresh)}</dl>
   <h2>7 ngày qua</h2><ol class="week">${week.map((w) => html`<li><span>${w.n || ''}</span><i style="height:${(w.n / top) * 72}px"></i><small>${names[w.d.getDay()]}</small></li>`)}</ol></div>
@@ -176,7 +179,7 @@ function account() {
   <div class="split wrap"><button class="btn quiet" data-a="logout">Đăng xuất</button><button class="btn quiet" data-a="erase">${sure === 'erase' ? 'Bấm lần nữa để xóa tài khoản' : 'Xóa tài khoản'}</button></div></div>`;
 }
 function loginPage() {
-  return html`<section class="hero login">${mascot}<div class="lead"><p class="brand">${site.name}</p><h1>Đăng nhập để học tiếp</h1>
+  return html`<section class="hero login">${mascot}<div class="lead">${brand}<h1>Đăng nhập để học tiếp</h1>
   <p>${want ? `Bài “${want.name}” cần đăng nhập. ` : ''}Tiến độ của bạn được giữ lại và học tiếp được trên máy khác.</p>${noteBox()}
   ${cloud.inAppBrowser ? html`<p class="note">${OPEN_OUTSIDE}</p>` : google()}
   <p><small>Web chỉ nhận tên, email và ảnh đại diện từ Google. Bản thu âm không rời khỏi máy bạn.</small></p>

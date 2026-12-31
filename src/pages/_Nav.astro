@@ -1,5 +1,5 @@
 ---
-import { icons } from '../app/html';
+import { icons, themeButton } from '../app/html';
 import { base, site } from '../site';
 /** app: đang ở trang luyện nói, chỉ đổi phần sau dấu #. Trên điện thoại menu nằm dưới đáy, trên máy tính nằm đầu trang. */
 const { app = false } = Astro.props, to = app ? '' : base;
@@ -9,4 +9,5 @@ const { app = false } = Astro.props, to = app ? '' : base;
   <a href={`${to}#hom-nay`}><Fragment set:html={icons.today.s} />Hôm nay</a>
   <a href={`${to}#bai-hoc`}><Fragment set:html={icons.list.s} />Bài học</a>
   <a href={`${to}#tien-do`}><Fragment set:html={icons.chart.s} />Tiến độ</a>
+  <Fragment set:html={themeButton.s} />
 </div></nav>

@@ -1,7 +1,7 @@
 ---
 import Nav from '../_Nav.astro';
 import Page from '../_Page.astro';
-import { html, icons } from '../../app/html';
+import { html, icons, themeButton } from '../../app/html';
 import { allVi, line, sentence } from '../../app/line';
 import { lessons, loadLesson, loadWords } from '../../lib/catalog';
 import { plain } from '../../lib/clip';
@@ -25,7 +25,7 @@ const talkHtml = (talk: Line[], n: number) => talk.map((t, i) => {
   <Nav />
   <main class="lib one">
     <header class="top"><div class="wide">
-      <div class="row"><a class="brand" href={base}>{site.name}</a><a class="pill" href={`${base}bai/#${l.pack ?? `cap-${l.level}`}`}>Tình huống khác</a></div>
+      <div class="row"><a class="brand" href={base}>{site.name}</a><a class="pill" href={`${base}bai/#${l.pack ?? `cap-${l.level}`}`}>Bài khác</a><Fragment set:html={themeButton.s} /></div>
       <div class="intro"><div><p class="over">{l.place}</p><h1>{l.name} bằng tiếng Anh</h1></div><span class={`ico ${t.tint}`} set:html={t.svg} /></div>
       <a class="btn me big" href={`${base}#hoc-${l.id}`}>Vào luyện nói</a>
     </div></header>
