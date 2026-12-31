@@ -78,7 +78,7 @@ nav a[aria-current]{color:var(--link);font-weight:600}
 .lessons{background:linear-gradient(var(--line),var(--line)) 38px 0/4px 100% no-repeat}
 .turn{box-shadow:0 0 0 2px var(--tone),var(--shadow)}.turn .btn{margin:2px 14px 14px}
 .shut{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}.lesson.shut .ico{--t:var(--soft);--i:var(--mute)}.shut strong{color:var(--mute)}
-.why{padding:0 20px 8px 80px;scroll-margin-bottom:calc(var(--nav) + var(--safe) + 14px)}.why a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.why{display:grid;justify-items:start;padding:0 20px 8px 80px;scroll-margin-bottom:calc(var(--nav) + var(--safe) + 14px)}.why a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .fold{background:var(--card);box-shadow:var(--shadow);border-radius:20px}.fold button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:60px;padding:4px 20px 4px 14px;text-align:left}
 .fold strong{font-weight:600;font-size:18px}.fold svg{justify-self:center}.fold svg:first-child{color:var(--ok-ink)}.fold [aria-expanded=true] svg:last-child{transform:rotate(180deg)}
 .more{display:grid;place-items:center;color:var(--link);font-weight:600}span.more{color:var(--mute)}button.more svg{color:var(--ok-ink)}
