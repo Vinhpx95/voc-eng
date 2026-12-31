@@ -88,8 +88,8 @@ describe('dựng câu thoại', () => {
   it('trang đọc chưa chạy JavaScript thì từ chỉ là chữ thường', () => expect(sentence('A seat.', dict, 'c1', { still: true })).not.toMatch(/role=|tabindex/));
   it('bản dịch của từng câu ẩn hiện riêng, nhãn nút đổi theo', () => {
     const shut = String(line(row, dict)), open = String(line({ ...row, open: true }, dict));
-    expect(shut).toMatch(/aria-expanded="false"[^>]*>Dịch<\/button>/); expect(shut).toMatch(/<p class="vi" hidden>/);
-    expect(open).toMatch(/aria-expanded="true"[^>]*>Ẩn<\/button>/); expect(open).toMatch(/<p class="vi" >/);
+    expect(shut).toMatch(/aria-expanded="false" aria-label="Xem bản dịch: [^>]*><svg/); expect(shut).toMatch(/<p class="vi" hidden>/);
+    expect(open).toMatch(/aria-expanded="true" aria-label="Ẩn bản dịch: [^>]*><svg/); expect(open).toMatch(/<p class="vi" >/);
     expect(String(allVi(false))).toContain('Hiện hết bản dịch'); expect(String(allVi(true))).toContain('Ẩn hết bản dịch');
   });
   it('câu đang đọc và người nói', () => {

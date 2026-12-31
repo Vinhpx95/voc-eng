@@ -12,11 +12,11 @@ import { html, icons, Safe } from './html';
 import { allVi, chips, line, sentence, type Dict } from './line';
 import khen from '../../linh-vat/svg/khen.svg?raw';
 import tra from '../../linh-vat/svg/tra.svg?raw';
-import { scene } from './scene';
+import vay from '../../linh-vat/svg/vay.svg?raw';
 import { now, onOtherTab, replace, reset, save, skipDay, state } from './store';
 
 const pose = (svg: string) => new Safe(svg.replace('<svg ', '<svg class="mascot" aria-hidden="true" '));
-const mascot = pose(khen), resting = pose(tra);
+const mascot = pose(khen), resting = pose(tra), waving = pose(vay);
 const app = document.getElementById('app')!;
 const live = document.getElementById('live')!;
 type View = 'hom-nay' | 'bai-hoc' | 'tien-do' | 'hoc' | 'dang-nhap' | 'chua-toi';
@@ -36,6 +36,7 @@ let opens = false;      // vừa đi hết bài này lần đầu, nên bài sau
 let playing = -1;       // dòng đang được đọc
 let running = false;    // đang phát cả hội thoại
 let heard = false;      // đã nghe hội thoại
+let greeted = 0;        // số lần chạm loa ở màn hình đầu
 let viAll = false;      // hiện sẵn bản dịch của mọi dòng
 const viOdd = new Set<number>(); // các dòng làm khác viAll
 let dicts = new Map<string, Dict>(); // từ điển của các bài trong buổi này
@@ -57,24 +58,45 @@ const noOf = (l: LessonMeta) => P.pathOf(l, lessons, state.track).indexOf(l) + 1
 const wayOf = (l: LessonMeta) => (l.pack ? packs.find((p) => p.id === l.pack)!.name : `Cấp ${l.level}`);
 
 /* ---------- Ba trang chính ---------- */
+/** Màn hình chào mỗi lần vào trang: linh vật nói một câu của bài sắp học, người học vào bài để biết cách đáp lại. */
+const greet = (l: LessonMeta, kind: string, hook: string, rest: Safe) => html`<section class="greet ${kind}"><div class="sky"><p class="brand">${site.name}</p>
+  <div class="hello ${l.hi.en.length > 40 ? 'long' : l.hi.en.length > 17 ? 'mid' : ''}"><strong lang="en">${l.hi.en}</strong><span>${l.hi.vi}</span><button class="hear" data-a="hello" data-v="${l.id}" aria-label="Nghe câu này">${icons.sound}</button></div>
+  <div class="duo"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="pal">${waving}</div></div></div>
+  <div class="sheet">${noteBox()}<p class="hook">${hook}</p>${rest}</div></section>`;
+const hiSay = (l: LessonMeta): Say => ({ ...l.hi, clip: l.clip });
+const HI = 'Có người chào bạn kìa!';
 function welcome() {
-  const pick = (t: Track, name: string, sub: string) => html`<button class="pick" data-a="track" data-v="${t}"><strong>${name}</strong><span>${sub}</span></button>`;
-  return html`<section class="hero"><div class="lead"><p class="brand">${site.name}</p><h1>Bạn cần nói tiếng Anh ở đâu?</h1><p>Chọn một, vào học thử luôn.</p>
-  <div class="picks">${pick('lam', 'Ở chỗ làm', 'Họp, báo việc, gặp khách')}${pick('hoc', 'Ở trường', 'Hỏi bài, làm nhóm, thuyết trình')}${pick('ca', 'Cả hai', 'Học hết mọi tình huống')}</div></div>${scene}</section>`;
+  const pick = (t: Track, tint: string, icon: Safe, name: string, sub: string) => html`<button class="pick" data-a="track" data-v="${t}"><span class="ico ${tint}">${icon}</span><span><strong>${name}</strong><small>${sub}</small></span>${icons.next}</button>`;
+  return greet(lessons[0], 'choose', HI, html`<h1>Bạn cần nói tiếng Anh ở đâu?</h1>
+  <div class="picks">${pick('lam', 'work', icons.work, 'Ở chỗ làm', 'Họp, báo việc, gặp khách')}${pick('hoc', 'study', icons.school, 'Ở trường', 'Hỏi bài, làm nhóm, thuyết trình')}${pick('ca', 'eat', icons.list, 'Cả hai', 'Học hết mọi tình huống')}</div>`);
+}
+/** Lượt ôn và ngày nghỉ: nhắc lại câu của một bài đã học, ưu tiên bài mà câu đáp lại đang đến hạn. Ngày nghỉ thì mỗi ngày một bài. */
+function recall() {
+  const due = P.due(state, lessons, now()).slice(0, P.REVIEW_MAX), past = lessons.filter((l) => state.done[l.id]);
+  return lessons.find((l) => due.includes(l.phrases[l.hi.to])) ?? (due.length ? lessonOf(due[0]) : past[Math.floor(+now() / 864e5) % past.length]) ?? lessons[0];
 }
 function today() {
   if (!state.track) return welcome();
-  const up = P.nextUp(state, lessons, now()), day = state.days[P.dayKey(now())] ?? { n: 0, r: 0 }, run = P.streak(state, now());
+  const up = P.nextUp(state, lessons, now()), begun = !!(Object.keys(state.items).length || Object.keys(state.done).length);
+  const cta = (href: string, name: string) => html`<a class="btn me big" href="${href}">${name}</a>`;
+  let l: LessonMeta, hook = 'Còn nhớ cách đáp lại không?', rest: Safe;
+  if (up.kind === 'lesson') {
+    l = up.lesson;
+    const n = l.phrases.length, hi = l === lessons[0], at = `${wayOf(l)}, bài ${noOf(l)}.`;
+    hook = !up.fresh ? 'Mình học tiếp nhé!' : hi ? HI : l.hi.en.endsWith('?') ? 'Có người hỏi bạn kìa!' : 'Bạn sẽ đáp lại thế nào?';
+    rest = html`<h1>${l.name}</h1><p>${up.fresh && hi ? `Học ${n} câu để đáp lại và làm quen.` : l.place}</p>${cta(`#hoc-${l.id}`, up.fresh ? 'Học cách đáp lại' : 'Học tiếp')}
+    <p class="meta">${at} ${!up.fresh ? `Đã nhớ ${P.countPassed(state, l.phrases)}/${n} câu.` : hi ? `Khoảng ${up.minutes} phút.` : `${n} câu, khoảng ${up.minutes} phút.`}</p>`;
+  } else {
+    l = recall();
+    rest = up.kind === 'review' ? html`<h1>Ôn ${up.count} câu trước nhé</h1><p>Khoảng ${up.minutes} phút, xong thì học bài mới.</p>${cta('#on', 'Ôn ngay')}`
+      : html`<h1>Hôm nay bạn học xong rồi</h1><p>Muốn luyện thêm thì chọn một bài hoặc chuyên đề.</p>${cta('#bai-hoc', 'Xem các bài')}`;
+  }
+  // Chưa học câu nào thì các con số đều là 0, chưa có gì để xem.
+  if (!begun) return greet(l, '', hook, rest);
   // Thanh tiến độ theo cấp đang học, không phải cấp cao nhất đã mở.
   const lv = levels[(P.nextLesson(state, lessons)?.level ?? state.open) - 1], lp = P.levelProgress(state, lessons, lv.n);
-  const [h, sub, cta, href] =
-    up.kind === 'review' ? [`Ôn ${up.count} câu trước nhé`, `Khoảng ${up.minutes} phút, xong thì học tiếp bài mới.`, 'Ôn ngay', '#on']
-    : up.kind === 'lesson' ? [up.lesson.name, `${up.lesson.place}. Khoảng ${up.minutes} phút.`, up.fresh ? 'Bắt đầu' : 'Học tiếp', `#hoc-${up.lesson.id}`]
-    : ['Hôm nay bạn học xong rồi', 'Chưa có câu nào đến hạn. Muốn luyện thêm thì chọn một bài hoặc chuyên đề.', 'Xem các bài', '#bai-hoc'];
-  return html`<section class="hero"><div class="lead"><p class="brand">${site.name}</p><p class="over">${up.kind === 'review' ? 'Đến hạn ôn' : up.kind === 'lesson' ? `${up.fresh ? 'Bài tiếp theo' : 'Bài đang dở'} · ${wayOf(up.lesson)}, bài ${noOf(up.lesson)}` : 'Nghỉ ngơi'}</p><h1>${h}</h1><p>${sub}</p>
-  <a class="btn me big" href="${href}">${cta}</a></div>${scene}</section>
-  <section class="pad stack home">${noteBox()}
-  <div class="stat"><div><strong>${day.n}/${P.GOAL}</strong><span>câu mới hôm nay</span></div><div><strong>${run}</strong><span>ngày liên tiếp</span></div></div>
+  return html`${greet(l, 'daily', hook, rest)}<section class="pad stack home">
+  <div class="stat"><div><strong>${state.days[P.dayKey(now())]?.n ?? 0}/${P.GOAL}</strong><span>câu mới hôm nay</span></div><div><strong>${P.streak(state, now())}</strong><span>ngày liên tiếp</span></div><div class="lv"><strong>${lp.got}/${lp.total}</strong><span>câu cấp ${lv.n}</span></div></div>
   <a class="tile" href="#bai-hoc"><span class="split"><strong>Cấp ${lv.n}: ${lv.name}</strong><span>${lp.got}/${lp.total}</span></span>${bar(lp.got, lp.total)}
   <small>${lv.n < state.open ? `Đã mở cấp ${state.open}` : lv.n < levels.length ? `Qua thêm ${lp.left} câu để mở cấp ${lv.n + 1}` : 'Cấp cao nhất hiện có'}</small></a></section>`;
 }
@@ -189,7 +211,7 @@ function talkLine(s: Session, t: Line, i: number, stress = false) {
 function listen(s: Session): [Safe, Safe] {
   const l = s.lesson!;
   return [html`<div><h1>${l.name}</h1><p class="mute">${l.place}. Bạn là bong bóng hồng.</p></div>
-  <div class="guide"><p>Chạm câu để nghe, chạm Dịch để xem nghĩa${wordsOf(l.id).words.length > 0 && ', chạm từ gạch chấm để tra từ'}.</p>${allVi(viEvery(s))}</div>
+  <div class="guide"><p>Chạm câu để nghe, chạm ${icons.vi}<span class="sr">nút Xem bản dịch</span> để xem nghĩa${wordsOf(l.id).words.length > 0 && ', chạm từ gạch chấm để tra từ'}.</p>${allVi(viEvery(s))}</div>
   <div class="talk">${s.heard.map((t, i) => talkLine(s, t, i))}</div>`,
   running || heard
     ? html`<div class="two"><button class="btn quiet" data-a="play">${running ? 'Dừng' : 'Nghe lại'}</button><button class="btn go" data-a="cards">Học từng câu</button></div>`
@@ -235,7 +257,7 @@ function freeTalk(task: string) {
 }
 
 /* ---------- Vẽ và điều hướng ---------- */
-let seen = '';
+let seen = '', drawn = '';
 function draw() {
   const inPlayer = view === 'hoc' && session;
   document.body.classList.toggle('playing', !!inPlayer);
@@ -244,10 +266,14 @@ function draw() {
   // Giữ chỗ đang cuộn và nút đang chọn, vì mọi phần tử bên trong sẽ được thay mới.
   const was = document.activeElement, focus = app.contains(was) && was !== app ? (was as HTMLElement) : null, old = app.querySelector<HTMLElement>('.body');
   const at = { top: old?.scrollTop ?? 0, pad: old?.style.paddingBottom ?? '' };
-  app.innerHTML = String(inPlayer ? player() : view === 'bai-hoc' ? lessonsPage() : view === 'tien-do' ? progressPage() : view === 'dang-nhap' ? loginPage() : view === 'chua-toi' ? notYetPage() : today());
+  const page = String(inPlayer ? player() : view === 'bai-hoc' ? lessonsPage() : view === 'tien-do' ? progressPage() : view === 'dang-nhap' ? loginPage() : view === 'chua-toi' ? notYetPage() : today());
+  const s = session, key = inPlayer ? [s!.step, s!.queue.length, s!.queue[0], s!.turn, s!.flipped].join() : view;
+  // Trang chính: đồng bộ xong mà không có gì mới thì để yên, kẻo linh vật đang vẫy tay bị ngắt. Có gì mới thì vẽ lại, nhưng không chào lại từ đầu.
+  if (view === 'hom-nay' && key === seen && page === drawn) return;
+  drawn = page; app.classList.toggle('still', key === seen);
+  app.innerHTML = page;
   const chip = app.querySelector<HTMLElement>('.chips [aria-pressed=true]');
   if (chip) chip.parentElement!.scrollLeft = chip.offsetLeft - (chip.parentElement!.clientWidth - chip.offsetWidth) / 2;
-  const s = session, key = inPlayer ? [s!.step, s!.queue.length, s!.queue[0], s!.turn, s!.flipped].join() : view;
   if (key !== seen) {
     const changed = seen; seen = key;
     if (changed) app.focus({ preventScroll: true });
@@ -299,6 +325,8 @@ async function route() {
   session = null;
   view = h === 'bai-hoc' || h === 'tien-do' ? h : 'hom-nay';
   draw(); cloud.syncIfChanged();
+  const hear = app.querySelector<HTMLElement>('.hear')?.dataset.v;
+  if (hear) void ready([hiSay(lessonById(hear)!)]); // để chạm loa là có tiếng ngay
   if (view === 'tien-do' && cloud.enabled && !cloud.inAppBrowser) cloud.prepare().catch(() => {});
 }
 function dropMine() { if (mine) URL.revokeObjectURL(mine); mine = ''; }
@@ -389,6 +417,11 @@ const act: Record<string, (v: string) => void> = {
     state.track = v as Track; state.trackAt = +now(); tab = ''; P.unlock(state, lessons, levels.length); save();
     const n = first && P.nextLesson(state, lessons);
     if (n) location.hash = `#hoc-${n.id}`; else draw();
+  },
+  async hello(v) {
+    const mine = ++greeted, on = (yes: boolean) => app.querySelector('.hear')?.classList.toggle('now', yes);
+    on(true); await voice([hiSay(lessonById(v)!)]);
+    if (mine === greeted) on(false);
   },
   tab(v) { tab = v; opened = ''; unfold = false; draw(); scrollTo(0, 0); },
   old() { unfold = !unfold; draw(); },

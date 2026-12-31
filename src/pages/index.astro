@@ -8,6 +8,6 @@ import Nav from './_Nav.astro';
   <main id="app" tabindex="-1">
     <section class="hero"><h1>{site.name}</h1><p>{site.description}</p><noscript><p>Trang cần JavaScript để luyện nói. Bạn vẫn xem được <a href={`${base}bai/`} style="color:#fff">các bài dạng trang đọc</a>.</p></noscript></section>
   </main>
-  <div id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+  <div id="live" role="status" style="position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
   <script>import '../app/main';</script>
 </Page>

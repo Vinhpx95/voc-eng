@@ -26,3 +26,16 @@ export function draw(expr, emblem, { viewBox = BH_VB, teal = false } = {}) {
   if (/\p{Script=Han}/u.test(s)) throw new Error('Còn chữ Hán ở ' + expr);
   return s;
 }
+/** Dáng vẫy tay chào, ghép từ dáng khen: đổi tay phải, lông mày, miệng. Lớp .wave để trang web cho tay đung đưa. */
+export function wave() {
+  let s = draw('khen', 'hi');
+  const swap = (re, by = '') => { if (!re.test(s)) throw new Error('Không thấy nét để thay: ' + re); s = s.replace(re, by); };
+  const line = (d, w, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const arm = 'M250 212 Q286 194 278 152', at = (deg, len) => `M278 146L${(278 + len * Math.sin(deg * Math.PI / 180)).toFixed(1)} ${(146 - len * Math.cos(deg * Math.PI / 180)).toFixed(1)}`;
+  const fingers = [[-34, 21], [-12, 24], [11, 24], [33, 21], [-88, 19]].map(([a, l]) => at(a, l)).join('');
+  swap(/<path d="M250 212 Q280 210 282 182"[\s\S]*?(?=<path d="M60 258)/, `<g class="wave">${line(arm, 17, OUT)}${line(arm, 9, BH.RED)}${line(fingers, 12, OUT)}<circle cx="278" cy="146" r="14" fill="${OUT}"/>${line(fingers, 5.5, BH.RED)}<circle cx="278" cy="146" r="10.500" fill="${BH.RED}"/></g>`);
+  swap(/<path d="M212 138[^>]*\/>/); swap(/<path d="M228 160[^>]*\/>/);
+  swap(/<path d="M163 165 L192 165"[^>]*\/>/, line('M192 160 Q178 151 163 160', 7, OUT));
+  swap(/<path d="M138 211 Q152 222 166 207"[^>]*\/>/, `<path d="M133 208 Q150 214 167 208 Q165 231 150 231 Q135 231 133 208Z" fill="#7F1D1D" stroke="${OUT}" stroke-width="4.500" stroke-linejoin="round"/><path d="M141 225 Q150 217 159 225 Q156 229 150 229 Q144 229 141 225Z" fill="#FB7185"/>`);
+  return s;
+}

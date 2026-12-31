@@ -21,6 +21,8 @@ export interface LessonMeta {
   id: string; level?: number; pack?: string; group: Group; name: string; place: string; phrases: string[];
   /** Bảng phân vai của bài, và đã thu đủ giọng chưa. */
   voice: string; clip?: boolean;
+  /** Câu linh vật nói ở trang chính trước khi vào bài, và câu đáp lại là câu thứ mấy trong phrases. */
+  hi: { en: string; vi: string; by?: string; to: number };
 }
 /** 1 đang học, 2 đã qua, 3 nhớ chắc (nhớ lại được ở một buổi ôn sau). */
 export type Status = 1 | 2 | 3;

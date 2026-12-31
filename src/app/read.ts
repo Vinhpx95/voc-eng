@@ -1,4 +1,4 @@
-// Trang đọc từng bài (bai/[id]). Chữ và bản dịch có sẵn trong HTML; file này thêm loa, nút Dịch và tra từ.
+// Trang đọc từng bài (bai/[id]). Chữ và bản dịch có sẵn trong HTML; file này thêm loa, nút xem bản dịch và tra từ.
 // Trước khi file chạy xong thì các nút đó chưa hiện (xem .one:not(.js) trong global.css).
 import { hush, speak } from '../lib/speech';
 import type { LessonWord } from '../lib/words';
@@ -23,7 +23,7 @@ const open = (row: Element) => !row.querySelector<HTMLElement>('.vi')!.hidden;
 function show(row: Element, on: boolean) {
   const b = row.querySelector('.dich')!;
   row.querySelector<HTMLElement>('.vi')!.hidden = !on;
-  b.textContent = viLabel(on); b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-label', `${viLabel(on)}: ${english(row)}`);
+  b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-label', `${viLabel(on)}: ${english(row)}`); b.setAttribute('title', viLabel(on));
 }
 main.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-a]');
@@ -32,7 +32,7 @@ main.addEventListener('click', (e) => {
   if (b.dataset.a === 'line') return void read(row);
   if (b.dataset.a === 'vi') show(row, !open(row));
   else { const on = !rows.every(open); rows.forEach((r) => show(r, on)); }
-  talk.querySelector('.all-vi')!.textContent = allLabel(rows.every(open));
+  talk.querySelector('.all-vi span')!.textContent = allLabel(rows.every(open));
 });
 dict.setup({
   word: (key) => words[+key.split('.')[1]],

@@ -9,6 +9,15 @@ const root = new URL('../', import.meta.url);
 const GROUPS = ['chung', 'hoc', 'lam'];
 const PACKS = ['phong-van', 'hop-hanh', 'trinh-bay'];
 
+/** Câu linh vật nói ở trang chính trước khi vào bài: câu mở đầu của người kia, ở hội thoại đầu tiên mà người kia nói trước.
+    Vài bài phải chọn tay, vì câu mở đầu tách riêng ra thì dài hoặc cụt: [hội thoại, dòng thứ mấy tính từ 0]. */
+const PICK = { 'hoi-lai': ['talk', 2], 'vao-muon': ['talk', 1], 'bao-tre': ['talk2', 1], 'hop-xin-y-kien': ['talk', 2] };
+export function greeting(l) {
+  const [key, i] = PICK[l.id] ?? [['talk', 'talk2'].find((k) => l[k]?.[0]?.en), 0], line = l[key]?.[i], reply = l[key]?.[i + 1]?.phrase;
+  // to: câu người học dùng để đáp lại là câu thứ mấy trong bài
+  return line?.en && reply ? { en: line.en, vi: line.vi, by: line.by, to: l.phrases.findIndex((p) => p.id === reply) } : undefined;
+}
+
 /** Trả về danh sách lỗi của toàn bộ bài. */
 export function check(lessons) {
   const errors = [];
@@ -53,6 +62,7 @@ export function check(lessons) {
         if (p.bad === plain(p.en ?? '')) err(`${at}: câu sai trùng câu đúng`);
       }
     }
+    if (!greeting(l)) err('chưa có câu chào ở trang chính: chọn một câu của người kia đứng ngay trước lời người học, rồi ghi vào PICK');
     if (!l.talk2) err('cần talk2 (phiên bản hội thoại thứ hai)');
     if (l.level >= 4 || l.free !== undefined) text(l.free, 'free (bài nói tự do)');
     const all = new Set();
@@ -227,7 +237,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       // Chỉ dùng bản thu khi cả bài đã đủ: lẫn hai loại giọng trong một hội thoại nghe rất chói, và iPhone có thể chặn giọng của máy sau một lần tải hỏng.
       const { id, level, pack, group, name, place, phrases } = l, voice = voices.cast[id], short = lack(lessonSays(cast(l, voice)));
       if (short && short <= l.phrases.length) console.log(`Bài ${id} thiếu ${short} bản thu nên sẽ đọc bằng giọng của máy. Thu thêm: npm run web:audio -- ${id}`);
-      return { id, level, pack, group, name, place, phrases: phrases.map((p) => p.id), voice, clip: !short || undefined };
+      return { id, level, pack, group, name, place, phrases: phrases.map((p) => p.id), voice, clip: !short || undefined, hi: greeting(cast(l, voice)) };
     });
   mkdirSync(new URL('src/generated/', root), { recursive: true });
   writeFileSync(new URL('src/generated/index.json', root), JSON.stringify(index));

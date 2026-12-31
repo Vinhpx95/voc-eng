@@ -27,15 +27,15 @@ export function sentence(en: string, dict: Dict, at: string, { stress, still }: 
 }
 
 interface Row extends Look { id: string | number; me: boolean; en: string; vi: string; open: boolean; now?: boolean; who?: string; /** Chỉ trang tĩnh cần ghi giọng lên thẻ, để read.ts biết mà đọc. */ by?: string; clip?: boolean }
-/** Câu thoại: loa bên trái, câu ở giữa, nút Dịch bên phải, luôn ở cùng một chỗ. */
+/** Câu thoại: loa bên trái, câu ở giữa, biểu tượng xem bản dịch bên phải, luôn ở cùng một chỗ. */
 export function line(r: Row, dict = none) {
   const en = plain(r.en);
   // Nút Dịch nằm đầu dòng chữ và trôi sang phải, để câu dài chảy xuống dưới nút thay vì bị ép vào cột hẹp.
-  return html`<div class="bub ${r.me ? 'b' : 'a'}${r.now && ' now'}" data-a="line" data-v="${r.id}"${r.by && html` data-by="${r.by}"`}${r.clip && ' data-clip'}>${r.who && html`<span class="sr">${r.who}: </span>`}<button type="button" class="ear" data-a="line" data-v="${r.id}" aria-label="Nghe: ${en}">${icons.sound}</button><div class="txt"><p class="${r.stress && 'hits'}"><button type="button" class="dich" data-a="vi" data-v="${r.id}" aria-expanded="${String(r.open)}" aria-label="${viLabel(r.open)}: ${en}">${viLabel(r.open)}</button><span lang="en">${sentence(r.en, dict, `c${r.id}`, r)}</span></p><p class="vi" ${!r.open && hidden}>${r.vi}</p></div></div>`;
+  return html`<div class="bub ${r.me ? 'b' : 'a'}${r.now && ' now'}" data-a="line" data-v="${r.id}"${r.by && html` data-by="${r.by}"`}${r.clip && ' data-clip'}>${r.who && html`<span class="sr">${r.who}: </span>`}<button type="button" class="ear" data-a="line" data-v="${r.id}" aria-label="Nghe: ${en}">${icons.sound}</button><div class="txt"><p class="${r.stress && 'hits'}"><button type="button" class="dich" data-a="vi" data-v="${r.id}" aria-expanded="${String(r.open)}" aria-label="${viLabel(r.open)}: ${en}" title="${viLabel(r.open)}">${icons.vi}</button><span lang="en">${sentence(r.en, dict, `c${r.id}`, r)}</span></p><p class="vi" ${!r.open && hidden}>${r.vi}</p></div></div>`;
 }
-export const viLabel = (open: boolean) => (open ? 'Ẩn' : 'Dịch');
+export const viLabel = (open: boolean) => (open ? 'Ẩn bản dịch' : 'Xem bản dịch');
 export const allLabel = (open: boolean) => (open ? 'Ẩn hết bản dịch' : 'Hiện hết bản dịch');
-export const allVi = (open: boolean) => html`<button type="button" class="all-vi" data-a="allVi">${allLabel(open)}</button>`;
+export const allVi = (open: boolean) => html`<button type="button" class="all-vi" data-a="allVi">${icons.vi}<span>${allLabel(open)}</span></button>`;
 
 /** Các từ của câu, xếp dưới câu ở mặt sau thẻ. own: từ chính của câu, có khi không nằm trong câu. */
 export function chips(en: string, own: string, dict: Dict, at: string) {
