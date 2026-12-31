@@ -1,15 +1,15 @@
 import { createEmptyCard, fsrs, Rating, type Card } from 'ts-fsrs';
-import type { Item, LessonMeta, State, Track } from './types';
+import type { Item, LessonMeta, State } from './types';
 
 export const DAY = 864e5;
 export const GOAL = 5;
-/** Qua 80% số câu trong phần đã chọn của một cấp thì mở cấp sau. */
+/** Qua 80% số câu của một cấp thì mở cấp sau. */
 export const UNLOCK = 0.8;
 export const REVIEW_MAX = 15;
 
 const algo = fsrs({ enable_short_term: false, enable_fuzz: false, maximum_interval: 365 });
 
-export const emptyState = (): State => ({ v: 1, track: null, open: 1, items: {}, done: {}, days: {} });
+export const emptyState = (): State => ({ v: 1, open: 1, items: {}, done: {}, days: {} });
 
 /** Đọc dữ liệu đã lưu; thiếu trường hoặc hỏng thì bù bằng giá trị trống. */
 export function readState(text: string | null): State {
@@ -67,11 +67,10 @@ export function reviewSoon(st: State, id: string, now: Date) {
   if (it && new Date(it.c.due) > t) st.items[id] = { ...it, t: +now, c: { ...it.c, due: t.toISOString() } };
 }
 
-export const inTrack = (l: LessonMeta, track: Track | null) => !track || track === 'ca' || l.group === 'chung' || l.group === track;
-export const levelLessons = (all: LessonMeta[], n: number, track: Track | null) => all.filter((l) => l.level === n && inTrack(l, track));
+export const levelLessons = (all: LessonMeta[], n: number) => all.filter((l) => l.level === n);
 
 export function levelProgress(st: State, all: LessonMeta[], n: number) {
-  const ids = levelLessons(all, n, st.track).flatMap((l) => l.phrases);
+  const ids = levelLessons(all, n).flatMap((l) => l.phrases);
   const need = Math.ceil(ids.length * UNLOCK), got = countPassed(st, ids);
   return { total: ids.length, got, need, left: Math.max(0, need - got) };
 }
@@ -86,16 +85,16 @@ export function unlock(st: State, all: LessonMeta[], max: number) {
   return up;
 }
 
-/** Lộ trình chứa bài này: các bài cùng chuyên đề, hoặc cùng cấp theo phần đã chọn, xếp theo thứ tự học. */
-export const pathOf = (l: LessonMeta, all: LessonMeta[], track: Track | null) => (l.pack ? all.filter((x) => x.pack === l.pack) : levelLessons(all, l.level!, track));
+/** Lộ trình chứa bài này: các bài cùng chuyên đề, hoặc cùng cấp, xếp theo thứ tự học. */
+export const pathOf = (l: LessonMeta, all: LessonMeta[]) => (l.pack ? all.filter((x) => x.pack === l.pack) : levelLessons(all, l.level!));
 /** Bài tới lượt trên một lộ trình: bài đầu tiên chưa đi hết. Câu lỡ quên đã có phần ôn lo, không kéo người học lùi lại. */
 export const turnOf = (st: State, path: LessonMeta[]) => path.find((l) => !st.done[l.id]);
 /** Bài học được: đã xong, đang dở, hoặc vừa tới lượt. Cấp phải mở rồi; chuyên đề thì vào được ngay từ bài đầu. */
 export const reached = (st: State, all: LessonMeta[], l: LessonMeta) =>
-  !!st.done[l.id] || l.phrases.some((i) => st.items[i]) || ((!!l.pack || l.level! <= st.open) && turnOf(st, pathOf(l, all, st.track)) === l);
+  !!st.done[l.id] || l.phrases.some((i) => st.items[i]) || ((!!l.pack || l.level! <= st.open) && turnOf(st, pathOf(l, all)) === l);
 
 /** Còn mấy bài phải học xong mới tới bài này. */
-export const ahead = (st: State, all: LessonMeta[], l: LessonMeta) => { const p = pathOf(l, all, st.track); return p.slice(0, p.indexOf(l)).filter((x) => !st.done[x.id]).length; };
+export const ahead = (st: State, all: LessonMeta[], l: LessonMeta) => { const p = pathOf(l, all); return p.slice(0, p.indexOf(l)).filter((x) => !st.done[x.id]).length; };
 
 /** Câu đến hạn hôm nay, quá hạn lâu nhất trước. Câu đã bị gỡ khỏi kho thì bỏ qua. */
 export function due(st: State, all: LessonMeta[], now: Date) {
@@ -120,10 +119,10 @@ export function nextLesson(st: State, all: LessonMeta[]): LessonMeta | undefined
     if (l.level && t > at) { level = l.level; at = t; }
   }
   const order = Array.from({ length: st.open }, (_, i) => i + 1).sort((a, b) => +(a < level) - +(b < level) || a - b);
-  const paths = [...(atPack > at ? [all.filter((l) => l.pack === pack)] : []), ...order.map((n) => levelLessons(all, n, st.track))];
+  const paths = [...(atPack > at ? [all.filter((l) => l.pack === pack)] : []), ...order.map((n) => levelLessons(all, n))];
   for (const path of paths) { const l = turnOf(st, path); if (l) return l; }
   // Đi hết rồi mà còn câu quên thì học lại bài đó, để đủ 80% mở cấp sau.
-  return all.find((l) => l.level && l.level <= st.open && inTrack(l, st.track) && l.phrases.some((i) => !passed(st, i)));
+  return all.find((l) => l.level && l.level <= st.open && l.phrases.some((i) => !passed(st, i)));
 }
 /** Nút chính của trang Hôm nay: ôn câu đến hạn trước, rồi mới học tiếp. */
 export function nextUp(st: State, all: LessonMeta[], now: Date): Next {
@@ -148,10 +147,10 @@ export function totals(st: State, all: LessonMeta[]) {
   return { fresh: c[0], learning: c[1], passed: c[2], firm: c[3], all: ids.length };
 }
 
-/** Bài học thử: 3 bài đầu cấp 1 theo nhánh đã chọn, và bài đầu mỗi chuyên đề. */
+/** Bài học thử: 3 bài đầu cấp 1, và bài đầu mỗi chuyên đề. */
 export const TRIAL = 3;
-export const isTrial = (l: LessonMeta, all: LessonMeta[], track: Track | null) =>
-  l.pack ? all.find((x) => x.pack === l.pack) === l : levelLessons(all, 1, track).slice(0, TRIAL).includes(l);
+export const isTrial = (l: LessonMeta, all: LessonMeta[]) =>
+  l.pack ? all.find((x) => x.pack === l.pack) === l : levelLessons(all, 1).slice(0, TRIAL).includes(l);
 
 /** Gộp tiến độ hai máy. Gộp lại nhiều lần vẫn ra cùng kết quả. */
 export function mergeStates(a: State, b: State): State {
@@ -168,9 +167,6 @@ export function mergeStates(a: State, b: State): State {
     for (const [k, t] of Object.entries(s.done)) out.done[k] = Math.max(out.done[k] ?? 0, t);
     for (const [k, d] of Object.entries(s.days)) { const o = out.days[k]; out.days[k] = { n: Math.max(o?.n ?? 0, d.n), r: Math.max(o?.r ?? 0, d.r) }; }
   }
-  const pick = !a.track ? b : !b.track ? a : (a.trackAt ?? 0) >= (b.trackAt ?? 0) ? a : b;
-  out.track = pick.track;
-  if (pick.trackAt) out.trackAt = pick.trackAt;
   if (wiped) out.wiped = wiped;
   return out;
 }

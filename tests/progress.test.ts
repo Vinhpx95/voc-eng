@@ -62,20 +62,20 @@ describe('lịch ôn', () => {
 });
 
 describe('mở cấp ở mốc 80%', () => {
-  it('tính theo nhánh đã chọn', () => {
-    const st = { ...emptyState(), track: 'lam' as const };
-    expect(levelProgress(st, all, 1)).toMatchObject({ total: 10, need: 8 });
-    learn(st, [...ids('a', 5), 'b0', 'b1']); expect(unlock(st, all, 3)).toBe(0);
-    learn(st, ['b2']); expect(unlock(st, all, 3)).toBe(2); expect(st.open).toBe(2);
+  it('tính trên mọi bài của cấp', () => {
+    const st = emptyState();
+    expect(levelProgress(st, all, 1)).toMatchObject({ total: 15, need: 12 });
+    learn(st, [...ids('a', 5), ...ids('b', 5), 'c0']); expect(unlock(st, all, 3)).toBe(0);
+    learn(st, ['c1']); expect(unlock(st, all, 3)).toBe(2); expect(st.open).toBe(2);
   });
   it('quên câu cũ không làm khóa lại', () => {
-    const st = { ...emptyState(), track: 'lam' as const };
-    learn(st, [...ids('a', 5), ...ids('b', 5)]); unlock(st, all, 2);
+    const st = emptyState();
+    learn(st, [...ids('a', 5), ...ids('b', 5), ...ids('c', 5)]); unlock(st, all, 2);
     ids('a', 5).forEach((i) => grade(st, i, false, at(9), { first: true, review: true }));
     unlock(st, all, 2); expect(st.open).toBe(2);
   });
   it('không tính chuyên đề, không vượt quá cấp cuối, cấp trống không tự mở', () => {
-    const st = { ...emptyState(), track: 'ca' as const };
+    const st = emptyState();
     learn(st, [...ids('p', 5), ...ids('q', 5)]); expect(unlock(st, all, 3)).toBe(0);
     learn(st, [...ids('a', 5), ...ids('b', 5), ...ids('c', 5), ...ids('d', 5)]);
     expect(unlock(st, all, 5)).toBe(3); expect(st.open).toBe(3);
@@ -84,12 +84,12 @@ describe('mở cấp ở mốc 80%', () => {
 
 describe('nút chính', () => {
   it('ôn trước, rồi bài dở, rồi nghỉ', () => {
-    const st = { ...emptyState(), track: 'lam' as const };
+    const st = emptyState();
     expect(nextUp(st, all, T0)).toMatchObject({ kind: 'lesson', fresh: true, lesson: { id: 'a' } });
     learn(st, ['a0']);
     expect(nextUp(st, all, T0)).toMatchObject({ kind: 'lesson', fresh: false, lesson: { id: 'a' } });
     expect(nextUp(st, all, at(5))).toMatchObject({ kind: 'review', count: 1 });
-    learn(st, [...ids('a', 5), ...ids('b', 5)]); st.done = { a: 1, b: 1 };
+    learn(st, [...ids('a', 5), ...ids('b', 5), ...ids('c', 5)]); st.done = { a: 1, b: 1, c: 1 };
     expect(nextUp(st, all, T0).kind).toBe('rest');
   });
   it('nghỉ lâu không dồn quá 15 câu một lượt', () => {
@@ -100,7 +100,7 @@ describe('nút chính', () => {
 
 describe('lộ trình: học xong bài này mới mở bài sau', () => {
   const list: LessonMeta[] = [...all, { id: 'e', level: 2, group: 'chung', name: 'e', place: '', voice: '', hi, phrases: ids('e', 5) }];
-  const start = () => ({ ...emptyState(), track: 'lam' as const });
+  const start = emptyState;
   const opened = (st: ReturnType<typeof emptyState>) => list.filter((l) => reached(st, list, l)).map((l) => l.id).join('');
   const by = (id: string) => list.find((l) => l.id === id)!;
   const finish = (st: ReturnType<typeof emptyState>, id: string, d = T0) => { learn(st, by(id).phrases, d); st.done[id] = +d; };
@@ -123,12 +123,12 @@ describe('lộ trình: học xong bài này mới mở bài sau', () => {
     st.open = 2; expect(opened(st)).toBe('adp');
     finish(st, 'd'); expect(opened(st)).toBe('adpe');
   });
-  it('đổi phần đang học thì lộ trình đổi theo, bài đã xong vẫn mở', () => {
-    const st = { ...start(), track: 'hoc' as const }; finish(st, 'a'); expect(opened(st)).toBe('acp');
-    expect(opened({ ...st, track: 'lam' })).toBe('abp');
+  it('người từng chọn chỗ làm hay trường: bài đã xong và cấp đã mở giữ nguyên, bài còn thiếu nằm đúng chỗ', () => {
+    const st = readState(JSON.stringify({ ...start(), open: 2, track: 'hoc', trackAt: 5 })); finish(st, 'a'); finish(st, 'c');
+    expect(opened(st)).toBe('abcdp'); expect(st.open).toBe(2); expect(nextLesson(st, list)?.id).toBe('b');
   });
   it('đếm đúng số bài còn lại trước khi tới lượt', () => {
-    const st = { ...start(), track: 'ca' as const };
+    const st = start();
     expect(ahead(st, list, by('c'))).toBe(2); finish(st, 'b'); expect(ahead(st, list, by('c'))).toBe(1); expect(ahead(st, list, by('a'))).toBe(0);
   });
   it('bài gợi ý nối từ chỗ vừa học', () => {
@@ -144,7 +144,7 @@ describe('lộ trình: học xong bài này mới mở bài sau', () => {
     finish(st, 'e', at(7)); expect(next()).toBe('b');            // hết cấp 2 thì quay lại bài còn sót
   });
   it('đi hết mà còn câu quên thì gợi ý học lại đúng bài đó', () => {
-    const st = start(); for (const i of ['a', 'b']) finish(st, i);
+    const st = start(); for (const i of ['a', 'b', 'c']) finish(st, i);
     expect(nextLesson(st, list)).toBeUndefined();
     grade(st, 'b1', false, at(2), { first: true, review: true }); expect(nextLesson(st, list)?.id).toBe('b');
   });
@@ -219,12 +219,12 @@ describe('gộp tiến độ nhiều máy', () => {
     expect(Object.keys(mergeStates(a, b).items)).toHaveLength(0); expect(mergeStates(b, a).open).toBe(1);
     learn(b, ['a4'], at(2)); expect(Object.keys(mergeStates(b, a).items)).toEqual(['a4']);
   });
-  it('nhánh chọn sau thắng, máy chưa chọn thì theo máy kia', () => {
-    const a = { ...emptyState(), track: 'lam' as const, trackAt: 1 }, b = { ...emptyState(), track: 'hoc' as const, trackAt: 2 };
-    expect(mergeStates(a, b).track).toBe('hoc'); expect(mergeStates(b, a).track).toBe('hoc'); expect(mergeStates(emptyState(), a).track).toBe('lam');
+  it('bản cũ còn lưu phần đã chọn thì gộp xong bỏ phần đó, tiến độ giữ nguyên', () => {
+    const [a, b] = two(), old = readState(JSON.stringify({ ...a, track: 'lam', trackAt: 1 }));
+    expect(same(mergeStates(old, b), mergeStates(a, b))).toBe(true); expect(mergeStates(old, old)).not.toHaveProperty('track');
   });
 });
-it('bài học thử: đầu cấp 1 theo nhánh và bài đầu mỗi chuyên đề', () => {
-  const trial = (t: 'hoc' | 'lam' | null) => all.filter((l) => isTrial(l, all, t)).map((l) => l.id);
-  expect(trial('lam')).toEqual(['a', 'b', 'p']); expect(trial('hoc')).toEqual(['a', 'c', 'p']); expect(trial(null)).toEqual(['a', 'b', 'c', 'p']);
+it('bài học thử: 3 bài đầu cấp 1 và bài đầu mỗi chuyên đề', () => {
+  const more = [...all.slice(0, 3), { ...all[2], id: 'c2' }, ...all.slice(3)];
+  expect(more.filter((l) => isTrial(l, more)).map((l) => l.id)).toEqual(['a', 'b', 'c', 'p']);
 });

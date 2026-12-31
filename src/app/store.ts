@@ -15,7 +15,7 @@ export let changes = 0;
 export function save() { changes++; return write(); }
 function write() { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; } }
 export function replace(next: State) { state = next; save(); }
-export function reset() { offset = 0; replace({ ...emptyState(), track: state.track, trackAt: state.trackAt, wiped: +now() }); }
+export function reset() { offset = 0; replace({ ...emptyState(), wiped: +now() }); }
 /** Nhận bản đã gộp với trên mạng. Sửa tại chỗ vì buổi học đang mở giữ đúng đối tượng này. */
 export function adopt(next: State) { for (const k of Object.keys(state)) delete (state as any)[k]; Object.assign(state, next); write(); }
 /** Tab khác vừa đổi tiến độ thì đọc lại. */
