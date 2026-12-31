@@ -1,13 +1,14 @@
 ---
 import { icons, themeButton } from '../app/html';
 import { base, site } from '../site';
-/** app: đang ở trang luyện nói, chỉ đổi phần sau dấu #. Trên điện thoại menu nằm dưới đáy, trên máy tính nằm đầu trang. */
-const { app = false } = Astro.props, to = app ? '' : base;
+/** app: đang ở trang luyện nói, chỉ đổi phần sau dấu #. here: trang riêng cũng nằm trong menu, nên điện thoại vẫn thấy menu. Trên điện thoại menu nằm dưới đáy, trên máy tính nằm đầu trang. */
+const { app = false, here = '' } = Astro.props, to = app ? '' : base;
 ---
-<nav class:list={['menu', !app && 'only-wide']} aria-label="Trang chính"><div>
+<nav class:list={['menu', !app && !here && 'only-wide']} aria-label="Trang chính"><div>
   <a class="logo" href={`${to}#hom-nay`}><img src={`${base}favicon.svg`} width="34" height="34" alt="" />{site.name}</a>
   <a href={`${to}#hom-nay`}><Fragment set:html={icons.today.s} />Hôm nay</a>
   <a href={`${to}#bai-hoc`}><Fragment set:html={icons.list.s} />Bài học</a>
   <a href={`${to}#tien-do`}><Fragment set:html={icons.chart.s} />Tiến độ</a>
+  <a href={`${base}tai-lieu/`} aria-current={here === 'tai-lieu' ? 'page' : undefined}><Fragment set:html={icons.book.s} />Tài liệu</a>
   <Fragment set:html={themeButton.s} />
 </div></nav>

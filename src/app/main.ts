@@ -331,9 +331,13 @@ function go(hash: string) {
   void route();
 }
 document.addEventListener('click', (e) => {
-  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
   if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  e.preventDefault(); go(a.hash);
+  if (a.getAttribute('href')!.startsWith('#')) { e.preventDefault(); go(a.hash); }
+  else if (a.pathname === `${base}tai-lieu/`) { // trang riêng, cũng nằm ngay trên Bài học. Xem app/shop.ts
+    try { sessionStorage.setItem('noi.home', '1'); } catch { return; }
+    if (!onHome()) { e.preventDefault(); location.replace(a.href); }
+  }
 });
 
 let ticket = 0;

@@ -85,7 +85,7 @@ button:disabled{opacity:.3;cursor:default}
 .bar{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--tone)}
 
 nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--safe);z-index:2}
-nav div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);height:var(--nav)}
+nav div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav)}
 .logo{display:none!important}.only-wide{display:none}kbd{display:none}
 nav a{display:grid;place-content:center;justify-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:500}
 nav a[aria-current]{color:var(--link);font-weight:600}
