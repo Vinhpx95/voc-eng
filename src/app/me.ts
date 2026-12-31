@@ -1,4 +1,5 @@
 import { base } from '../site';
+import { askLogout } from './ask';
 import { html, icons, meButton, who, type Me } from './html';
 import { choice, choose, type Choice } from './theme';
 import { head, tool, type Bill } from './pay';
@@ -60,7 +61,7 @@ async function login() {
   busy = ''; changed();
 }
 async function logout() {
-  if (busy) return;
+  if (busy || !(await askLogout('.sheet-me [data-do=logout]'))) return;
   busy = 'Đang lưu rồi đăng xuất…'; again(); let ok = false;
   try { cloud ??= await import('./cloud'); ok = await cloud.signOut(); } catch { /* báo ở dưới */ }
   if (!ok) wrong = 'Chưa lưu được tiến độ lên mạng nên chưa đăng xuất. Bạn thử lại khi có mạng nhé.';

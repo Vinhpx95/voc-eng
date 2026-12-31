@@ -164,7 +164,7 @@ nav a[aria-current]{color:var(--link);font-weight:600}
 .head .name{display:flex;align-items:center;gap:4px}.reset{flex:none;margin:-12px 0;border-radius:50%;color:var(--mute)}
 .ask{width:min(400px,100% - 40px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 12px 40px light-dark(#2d374838,#000b)}
 .ask::backdrop{background:#0b1514a6}.ask .in{display:grid;gap:12px;padding:24px 20px 20px;text-align:center}.ask h2{font-size:22px;line-height:1.3}.ask p{text-wrap:balance}
-.ask .mark{justify-self:center;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--bad-bg);color:var(--bad-ink)}
+.ask .mark{justify-self:center;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--bad-bg);color:var(--bad-ink)}.ask .mark.calm{background:var(--soft);color:var(--link)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 /* Ô tra từ. Điện thoại: tấm nằm dưới đáy. Từ 900px: thẻ cạnh từ, chỗ đặt do src/app/dict.ts tính. */
 .dict{position:fixed;inset:auto 0 0;width:100%;max-width:640px;max-height:72dvh;margin:0 auto;padding:0;border:0;overflow:hidden;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;box-shadow:0 0 0 1px var(--line),0 -8px 36px light-dark(#2d374833,#000a)}
