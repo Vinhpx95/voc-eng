@@ -25,7 +25,6 @@ let view: View = 'hom-nay';
 let session: Session | null = null;
 let undo: (() => void) | null = null;
 let note = '';
-let sure = '';           // nút xóa vừa bấm lần đầu
 let want: LessonMeta | undefined; // bài đang chờ đăng nhập, hoặc chưa tới lượt
 let signing = false;
 let tab = '';           // cấp hoặc chuyên đề đang xem ở trang Bài học
@@ -158,9 +157,33 @@ function progressPage() {
   <dl class="nums">${num('m3', 'Nhớ chắc', t.firm)}${num('m2', 'Đã qua', t.passed)}${num('m1', 'Đang học', t.learning)}${num('', 'Chưa học', t.fresh)}</dl>
   <h2>7 ngày qua</h2><ol class="week">${week.map((w) => html`<li><span>${w.n || ''}</span><i style="height:${(w.n / top) * 72}px"></i><small>${names[w.d.getDay()]}</small></li>`)}</ol></div>
   <div class="stack">${account()}
-  <div class="split wrap"><button class="btn quiet" data-a="reset">${sure === 'reset' ? 'Bấm lần nữa để xóa hết' : 'Xóa tiến độ'}</button>${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button>`}</div>
+  <div class="split wrap"><button class="btn quiet reset" data-a="reset" aria-haspopup="dialog">${icons.reset}Xóa tiến độ</button>${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button>`}</div>
   ${preview && html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>`}</div></section>`;
 }
+
+/** Hộp hỏi lại trước khi xóa tiến độ. Nằm ngoài #app để trang vẽ lại không làm mất hộp. */
+const ask = document.createElement('dialog');
+ask.className = 'ask';
+ask.setAttribute('aria-labelledby', 'hoi-ten'); ask.setAttribute('aria-describedby', 'hoi-ro');
+document.body.append(ask);
+function askReset() {
+  const t = P.totals(state, lessons), done = lessons.filter((l) => state.done[l.id]).length, said = t.passed + t.firm;
+  const lost = [done && `${done} bài đã xong`, said && `${said} câu đã qua`, 'lịch ôn'].filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' và ');
+  const why = `${lost[0].toUpperCase()}${lost.slice(1)} sẽ mất, không lấy lại được. Bạn học lại từ bài 1${cloud.user() ? ', trên mọi máy dùng tài khoản này' : ''}.`;
+  if (!ask.showModal) { if (confirm(`Xóa tiến độ học? ${why}`)) wipe(); return; } // iPhone dừng ở iOS 15.3 trở xuống
+  ask.innerHTML = String(html`<div class="in"><span class="mark">${icons.reset}</span><h2 id="hoi-ten">Xóa tiến độ học?</h2><p id="hoi-ro">${why}</p>
+  <div class="pair"><button type="button" class="btn quiet" data-q="no" autofocus>Giữ lại</button><button type="button" class="btn no" data-q="yes">Xóa</button></div></div>`);
+  ask.showModal();
+}
+function wipe() { reset(); say('Đã xóa tiến độ, về lại bài 1.'); draw(); scrollTo(0, 0); cloud.syncIfChanged(); }
+ask.addEventListener('click', (e) => {
+  const q = (e.target as Element).closest<HTMLElement>('[data-q]')?.dataset.q;
+  if (!q && e.target !== ask) return; // chạm ra ngoài hộp cũng là thôi
+  ask.close();
+  if (q === 'yes') wipe();
+});
+// Trang có thể đã vẽ lại trong lúc hỏi, nên tự đưa tiêu điểm về nút.
+ask.addEventListener('close', () => app.querySelector<HTMLElement>('[data-a=reset]')?.focus({ preventScroll: true }));
 
 const google = () => html`<button class="google" data-a="login" ${new Safe(signing ? 'disabled' : '')}>${icons.google}<span>${signing ? 'Đang đăng nhập…' : 'Tiếp tục với Google'}</span></button>`;
 const OPEN_OUTSIDE = 'Google không cho đăng nhập trong ứng dụng này. Hãy mở trang bằng Chrome hoặc Safari.';
@@ -294,7 +317,7 @@ function draw() {
 let ticket = 0;
 async function route() {
   const h = location.hash.slice(1), turn = ++ticket;
-  stopAll(); note = ''; sure = ''; undo = null; viReset(); heard = false; levelUp = 0; opens = false; unfold = false; dropMine();
+  stopAll(); ask.close?.(); note = ''; undo = null; viReset(); heard = false; levelUp = 0; opens = false; unfold = false; dropMine();
   if (h === 'on' || h.startsWith('hoc-')) {
     try {
       const meta = h === 'on' ? undefined : lessonById(h.slice(4));
@@ -433,7 +456,7 @@ const act: Record<string, (v: string) => void> = {
     if (up) { tab ||= String(up - 1); say(`Đã mở cấp ${up}: ${levels[up - 1].name}.`); }
     draw();
   },
-  reset() { if (sure === 'reset') { reset(); sure = ''; say('Đã xóa tiến độ.'); cloud.syncIfChanged(); } else sure = 'reset'; draw(); },
+  reset: askReset,
   async login() {
     if (signing) return;
     signing = true; note = ''; draw();
@@ -486,9 +509,7 @@ const act: Record<string, (v: string) => void> = {
 app.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-a]');
   if (!b) return;
-  const a = b.dataset.a!;
-  if (a !== sure) sure = '';
-  act[a]?.(b.dataset.v ?? '');
+  act[b.dataset.a!]?.(b.dataset.v ?? '');
 });
 // Bàn phím trên máy tính: cách để lật, 1 chưa nhớ, 2 nhớ, R nghe lại.
 addEventListener('keydown', (e) => {

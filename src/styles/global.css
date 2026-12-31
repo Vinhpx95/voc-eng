@@ -162,6 +162,12 @@ nav a[aria-current]{color:var(--link);font-weight:600}
 .tools .rec{background:var(--rec);color:#fff}.tools .rec svg{color:#fff}
 .tip{background:var(--hint-bg);border-radius:16px;padding:14px 16px;display:grid;gap:6px;font-size:16px}s{color:var(--bad-ink)}
 .word strong{font-weight:600}
+/* Hộp hỏi lại trước khi xóa tiến độ */
+.reset{gap:8px}.reset svg{width:22px;height:22px}
+.ask{width:min(400px,100% - 40px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 12px 40px light-dark(#2d374838,#000b)}
+.ask::backdrop{background:#0b1514a6}.ask .in{display:grid;gap:12px;padding:24px 20px 20px;text-align:center}.ask h2{font-size:22px;line-height:1.3}.ask p{text-wrap:balance}
+.ask .mark{justify-self:center;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--bad-bg);color:var(--bad-ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 /* Ô tra từ. Điện thoại: tấm nằm dưới đáy. Từ 900px: thẻ cạnh từ, chỗ đặt do src/app/dict.ts tính. */
 .dict{position:fixed;inset:auto 0 0;width:100%;max-width:640px;max-height:72dvh;margin:0 auto;padding:0;border:0;overflow:hidden;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;box-shadow:0 0 0 1px var(--line),0 -8px 36px light-dark(#2d374833,#000a)}
 .dict:popover-open{display:flex;flex-direction:column}.dict:focus{outline:none}
@@ -215,7 +221,7 @@ nav.tabs{position:sticky;inset:0 0 auto;background:var(--bg);border:0;border-bot
 @media(prefers-reduced-motion:no-preference){.ico{transition:transform .2s}.js .part:not([hidden]){animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
 @media(max-height:620px){.face{min-height:200px}.face strong{font-size:22px}.tools button{min-height:54px}.btn.big{min-height:54px}}
 @media(prefers-reduced-motion:no-preference){.bar i,.segs i,.week i{transition:width .3s,height .3s}.btn{transition:background .15s,box-shadow .15s}
-.dict:popover-open:not(.swap){animation:sheet .22s ease-out}@keyframes sheet{from{opacity:.4;transform:translateY(48px)}}.now>.ear::before,.ear.now::before{animation:beat 1s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.150)}}
+.ask[open]{animation:ask .18s ease-out}@keyframes ask{from{opacity:0;transform:scale(.960)}}.dict:popover-open:not(.swap){animation:sheet .22s ease-out}@keyframes sheet{from{opacity:.4;transform:translateY(48px)}}.now>.ear::before,.ear.now::before{animation:beat 1s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.150)}}
 .hear.now{animation:beat 1s ease-in-out infinite}.hello{animation:pop .45s ease-out}@keyframes pop{from{transform:scale(.7);opacity:0}}
 .wave{transform-origin:250px 212px;animation:wave 1.500s ease-in-out .5s 3}@keyframes wave{20%,60%{transform:rotate(9deg)}40%,80%{transform:rotate(-9deg)}}
 .pal::after{animation:tail .15s ease-out .3s backwards}@keyframes tail{from{opacity:0}}.still :is(.hello,.wave,.dots i),.still .pal::after{animation:none!important}.dots i{animation:dot 1.600s ease-in-out 3}.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}@keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}}

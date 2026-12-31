@@ -11,6 +11,8 @@ const icon = (d: string) => new Safe(`<svg viewBox="0 0 24 24" width="24" height
 export const icons = {
   close: icon('<path d="M6 6l12 12M18 6L6 18"/>'),
   undo: icon('<path d="M8.500 4.500L4 9l4.500 4.500"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/>'),
+  // Làm lại từ đầu: mũi tên vòng tròn, khác mũi tên quay lại một câu ở trên.
+  reset: icon('<path d="M4 4.500V9h4.500"/><path d="M4.600 9A8 8 0 1 1 4.400 14.500"/>'),
   sound: icon('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),
   slow: icon('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9 2.500h6"/>'),
   mic: icon('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),
