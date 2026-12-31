@@ -101,7 +101,7 @@ nav a[aria-current]{color:var(--link);font-weight:600}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
 .chips button{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 16px;border-radius:99px;background:var(--soft);font-weight:500}
 .chips svg{width:17px;height:17px}
-.chips [aria-pressed=true],.seg [aria-pressed=true]{background:var(--primary);color:var(--onprimary)}
+.chips [aria-pressed=true]{background:var(--primary);color:var(--onprimary)}
 .lessons{display:grid;gap:10px}
 .lesson{background:var(--card);box-shadow:var(--shadow);border-radius:20px;overflow:hidden}
 .line{display:grid;grid-template-columns:minmax(0,1fr) 64px}
@@ -128,7 +128,6 @@ nav a[aria-current]{color:var(--link);font-weight:600}
 .nums dt i{display:block;width:12px;height:12px;border-radius:4px;background:var(--line);margin-bottom:4px}.nums dd{font-size:26px}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:124px}.week li{display:grid;justify-items:center;gap:4px}
 .week i{width:100%;max-width:36px;min-height:4px;border-radius:6px;background:var(--tone)}.week span{font-size:14px;font-weight:600;min-height:21px}.week small{color:var(--mute)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:16px;padding:4px}.seg button{min-height:48px;border-radius:12px;font-weight:600}
 
 /* Màn học: đầu trang và nút bấm cố định, chỉ phần giữa cuộn. Nút chính luôn trong tầm ngón cái. */
 .playing{overflow:hidden}.playing #app{padding:0}

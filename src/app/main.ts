@@ -149,7 +149,7 @@ function notYetPage() {
     : left > 1 ? `“${l.name}” là bài ${noOf(l)}. Còn ${left} bài nữa là tới.` : `“${l.name}” là bài ${noOf(l)}, ngay sau bài bạn đang học.`;
   return html`<section class="hero login">${resting}<div class="lead">${brand}<h1>Chưa tới bài này</h1><p>${why}</p>
   ${!state.track && !l.pack ? html`<a class="btn me big" href="#hom-nay">Bắt đầu từ bài 1</a>` : turn && html`<a class="btn me big" href="#hoc-${turn.id}">Học bài ${noOf(turn)}: ${turn.name}</a>`}
-  <a href="${other ? '#tien-do' : '#bai-hoc'}">${other ? 'Đổi lộ trình' : 'Xem lộ trình'}</a></div></section>`;
+  <a href="#bai-hoc">Xem lộ trình</a></div></section>`;
 }
 
 function progressPage() {
@@ -157,13 +157,11 @@ function progressPage() {
   const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(d0); d.setDate(d.getDate() - 6 + i); const x = state.days[P.dayKey(d)]; return { d, n: x ? x.n + x.r : 0 }; });
   const top = Math.max(P.GOAL, ...week.map((w) => w.n)), names = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   const num = (k: string, name: string, n: number) => html`<div><dt><i class="${k}"></i>${name}</dt><dd>${n}</dd></div>`;
-  const tr = (v: Track, name: string) => html`<button data-a="track" data-v="${v}" aria-pressed="${String(state.track === v)}">${name}</button>`;
   return html`<section class="pad stack stats">${head('Tiến độ')}${noteBox()}
   <div class="stack panel"><div class="mix" aria-hidden="true"><i class="m3" style="width:${pc(t.firm)}%"></i><i class="m2" style="width:${pc(t.passed)}%"></i><i class="m1" style="width:${pc(t.learning)}%"></i></div>
   <dl class="nums">${num('m3', 'Nhớ chắc', t.firm)}${num('m2', 'Đã qua', t.passed)}${num('m1', 'Đang học', t.learning)}${num('', 'Chưa học', t.fresh)}</dl>
   <h2>7 ngày qua</h2><ol class="week">${week.map((w) => html`<li><span>${w.n || ''}</span><i style="height:${(w.n / top) * 72}px"></i><small>${names[w.d.getDay()]}</small></li>`)}</ol></div>
-  <div class="stack"><h2>Bạn đang học để dùng ở</h2><div class="seg">${tr('lam', 'Chỗ làm')}${tr('hoc', 'Trường')}${tr('ca', 'Cả hai')}</div>
-  ${account()}
+  <div class="stack">${account()}
   <div class="split wrap"><button class="btn quiet" data-a="reset">${sure === 'reset' ? 'Bấm lần nữa để xóa hết' : 'Xóa tiến độ'}</button>${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button>`}</div>
   ${preview && html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>`}</div></section>`;
 }
@@ -422,9 +420,8 @@ function ahead(s: Session): Say[] {
 }
 const act: Record<string, (v: string) => void> = {
   track(v) {
-    const first = !state.track;
-    state.track = v as Track; state.trackAt = +now(); tab = ''; P.unlock(state, lessons, levels.length); save();
-    const n = first && P.nextLesson(state, lessons);
+    state.track = v as Track; state.trackAt = +now(); tab = ''; save();
+    const n = P.nextLesson(state, lessons);
     if (n) location.hash = `#hoc-${n.id}`; else draw();
   },
   async hello(v) {
