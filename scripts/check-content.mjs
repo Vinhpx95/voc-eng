@@ -201,6 +201,14 @@ export function checkVoices(v, lessons) {
   return [...errors, ...Object.keys(v.cast).filter((id) => !ids.has(id)).map((id) => `không có bài ${id}`)].map((m) => `voices.json, ${m}`);
 }
 
+/** Bảng say trong voices.json: {đoạn chữ: [từ giọng máy đọc sai, phiên âm, hệ số đọc chậm]}. Sửa câu trong bài mà quên bảng này thì máy lại đọc sai, nên đoạn nào không còn trong bài thì báo. text: chữ của mọi bài và mục từ. */
+export const checkSay = (say, text) => Object.entries(say).flatMap(([part, [word, ipa, ease = 1]]) => [
+  !part.includes(word) && `không có chữ "${word}"`,
+  !text.includes(part) && 'không còn trong bài nào',
+  (!ipa || /[a-z]{2}\d|[<>"&]/.test(ipa)) && 'phiên âm phải viết bằng IPA',
+  !(ease >= .8 && ease <= 1) && 'hệ số đọc chậm phải từ 0.8 đến 1',
+].filter(Boolean).map((m) => `voices.json, say, "${part}": ${m}`));
+
 const read = (dir) => (existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith('.json')).map((file) => {
   try { return { file, data: JSON.parse(readFileSync(new URL(file, dir), 'utf8')) }; }
   catch (e) { console.error(`${file}: JSON hỏng (${e.message})`); process.exit(1); }
@@ -209,7 +217,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const lessons = read(new URL('content/lessons/', root));
   const words = read(new URL('content/words/', root)), dict = checkWords(words, lessons);
   const voices = JSON.parse(readFileSync(new URL('content/voices.json', root), 'utf8'));
-  const errors = [...check(lessons), ...dict.errors, ...checkVoices(voices, lessons)];
+  const text = [...lessons, ...words].map((f) => plain(JSON.stringify(f.data))).join('\n');
+  const errors = [...check(lessons), ...dict.errors, ...checkVoices(voices, lessons), ...checkSay(voices.say, text)];
   if (errors.length) { console.error(errors.join('\n')); console.error(`\n${errors.length} lỗi, chưa ghi gì.`); process.exit(1); }
   const sound = new URL('public/audio/', root), clips = new Set(existsSync(sound) ? readdirSync(sound) : []);
   const lack = (says) => says.filter((x) => !clips.has(`${clipName(x)}.mp3`)).length;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { checkVoices } from '../scripts/check-content.mjs';
+import { checkSay, checkVoices } from '../scripts/check-content.mjs';
 import { lessons, loadLesson } from '../src/lib/catalog';
 import { cast, clipName, lessonSays, wordSays } from '../src/lib/clip';
 
@@ -37,6 +37,13 @@ describe('phân vai', () => {
   it.each([['thiếu bài', undefined], ['thiếu một đoạn', 'e r'], ['sai số câu', 'e rsa a'], ['chữ lạ', 'e x a'], ['trùng giọng người học', 'e re a']])('bắt lỗi: %s', (_n, roles) => expect(check(roles)).toHaveLength(1));
   it('bắt lỗi: ghi thừa bài', () => expect(checkVoices(voices, [{ data: { ...lesson(), id: 'chao-hoi', talk: [], talk2: [] } }]).length).toBe(Object.keys(voices.cast).length - 1));
 });
+it.each([
+  ['đúng', { 'We read it.': ['read', 'ɹɛd'], pho: ['pho', 'fʌ', 0.9] }, 0],
+  ['câu đã sửa, bảng còn chữ cũ', { 'We read this.': ['read', 'ɹɛd'] }, 1],
+  ['từ không nằm trong đoạn', { pho: ['phở', 'fʌ'] }, 1],
+  ['thiếu phiên âm', { pho: ['pho', ''] }, 1],
+  ['chậm quá mức', { pho: ['pho', 'fʌ', 0.5] }, 1],
+])('bảng phiên âm: %s', (_n, say, n) => expect(checkSay(say, 'We read it. I like pho.')).toHaveLength(n as number));
 it('mọi bài đều có giọng cho từng câu', async () => {
   for (const l of await Promise.all(lessons.map((m) => loadLesson(m.id)))) for (const x of lessonSays(l)) expect(voices.voices, `${l.id}: ${x.en}`).toHaveProperty(x.by!);
 });

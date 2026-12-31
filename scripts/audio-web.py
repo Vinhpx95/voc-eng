@@ -5,14 +5,15 @@
   npm run web:audio -- chao-hoi        # thu vài bài
   npm run web:audio                    # thu mọi bài
 
-Kế hoạch: mỗi tháng một cấp, A rồi B rồi C. Bài nào chưa thu đủ thì web đọc bằng giọng của máy.
+Bài nào chưa thu đủ thì web đọc bằng giọng của máy. Nghe thấy từ nào đọc sai (read, résumé, Hue...) thì ghi phiên âm
+đúng vào bảng say ở content/voices.json rồi chạy lại: câu đó tự được thu lại.
 
 Tên file tính từ giọng và chữ của câu, giống hệt clipName() trong src/lib/clip.ts. Sửa chữ thì câu đó đổi tên file,
 chạy lại chỉ thu câu mới và xóa file không còn câu nào dùng."""
 import json, sys, tempfile, wave
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
-from voice import CAST, HZ, VOICE, azure, body, cache, ease, key, load, mp3, plain, rate, roles, root
+from voice import CAST, HZ, VOICE, azure, body, cache, ease, fixes, key, load, mp3, plain, rate, roles, root
 
 out = root / 'public/audio'; KBPS = 48; CORES = 8
 
@@ -53,7 +54,8 @@ def main():
     known = {name(*c): c for c in set().union(*every.values())}; assert len(known) == len(set().union(*every.values())), 'Hai câu trùng tên file'
     need = set().union(*(every[i] for i in pick)); names = {n: c for n, c in known.items() if c in need}
     job = lambda c, e=1: (VOICE[c[0]], rate(c[0], c[1], e), c[2])
-    todo = {c for n, c in names.items() if not (out / f'{n}.mp3').exists()}
+    said = lambda c: fixes(VOICE[c[0]], c[2]) and not key(*job((c[0], False, c[2]))).exists()   # vừa thêm hay sửa phiên âm
+    todo = {c for n, c in names.items() if not (out / f'{n}.mp3').exists() or said(c)}; again = sum((out / f'{name(*c)}.mp3').exists() for c in todo)
     paid = lambda jobs: sum(len(body(*j)) for j in jobs if not key(*j).exists())
     print(f"{len(pick)} bài, {len(need)} đoạn ({sum(len(c[2]) for c in need)} ký tự), còn phải làm {len(todo)}, Azure tính {paid({job(c) for c in todo})} ký tự")
     if count or not todo: return
@@ -74,6 +76,7 @@ def main():
                 if b[:3] == b'ID3': b = b[10 + sum(x << s for x, s in zip(b[6:10], (21, 14, 7, 0))):]
                 (out / f'{w.stem}.mp3').write_bytes(b)
     if slower: print('Đã thu chậm lại vì giọng đọc quá nhanh:', *(f'  {w} ×{e}  {t}' for (w, t), e in sorted(slower.items())), sep='\n')
+    if again: print(f'Đã thay {again} bản thu vì sửa phiên âm. Bản cũ nào đã lên web thì đổi CACHE trong public/sw.js để máy người dùng tải bản mới.')
     old = [f for f in out.glob('*.mp3') if f.stem not in known]
     for f in old: f.unlink()
     size = sum((out / f'{n}.mp3').stat().st_size for n in names)

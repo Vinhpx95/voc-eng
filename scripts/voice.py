@@ -23,6 +23,13 @@ def roles(l):
     n = [sum('en' in x for x in l[t]) for t in ('talk', 'talk2')]
     return me, *(v * k if len(v) == 1 else v for v, k in zip(o, n))
 
+# ---------- Từ giọng máy đọc sai ----------
+SAY = dict(CAST.get('say', {}))   # {đoạn chữ trong câu: [từ đọc sai, phiên âm đúng, hệ số đọc chậm nếu cần]}, xem content/voices.json
+def fixes(voice, text):
+    """Những từ phải gửi kèm phiên âm: (vị trí, từ, phiên âm). Chỉ cho giọng tiếng Anh."""
+    if voice[:2] != 'en': return []
+    return sorted((m.start() + part.index(w), w, ipa) for part, (w, ipa, *_) in SAY.items() for m in re.finditer(rf'(?<!\w){re.escape(part)}(?!\w)', text))
+
 # ---------- Câu bị đọc quá nhanh ----------
 def syllables(text):
     """Đếm gần đúng số âm tiết tiếng Anh, chỉ để so tốc độ."""
@@ -36,13 +43,16 @@ def syllables(text):
 def ease(text, secs):
     """Giọng máy hay đọc líu các câu ngắn như "What did you do about it?". So với độ dài thường gặp của một câu
     chừng ấy âm tiết, nhanh hơn hẳn thì trả về hệ số để thu lại chậm hơn. Bình thường thì trả về 1."""
+    if own := [x[2] for part, x in SAY.items() if len(x) > 2 and part in text]: return own[0]
     n = syllables(text)
     if n < 4: return 1
     r = secs / (.29 + .19 * n + .5 * len(re.findall(r'[,.?!;:][”"\']?\s', text)))
     return 1 if r >= .78 else round(max(.8, r / .86), 2)
 
 # ---------- Giọng đọc ----------
-key = lambda voice, rate, text: cache / (hashlib.sha1(f'{voice}|{rate}|{text}'.encode()).hexdigest() + '.wav')
+def key(voice, rate, text):
+    """File giữ câu đã thu. Thêm hay sửa phiên âm trong bảng say thì câu có file mới, tức là phải thu lại."""
+    return cache / (hashlib.sha1('|'.join([voice, str(rate), text, *(f'{w}={ipa}' for _, w, ipa in fixes(voice, text))]).encode()).hexdigest() + '.wav')
 def setting(name):
     """Biến môi trường; nếu vừa đặt mà chương trình đang mở chưa thấy thì đọc thẳng từ tài khoản Windows."""
     if v := os.environ.get(name): return v.strip()
@@ -51,8 +61,12 @@ def setting(name):
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as k: return winreg.QueryValueEx(k, name)[0].strip()
     except OSError: return ''
 def body(voice, rate, text):
-    """Phần Azure tính tiền: câu đọc cộng thẻ tốc độ. Tốc độ 0 thì bỏ thẻ."""
-    return f'<prosody rate="{rate:+d}%">{escape(text)}</prosody>' if rate else escape(text)
+    """Phần Azure tính tiền: câu đọc cộng thẻ phiên âm và thẻ tốc độ. Tốc độ 0 thì bỏ thẻ."""
+    s, at = '', 0
+    for i, w, ipa in fixes(voice, text):
+        if i >= at: s += escape(text[at:i]) + f'<phoneme alphabet="ipa" ph="{ipa}">{escape(w)}</phoneme>'; at = i + len(w)
+    s += escape(text[at:])
+    return f'<prosody rate="{rate:+d}%">{s}</prosody>' if rate else s
 def azure(jobs):
     k, region = setting('AZURE_SPEECH_KEY'), setting('AZURE_SPEECH_REGION')
     if not k or not region: sys.exit('Thiếu AZURE_SPEECH_KEY hoặc AZURE_SPEECH_REGION.')
