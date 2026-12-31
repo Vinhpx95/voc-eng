@@ -16,6 +16,7 @@ export const icons = {
   mic: icon('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),
   stop: icon('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'),
   check: icon('<path d="M5 12.500l4.500 4.500L19 7.500"/>'),
+  down: icon('<path d="M6 9.500l6 6 6-6"/>'),
   lock: icon('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
   today: icon('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'),
   list: icon('<path d="M4 5h12a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H9l-5 4z"/>'),

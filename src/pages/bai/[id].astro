@@ -27,7 +27,7 @@ const talkHtml = (talk: Line[], n: number) => talk.map((t, i) => {
     <header class="top"><div class="wide">
       <div class="row"><a class="brand" href={base}>{site.name}</a><a class="pill" href={`${base}bai/#${l.pack ?? `cap-${l.level}`}`}>Tình huống khác</a></div>
       <div class="intro"><div><p class="over">{l.place}</p><h1>{l.name} bằng tiếng Anh</h1></div><span class={`ico ${t.tint}`} set:html={t.svg} /></div>
-      <a class="btn me big" href={`${base}#hoc-${l.id}`}>Luyện nói bài này</a>
+      <a class="btn me big" href={`${base}#hoc-${l.id}`}>Vào luyện nói</a>
     </div></header>
     <div class="wide">
     <section class="stack"><h2>Các câu nên biết</h2><ol class="lines">{l.phrases.map((p, i) => (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAY, daysUntil, due, emptyState, grade, isTrial, levelProgress, mergeStates, nextLesson, nextUp, passed, readState, reviewSoon, same, streak, totals, unlock, unmark } from '../src/lib/progress';
+import { ahead, DAY, daysUntil, due, emptyState, grade, isTrial, jump, levelProgress, mergeStates, nextLesson, nextUp, passed, reached, readState, reviewSoon, same, streak, totals, unlock, unmark } from '../src/lib/progress';
 import { Session } from '../src/lib/session';
 import type { Lesson, LessonMeta, Phrase } from '../src/lib/types';
 
@@ -95,9 +95,61 @@ describe('nút chính', () => {
     const st = emptyState(); learn(st, all.flatMap((l) => l.phrases));
     expect(nextUp(st, all, at(60))).toMatchObject({ kind: 'review', count: 15 });
   });
-  it('xong một bài chuyên đề thì gợi ý bài cùng chuyên đề', () => {
-    const st = emptyState();
-    expect(nextLesson(st, all, all[4])?.id).toBe('q');
+});
+
+describe('lộ trình: học xong bài này mới mở bài sau', () => {
+  const list: LessonMeta[] = [...all, { id: 'e', level: 2, group: 'chung', name: 'e', place: '', voice: '', phrases: ids('e', 5) }];
+  const start = () => ({ ...emptyState(), track: 'lam' as const });
+  const opened = (st: ReturnType<typeof emptyState>) => list.filter((l) => reached(st, list, l)).map((l) => l.id).join('');
+  const by = (id: string) => list.find((l) => l.id === id)!;
+  const finish = (st: ReturnType<typeof emptyState>, id: string, d = T0) => { learn(st, by(id).phrases, d); st.done[id] = +d; };
+
+  it('lúc đầu chỉ mở bài đầu của cấp 1 và của chuyên đề', () => { expect(opened(start())).toBe('ap'); });
+  it('nhớ đủ câu chưa đủ, phải đi hết bài thì bài sau mới mở', () => {
+    const st = start(); learn(st, ids('a', 5)); expect(opened(st)).toBe('ap');
+    st.done.a = +T0; expect(opened(st)).toBe('abp');
+    st.done.p = +T0; expect(opened(st)).toBe('abpq');
+  });
+  it('quên câu cũ thì ôn lại chứ không khóa bài đã mở', () => {
+    const st = start(); finish(st, 'a'); grade(st, 'a0', false, at(9), { first: true, review: true });
+    expect(opened(st)).toBe('abp');
+  });
+  it('bài đã học dở từ trước vẫn vào được, các bài khác thì không', () => {
+    const st = start(); learn(st, ['q0']); expect(opened(st)).toBe('apq');
+  });
+  it('cấp mở ra, kể cả tự mở vì đã có nền, thì cũng chỉ mở bài đầu của cấp đó', () => {
+    const st = start(); expect(reached(st, list, by('d'))).toBe(false);
+    jump(st, 2, T0); expect(opened(st)).toBe('adp');
+    finish(st, 'd'); expect(opened(st)).toBe('adpe');
+  });
+  it('đổi phần đang học thì lộ trình đổi theo, bài đã xong vẫn mở', () => {
+    const st = { ...start(), track: 'hoc' as const }; finish(st, 'a'); expect(opened(st)).toBe('acp');
+    expect(opened({ ...st, track: 'lam' })).toBe('abp');
+  });
+  it('đếm đúng số bài còn lại trước khi tới lượt', () => {
+    const st = { ...start(), track: 'ca' as const };
+    expect(ahead(st, list, by('c'))).toBe(2); finish(st, 'b'); expect(ahead(st, list, by('c'))).toBe(1); expect(ahead(st, list, by('a'))).toBe(0);
+  });
+  it('bài gợi ý nối từ chỗ vừa học', () => {
+    const st = start(), next = () => nextLesson(st, list)?.id;
+    expect(next()).toBe('a');
+    learn(st, ['p0'], at(0, 1)); expect(next()).toBe('p');       // bài chuyên đề đang dở
+    grade(st, 'p0', true, at(3), { first: true, review: true }); // bỏ dở lâu, câu đã sang phần ôn
+    expect(next()).toBe('a');
+    finish(st, 'p', at(4)); expect(next()).toBe('q');
+    finish(st, 'a', at(5)); expect(next()).toBe('b');
+    jump(st, 2, at(6)); expect(next()).toBe('d');                // tự mở cấp 2 thì học từ cấp 2
+    finish(st, 'd', at(7)); finish(st, 'e', at(8)); expect(next()).toBe('b'); // hết cấp 2 thì quay lại bài còn sót
+  });
+  it('đi hết mà còn câu quên thì gợi ý học lại đúng bài đó', () => {
+    const st = start(); for (const i of ['a', 'b']) finish(st, i);
+    expect(nextLesson(st, list)).toBeUndefined();
+    grade(st, 'b1', false, at(2), { first: true, review: true }); expect(nextLesson(st, list)?.id).toBe('b');
+  });
+  it('cấp tự mở còn nguyên khi gộp hai máy, và mất khi xóa tiến độ', () => {
+    const a = start(); jump(a, 2, T0);
+    expect(nextLesson(mergeStates(a, start()), list)?.id).toBe('d');
+    const m = mergeStates(a, { ...emptyState(), wiped: +at(1) }); expect(m.open).toBe(1); expect(nextLesson(m, list)?.id).toBe('a');
   });
 });
 

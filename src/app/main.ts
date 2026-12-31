@@ -11,24 +11,28 @@ import * as dict from './dict';
 import { html, icons, Safe } from './html';
 import { allVi, chips, line, sentence, type Dict } from './line';
 import khen from '../../linh-vat/svg/khen.svg?raw';
+import tra from '../../linh-vat/svg/tra.svg?raw';
 import { scene } from './scene';
 import { now, onOtherTab, replace, reset, save, skipDay, state } from './store';
 
-const mascot = new Safe(khen.replace('<svg ', '<svg class="mascot" aria-hidden="true" '));
+const pose = (svg: string) => new Safe(svg.replace('<svg ', '<svg class="mascot" aria-hidden="true" '));
+const mascot = pose(khen), resting = pose(tra);
 const app = document.getElementById('app')!;
 const live = document.getElementById('live')!;
-type View = 'hom-nay' | 'bai-hoc' | 'tien-do' | 'hoc' | 'dang-nhap';
+type View = 'hom-nay' | 'bai-hoc' | 'tien-do' | 'hoc' | 'dang-nhap' | 'chua-toi';
 
 let view: View = 'hom-nay';
 let session: Session | null = null;
 let undo: (() => void) | null = null;
 let note = '';
 let sure = '';           // nút xóa vừa bấm lần đầu
-let want: LessonMeta | undefined; // bài đang chờ đăng nhập
+let want: LessonMeta | undefined; // bài đang chờ đăng nhập, hoặc chưa tới lượt
 let signing = false;
 let tab = '';           // cấp hoặc chuyên đề đang xem ở trang Bài học
-let opened = '';        // bài đang mở danh sách câu
+let opened = '';        // bài đang mở danh sách câu, hoặc đang hỏi vì sao khóa
+let unfold = false;     // hiện cả những bài đã xong từ trước
 let levelUp = 0;
+let opens = false;      // vừa đi hết bài này lần đầu, nên bài sau mở ra
 let playing = -1;       // dòng đang được đọc
 let running = false;    // đang phát cả hội thoại
 let heard = false;      // đã nghe hội thoại
@@ -48,6 +52,9 @@ const NO_VOICE = 'Máy này chưa phát được giọng đọc. Hãy mở trang
 
 /** Bài cần đăng nhập mới học được. */
 const gated = (l: LessonMeta) => cloud.enabled && !cloud.user() && !P.isTrial(l, lessons, state.track);
+/** Số thứ tự của bài trên lộ trình, và tên chặng để người học biết mình đang ở đâu. */
+const noOf = (l: LessonMeta) => P.pathOf(l, lessons, state.track).indexOf(l) + 1;
+const wayOf = (l: LessonMeta) => (l.pack ? packs.find((p) => p.id === l.pack)!.name : `Cấp ${l.level}`);
 
 /* ---------- Ba trang chính ---------- */
 function welcome() {
@@ -58,25 +65,33 @@ function welcome() {
 function today() {
   if (!state.track) return welcome();
   const up = P.nextUp(state, lessons, now()), day = state.days[P.dayKey(now())] ?? { n: 0, r: 0 }, run = P.streak(state, now());
-  const lv = levels[state.open - 1], lp = P.levelProgress(state, lessons, state.open);
+  // Thanh tiến độ theo cấp đang học, không phải cấp cao nhất đã mở.
+  const lv = levels[(P.nextLesson(state, lessons)?.level ?? state.open) - 1], lp = P.levelProgress(state, lessons, lv.n);
   const [h, sub, cta, href] =
     up.kind === 'review' ? [`Ôn ${up.count} câu trước nhé`, `Khoảng ${up.minutes} phút, xong thì học tiếp bài mới.`, 'Ôn ngay', '#on']
     : up.kind === 'lesson' ? [up.lesson.name, `${up.lesson.place}. Khoảng ${up.minutes} phút.`, up.fresh ? 'Bắt đầu' : 'Học tiếp', `#hoc-${up.lesson.id}`]
     : ['Hôm nay bạn học xong rồi', 'Chưa có câu nào đến hạn. Muốn luyện thêm thì chọn một bài hoặc chuyên đề.', 'Xem các bài', '#bai-hoc'];
-  return html`<section class="hero"><div class="lead"><p class="brand">${site.name}</p><p class="over">${up.kind === 'review' ? 'Đến hạn ôn' : up.kind === 'lesson' ? (up.fresh ? 'Bài tiếp theo' : 'Bài đang dở') : 'Nghỉ ngơi'}</p><h1>${h}</h1><p>${sub}</p>
+  return html`<section class="hero"><div class="lead"><p class="brand">${site.name}</p><p class="over">${up.kind === 'review' ? 'Đến hạn ôn' : up.kind === 'lesson' ? `${up.fresh ? 'Bài tiếp theo' : 'Bài đang dở'} · ${wayOf(up.lesson)}, bài ${noOf(up.lesson)}` : 'Nghỉ ngơi'}</p><h1>${h}</h1><p>${sub}</p>
   <a class="btn me big" href="${href}">${cta}</a></div>${scene}</section>
   <section class="pad stack home">${noteBox()}
   <div class="stat"><div><strong>${day.n}/${P.GOAL}</strong><span>câu mới hôm nay</span></div><div><strong>${run}</strong><span>ngày liên tiếp</span></div></div>
   <a class="tile" href="#bai-hoc"><span class="split"><strong>Cấp ${lv.n}: ${lv.name}</strong><span>${lp.got}/${lp.total}</span></span>${bar(lp.got, lp.total)}
-  <small>${state.open < levels.length ? (lp.left ? `Qua thêm ${lp.left} câu để mở cấp ${lv.n + 1}` : `Đã đủ để mở cấp ${lv.n + 1}`) : 'Cấp cao nhất hiện có'}</small></a></section>`;
+  <small>${lv.n < state.open ? `Đã mở cấp ${state.open}` : lv.n < levels.length ? `Qua thêm ${lp.left} câu để mở cấp ${lv.n + 1}` : 'Cấp cao nhất hiện có'}</small></a></section>`;
 }
 
-function row(l: LessonMeta, locked = false) {
-  const n = P.countPassed(state, l.phrases), all = l.phrases.length, isOpen = opened === l.id, ok = P.finished(state, l), gate = gated(l), trial = cloud.enabled && !cloud.user() && !gate && !locked, icon = topic(l);
-  return html`<li class="lesson"><div class="line">
-  <${new Safe(locked ? 'div' : 'a')} class="main" ${new Safe(locked ? 'aria-disabled="true"' : `href="#hoc-${l.id}"`)}><span class="ico ${icon.tint}">${new Safe(icon.svg)}</span><span class="what"><strong>${l.name}</strong>${(l.pack || l.group !== 'chung') && html`<small>${l.pack ? l.place : groupName[l.group]}</small>`}${trial && html`<small class="trial">Học thử</small>`}${n > 0 && n < all && bar(n, all)}</span></${new Safe(locked ? 'div' : 'a')}>
-  ${locked || gate ? html`<span class="more">${icons.lock}${gate && !locked && html`<span class="sr">Cần đăng nhập</span>`}</span>` : html`<button class="more" data-a="peek" data-v="${l.id}" aria-expanded="${String(isOpen)}" aria-label="Xem các câu của bài ${l.name}">${ok ? icons.check : html`${n}/${all}`}</button>`}</div>
-  ${isOpen && !locked && !gate && html`<ul class="marks" id="cau-${l.id}">${peek ? peek.map((p) => {
+/** Một bài trên lộ trình. turn: bài đang tới lượt. shut: cả cấp chưa mở. */
+function row(l: LessonMeta, no: number, turn?: LessonMeta, shut = false) {
+  const n = P.countPassed(state, l.phrases), all = l.phrases.length, isOpen = opened === l.id, done = !!state.done[l.id], icon = topic(l);
+  const can = !shut && P.reached(state, lessons, l), next = can && l === turn, gate = gated(l), sub = next || l.pack ? l.place : l.group !== 'chung' && groupName[l.group];
+  const body = html`<span class="ico ${icon.tint}">${new Safe(icon.svg)}</span><span class="what">${next && html`<small class="at">${n ? 'Bài đang dở' : 'Bài tiếp theo'}</small>`}<strong>${no}. ${l.name}</strong>${sub && html`<small>${sub}</small>`}${cloud.enabled && !cloud.user() && !gate && !shut && !done && html`<small class="trial">Học thử</small>`}${n > 0 && n < all && bar(n, all)}</span>`;
+  const lock = html`<span class="more">${icons.lock}<span class="sr">${can ? 'Cần đăng nhập' : 'Chưa mở'}</span></span>`;
+  const left = P.ahead(state, lessons, l);
+  return html`<li class="lesson${next && ' turn'}${!can && ' shut'}"><div class="line${(!can || gate) && ' solo'}">
+  ${can ? html`<a class="main" href="#hoc-${l.id}" ${next && new Safe('aria-current="step"')}>${body}${gate && lock}</a>` : shut ? html`<div class="main">${body}${lock}</div>` : html`<button class="main" data-a="why" data-v="${l.id}" aria-expanded="${String(isOpen)}">${body}${lock}</button>`}
+  ${can && !gate && html`<button class="more" data-a="peek" data-v="${l.id}" aria-expanded="${String(isOpen)}" aria-label="Xem các câu của bài ${l.name}">${done ? icons.check : html`${n}/${all}`}</button>`}</div>
+  ${next && html`<a class="btn me" href="#hoc-${l.id}" tabindex="-1" aria-hidden="true">${gate ? 'Đăng nhập để học tiếp' : n ? 'Học tiếp' : 'Bắt đầu'}</a>`}
+  ${isOpen && !can && turn && html`<p class="why"><span>${left > 1 ? `Còn ${left} bài nữa là tới bài này. Bạn đang ở bài ${noOf(turn)}.` : `Học xong bài ${noOf(turn)} thì bài này mở.`}</span> <a href="#hoc-${turn.id}">Học bài ${noOf(turn)}</a></p>`}
+  ${isOpen && can && !gate && html`<ul class="marks" id="cau-${l.id}">${peek ? peek.map((p) => {
     const ok = P.passed(state, p.id), it = state.items[p.id];
     return html`<li><button class="tick" data-a="mark" data-v="${p.id}" aria-pressed="${String(ok)}" aria-label="${ok ? 'Bỏ dấu đã qua' : 'Đánh dấu đã qua'}: ${plain(p.en)}">${ok ? icons.check : ''}</button>
     <div><span lang="en">${plain(p.en)}</span><small>${p.vi}</small>${it && html`<small class="due">${it.s === 1 ? 'Đang học' : it.s === 3 ? 'Nhớ chắc' : 'Đã qua'}, ôn ${inDays(P.daysUntil(it.c.due, now()))}</small>`}</div></li>`;
@@ -85,16 +100,32 @@ function row(l: LessonMeta, locked = false) {
 let peek: { id: string; en: string; vi: string }[] | null = null;
 
 function lessonsPage() {
-  const cur = tab || String(state.open), n = Number(cur), pack = packs.find((p) => p.id === cur);
+  // Mở trang là thấy ngay chặng đang học.
+  const at = P.nextLesson(state, lessons), cur = tab || at?.pack || String(at?.level ?? state.open), n = Number(cur), pack = packs.find((p) => p.id === cur);
   const chip = (id: string, name: string, locked = false) => html`<button data-a="tab" data-v="${id}" aria-pressed="${String(id === cur)}">${locked && icons.lock}${name}</button>`;
   const list = pack ? lessons.filter((l) => l.pack === pack.id) : P.levelLessons(lessons, n, state.track);
-  const locked = !pack && n > state.open, before = locked ? P.levelProgress(state, lessons, n - 1) : null;
-  const head = pack ? [pack.name, 'Trình độ khoảng B1, mở sẵn cho người cần gấp.'] : [levels[n - 1].name, `Trình độ ${levels[n - 1].cefr}.`];
+  const shut = !pack && n > state.open, before = shut ? P.levelProgress(state, lessons, n - 1) : null, turn = shut ? undefined : P.turnOf(state, list), done = list.filter((l) => state.done[l.id]).length;
+  // Đi xa rồi thì gấp các bài đã xong lại, chỉ chừa bài vừa xong, để bài tiếp theo luôn nằm ngay đầu trang.
+  const past = turn ? list.indexOf(turn) - 1 : 0, old = past > 1 ? past : 0, rows = list.map((l, i) => row(l, i + 1, turn, shut));
+  const need = !pack && n === state.open && n < levels.length ? P.levelProgress(state, lessons, n).left : 0;
+  const way = before ? `Qua thêm ${before.left} câu ở cấp ${n - 1} để mở.` : `${done ? `Đã xong ${done}/${list.length} bài.` : `Có ${list.length} bài.`} ${turn ? 'Học xong một bài thì bài sau mở ra.' : need ? `Ôn thêm ${need} câu để mở cấp ${n + 1}.` : 'Bạn đã đi hết chặng này.'}`;
   return html`<section class="pad stack learn"><h1>Bài học</h1>
   <div class="chips" role="group" aria-label="Cấp và chuyên đề">${levels.map((l) => chip(String(l.n), `Cấp ${l.n}`, l.n > state.open))}${packs.map((p) => chip(p.id, p.name))}</div>
-  <div class="stack"><div><h2>${head[0]}</h2><p class="mute">${head[1]}${before && ` Qua thêm ${before.left} câu ở cấp ${n - 1} để mở.`}</p></div>${noteBox()}
-  ${locked && html`<button class="btn" data-a="jump" data-v="${n}">Tôi đã có nền, mở cấp ${n}</button>`}
-  <ul class="lessons">${list.map((l) => row(l, locked))}</ul></div></section>`;
+  <div class="stack"><div><h2>${pack ? pack.name : levels[n - 1].name}</h2><p class="mute">${pack ? 'Trình độ khoảng B1, vào học được ngay' : `Trình độ ${levels[n - 1].cefr}`}. ${way}</p></div>${noteBox()}
+  ${shut && html`<button class="btn" data-a="jump" data-v="${n}">Tôi đã có nền, mở cấp ${n}</button>`}
+  <ol class="lessons">${old > 0 && html`<li class="fold"><button data-a="old" aria-expanded="${String(unfold)}">${icons.check}<strong>${old} bài đã xong</strong>${icons.down}</button></li>`}${rows.slice(unfold ? 0 : old)}</ol></div></section>`;
+}
+/** Mở thẳng một bài chưa tới lượt, từ link chia sẻ hoặc trang đọc: nói vì sao và đưa về đúng bài đang học. */
+function notYetPage() {
+  const l = want!, other = !l.pack && !P.inTrack(l, state.track), shut = !l.pack && l.level! > state.open, left = P.ahead(state, lessons, l);
+  const turn = other || shut ? P.nextLesson(state, lessons) : P.turnOf(state, P.pathOf(l, lessons, state.track));
+  const why = !state.track && !l.pack ? `“${l.name}” ở cấp ${l.level}. Bạn học lần lượt từ bài đầu, xong bài nào thì bài sau mở ra.`
+    : other ? `“${l.name}” thuộc phần ${groupName[l.group].toLowerCase()}, chưa có trong lộ trình bạn chọn.`
+    : shut ? `“${l.name}” ở cấp ${l.level}, bạn đang học cấp ${state.open}.`
+    : left > 1 ? `“${l.name}” là bài ${noOf(l)}. Còn ${left} bài nữa là tới.` : `“${l.name}” là bài ${noOf(l)}, ngay sau bài bạn đang học.`;
+  return html`<section class="hero login">${resting}<div class="lead"><p class="brand">${site.name}</p><h1>Chưa tới bài này</h1><p>${why}</p>
+  ${!state.track && !l.pack ? html`<a class="btn me big" href="#hom-nay">Bắt đầu từ bài 1</a>` : turn && html`<a class="btn me big" href="#hoc-${turn.id}">Học bài ${noOf(turn)}: ${turn.name}</a>`}
+  <a href="${other ? '#tien-do' : '#bai-hoc'}">${other ? 'Đổi lộ trình' : 'Xem lộ trình'}</a></div></section>`;
 }
 
 function progressPage() {
@@ -110,7 +141,7 @@ function progressPage() {
   <div class="stack"><h2>Bạn đang học để dùng ở</h2><div class="seg">${tr('lam', 'Chỗ làm')}${tr('hoc', 'Trường')}${tr('ca', 'Cả hai')}</div>
   ${account()}
   <div class="split wrap"><button class="btn quiet" data-a="reset">${sure === 'reset' ? 'Bấm lần nữa để xóa hết' : 'Xóa tiến độ'}</button>${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button>`}</div>
-  ${preview ? html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>` : html`<p><a href="${base}bai/">Xem mọi bài dạng trang đọc</a></p>`}</div></section>`;
+  ${preview && html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>`}</div></section>`;
 }
 
 const google = () => html`<button class="google" data-a="login" ${new Safe(signing ? 'disabled' : '')}>${icons.google}<span>${signing ? 'Đang đăng nhập…' : 'Tiếp tục với Google'}</span></button>`;
@@ -118,7 +149,7 @@ const OPEN_OUTSIDE = 'Google không cho đăng nhập trong ứng dụng này. H
 function account() {
   const u = cloud.user();
   if (!cloud.enabled) return html`<p class="mute">Tiến độ chỉ lưu trên máy này. Xóa dữ liệu trình duyệt là mất.</p>`;
-  if (!u) return html`<div class="account"><h2>Lưu tiến độ của bạn</h2><p>Đăng nhập để học mọi bài và học tiếp trên máy khác. Hiện tiến độ chỉ có ở máy này.</p>${cloud.inAppBrowser ? html`<p>${OPEN_OUTSIDE}</p>` : google()}</div>`;
+  if (!u) return html`<div class="account"><h2>Lưu tiến độ của bạn</h2><p>Đăng nhập để đi tiếp lộ trình và học được trên máy khác. Hiện tiến độ chỉ có ở máy này.</p>${cloud.inAppBrowser ? html`<p>${OPEN_OUTSIDE}</p>` : google()}</div>`;
   const st = { idle: 'Tiến độ được lưu vào tài khoản này.', busy: 'Đang lưu…', ok: 'Đã lưu tiến độ.', fail: 'Chưa lưu được lên mạng. Tiến độ vẫn còn trên máy này.' }[cloud.status];
   return html`<div class="account"><h2>Tài khoản</h2><p>${u.email}<br><span class="mute">${st}</span></p>${cloud.status === 'fail' && html`<button class="btn go" data-a="sync">Thử lưu lại</button>`}
   <div class="split wrap"><button class="btn quiet" data-a="logout">Đăng xuất</button><button class="btn quiet" data-a="erase">${sure === 'erase' ? 'Bấm lần nữa để xóa tài khoản' : 'Xóa tài khoản'}</button></div></div>`;
@@ -128,7 +159,7 @@ function loginPage() {
   <p>${want ? `Bài “${want.name}” cần đăng nhập. ` : ''}Tiến độ của bạn được giữ lại và học tiếp được trên máy khác.</p>${noteBox()}
   ${cloud.inAppBrowser ? html`<p class="note">${OPEN_OUTSIDE}</p>` : google()}
   <p><small>Web chỉ nhận tên, email và ảnh đại diện từ Google. Bản thu âm không rời khỏi máy bạn.</small></p>
-  <a href="#bai-hoc">Xem các bài học thử</a></div></section>`;
+  <a href="#bai-hoc">Xem lộ trình</a></div></section>`;
 }
 
 /* ---------- Màn học ---------- */
@@ -184,14 +215,17 @@ function role(s: Session): [Safe, Safe] {
     : html`<button class="btn go big" data-a="flip">Nói xong, xem câu mẫu<kbd>phím cách</kbd></button>`];
 }
 function done(s: Session): [Safe, Safe] {
-  const l = s.lesson && lessonById(s.lesson.id), up = P.nextUp(state, lessons, now());
-  const next = up.kind === 'review' ? { href: '#on', name: `Ôn ${up.count} câu đến hạn` } : (() => { const n = P.nextLesson(state, lessons, l); return n && { href: `#hoc-${n.id}`, name: `Học tiếp: ${n.name}` }; })();
+  const up = P.nextUp(state, lessons, now());
+  // Bài vừa mở ra trên lộ trình này. Tên bài đã nằm trong dòng báo thì nút không nhắc lại.
+  const way = opens ? P.pathOf(lessonById(s.lesson!.id)!, lessons, state.track) : [], fresh = P.turnOf(state, way);
+  const n = P.nextLesson(state, lessons), next = up.kind === 'review' ? { href: '#on', name: `Ôn ${up.count} câu đến hạn` }
+    : n && n.id !== s.lesson?.id && { href: `#hoc-${n.id}`, name: gated(n) ? 'Đăng nhập để học tiếp' : n === fresh ? 'Học tiếp' : `Học tiếp: ${n.name}` };
   const last = s.acted.at(-1), end = last && !('phrase' in last) && last;
   const soon = Math.min(...s.ids.filter((i) => state.items[i]).map((i) => P.daysUntil(state.items[i].c.due, now())));
   return [html`<div class="finish">${end && html`<div class="talk">${talkLine(s, end, s.acted.length - 1)}</div>`}
   ${mascot}<h1>${s.review ? 'Ôn xong rồi' : s.hard.length ? `Bạn nói được ${s.said.length}/${s.turns.length} lượt` : 'Bạn nói được cả đoạn'}</h1>
   <p>${s.review ? `${s.forgot.length ? `Nhớ ngay ${s.ids.length - s.forgot.length}/${s.ids.length} câu. ` : 'Bạn nhớ hết các câu. '}` : s.hard.length ? 'Câu chưa trôi sẽ ôn lại vào ngày mai. ' : ''}${soon > 0 && !s.hard.length ? `Lần ôn gần nhất: ${inDays(soon)}.` : ''}</p>
-  ${levelUp > 0 && html`<p class="note"><strong>Đã mở cấp ${levelUp}: ${levels[levelUp - 1].name}</strong></p>`}</div>${s.lesson?.free && freeTalk(s.lesson.free)}`,
+  ${levelUp > 0 && html`<p class="note"><strong>Đã mở cấp ${levelUp}: ${levels[levelUp - 1].name}</strong></p>`}${opens && html`<p class="note"><strong>${fresh ? `${gated(fresh) ? 'Tiếp theo là' : 'Đã mở'} bài ${noOf(fresh)}: ${fresh.name}` : `Bạn đã học hết ${way.length} bài ${way[0].pack ? wayOf(way[0]) : `cấp ${way[0].level}`}`}</strong></p>`}</div>${s.lesson?.free && freeTalk(s.lesson.free)}`,
   html`${next && html`<a class="btn go big" href="${next.href}">${next.name}</a>`}${!(next && s.lesson?.free) && html`<a class="btn quiet big" href="#hom-nay">Về trang chính</a>`}`];
 }
 
@@ -211,7 +245,7 @@ function draw() {
   // Giữ chỗ đang cuộn và nút đang chọn, vì mọi phần tử bên trong sẽ được thay mới.
   const was = document.activeElement, focus = app.contains(was) && was !== app ? (was as HTMLElement) : null, old = app.querySelector<HTMLElement>('.body');
   const at = { top: old?.scrollTop ?? 0, pad: old?.style.paddingBottom ?? '' };
-  app.innerHTML = String(inPlayer ? player() : view === 'bai-hoc' ? lessonsPage() : view === 'tien-do' ? progressPage() : view === 'dang-nhap' ? loginPage() : today());
+  app.innerHTML = String(inPlayer ? player() : view === 'bai-hoc' ? lessonsPage() : view === 'tien-do' ? progressPage() : view === 'dang-nhap' ? loginPage() : view === 'chua-toi' ? notYetPage() : today());
   const chip = app.querySelector<HTMLElement>('.chips [aria-pressed=true]');
   if (chip) chip.parentElement!.scrollLeft = chip.offsetLeft - (chip.parentElement!.clientWidth - chip.offsetWidth) / 2;
   const s = session, key = inPlayer ? [s!.step, s!.queue.length, s!.queue[0], s!.turn, s!.flipped].join() : view;
@@ -232,12 +266,16 @@ function draw() {
 let ticket = 0;
 async function route() {
   const h = location.hash.slice(1), turn = ++ticket;
-  stopAll(); note = ''; sure = ''; undo = null; viReset(); heard = false; levelUp = 0; dropMine();
+  stopAll(); note = ''; sure = ''; undo = null; viReset(); heard = false; levelUp = 0; opens = false; unfold = false; dropMine();
   if (h === 'on' || h.startsWith('hoc-')) {
     try {
       const meta = h === 'on' ? undefined : lessonById(h.slice(4));
       const ids = P.due(state, lessons, now()).slice(0, P.REVIEW_MAX);
       if (h === 'on' ? !ids.length : !meta) { location.replace('#hom-nay'); return; }
+      if (meta && !P.reached(state, lessons, meta)) {
+        session = null; want = meta; tab = meta.pack ?? String(meta.level); view = 'chua-toi'; draw(); cloud.syncIfChanged();
+        return;
+      }
       if (meta && gated(meta)) {
         session = null; want = meta; view = 'dang-nhap'; draw(); cloud.syncIfChanged();
         if (!cloud.inAppBrowser) cloud.prepare().catch(() => {});
@@ -353,8 +391,10 @@ const act: Record<string, (v: string) => void> = {
     const n = first && P.nextLesson(state, lessons);
     if (n) location.hash = `#hoc-${n.id}`; else draw();
   },
-  tab(v) { tab = v; opened = ''; draw(); },
-  jump(v) { state.open = Math.max(state.open, +v); save(); draw(); },
+  tab(v) { tab = v; opened = ''; unfold = false; draw(); scrollTo(0, 0); },
+  old() { unfold = !unfold; draw(); },
+  why(v) { opened = opened === v ? '' : v; draw(); app.querySelector('.why')?.scrollIntoView({ block: 'nearest' }); },
+  jump(v) { P.jump(state, +v, now()); save(); draw(); scrollTo(0, 0); },
   async peek(v) {
     if (opened === v) { opened = ''; draw(); return; }
     opened = v; peek = null; draw();
@@ -416,7 +456,11 @@ const act: Record<string, (v: string) => void> = {
     draw();
     if (s.step === 'role') partner();
   },
-  answer(v) { const s = session!; stopAll(); note = ''; remember(); s.answer(v === '1', now()); advanced(); draw(); partner(); if (s.step === 'done') cloud.syncIfChanged(); },
+  answer(v) {
+    const s = session!, again = !!state.done[s.lesson!.id]; stopAll(); note = ''; remember();
+    s.answer(v === '1', now()); opens = s.step === 'done' && !again; advanced(); draw(); partner();
+    if (s.step === 'done') cloud.syncIfChanged();
+  },
   undo() { stopAll(); note = ''; undo?.(); undo = null; draw(); },
 };
 app.addEventListener('click', (e) => {
@@ -438,13 +482,15 @@ addEventListener('keydown', (e) => {
 });
 dict.setup({
   word: (key) => { const [id, n] = key.split('.'); return dicts.get(id)?.words[+n]; },
-  href: (id) => `#hoc-${id}`,
+  href: (id) => (P.reached(state, lessons, lessonById(id)!) ? `#hoc-${id}` : ''),
   before: () => { if (quiet()) draw(); return !rec; }, // đang thu âm thì đừng đọc chen vào
 });
 addEventListener('hashchange', () => void route());
 addEventListener('pagehide', stopAll);
-cloud.start(() => { if (view !== 'hoc') draw(); });
-onOtherTab(() => { if (view !== 'hoc') draw(); else void route(); });
+/** Tiến độ vừa đổi từ máy khác hoặc tab khác: bài đang chờ mà đã tới lượt thì vào học luôn. */
+function refresh() { if (view === 'chua-toi' && P.reached(state, lessons, want!)) void route(); else if (view !== 'hoc') draw(); }
+cloud.start(refresh);
+onOtherTab(() => { if (view === 'hoc') void route(); else refresh(); });
 P.unlock(state, lessons, levels.length);
 void route();
 

@@ -86,7 +86,20 @@ export function unlock(st: State, all: LessonMeta[], max: number) {
   return up;
 }
 
-export const finished = (st: State, l: LessonMeta) => !!st.done[l.id] && l.phrases.every((i) => passed(st, i));
+/** Lộ trình chứa bài này: các bài cùng chuyên đề, hoặc cùng cấp theo phần đã chọn, xếp theo thứ tự học. */
+export const pathOf = (l: LessonMeta, all: LessonMeta[], track: Track | null) => (l.pack ? all.filter((x) => x.pack === l.pack) : levelLessons(all, l.level!, track));
+/** Bài tới lượt trên một lộ trình: bài đầu tiên chưa đi hết. Câu lỡ quên đã có phần ôn lo, không kéo người học lùi lại. */
+export const turnOf = (st: State, path: LessonMeta[]) => path.find((l) => !st.done[l.id]);
+/** Bài học được: đã xong, đang dở, hoặc vừa tới lượt. Cấp phải mở rồi; chuyên đề thì vào được ngay từ bài đầu. */
+export const reached = (st: State, all: LessonMeta[], l: LessonMeta) =>
+  !!st.done[l.id] || l.phrases.some((i) => st.items[i]) || ((!!l.pack || l.level! <= st.open) && turnOf(st, pathOf(l, all, st.track)) === l);
+
+/** Còn mấy bài phải học xong mới tới bài này. */
+export const ahead = (st: State, all: LessonMeta[], l: LessonMeta) => { const p = pathOf(l, all, st.track); return p.slice(0, p.indexOf(l)).filter((x) => !st.done[x.id]).length; };
+
+/** Người học tự mở một cấp vì đã có nền. Ghi vào done nên được gộp và xóa cùng các bài. */
+const jumpKey = (n: number) => `cap-${n}`;
+export function jump(st: State, n: number, now: Date) { st.open = Math.max(st.open, n); st.done[jumpKey(n)] = +now; }
 
 /** Câu đến hạn hôm nay, quá hạn lâu nhất trước. Câu đã bị gỡ khỏi kho thì bỏ qua. */
 export function due(st: State, all: LessonMeta[], now: Date) {
@@ -101,11 +114,21 @@ export type Next =
   | { kind: 'lesson'; lesson: LessonMeta; fresh: boolean; minutes: number }
   | { kind: 'rest' };
 
-/** Bài nên học tiếp: bài dở hoặc bài mới trong các cấp đã mở. from: vừa học xong bài này. */
-export function nextLesson(st: State, all: LessonMeta[], from?: LessonMeta): LessonMeta | undefined {
-  const todo = (l: LessonMeta) => l.id !== from?.id && !finished(st, l);
-  if (from?.pack) { const same = all.find((l) => l.pack === from.pack && todo(l)); if (same) return same; }
-  return all.find((l) => l.level && l.level <= st.open && inTrack(l, st.track) && todo(l));
+/** Bài nên học tiếp, nối từ chỗ vừa học: chuyên đề đang học, rồi từ cấp đang học trở lên, rồi các cấp dưới còn sót. */
+export function nextLesson(st: State, all: LessonMeta[]): LessonMeta | undefined {
+  let level = 1, at = 0, pack = '', atPack = 0;
+  for (const l of all) {
+    // Lúc đi hết bài. Bài còn dở thì lấy lần chấm gần nhất; câu đã sang phần ôn (chấm từ hai buổi) không tính, để bài bỏ dở từ lâu không chen lên.
+    const t = st.done[l.id] ?? Math.max(0, ...l.phrases.map((i) => (st.items[i] && !(Number(st.items[i].c.reps) > 1) ? st.items[i].t : 0)));
+    if (l.pack && t > atPack) { pack = l.pack; atPack = t; }
+    if (l.level && t > at) { level = l.level; at = t; }
+  }
+  for (let n = 2; n <= st.open; n++) { const t = st.done[jumpKey(n)] ?? 0; if (t > at) { level = n; at = t; } }
+  const order = Array.from({ length: st.open }, (_, i) => i + 1).sort((a, b) => +(a < level) - +(b < level) || a - b);
+  const paths = [...(atPack > at ? [all.filter((l) => l.pack === pack)] : []), ...order.map((n) => levelLessons(all, n, st.track))];
+  for (const path of paths) { const l = turnOf(st, path); if (l) return l; }
+  // Đi hết rồi mà còn câu quên thì học lại bài đó, để đủ 80% mở cấp sau.
+  return all.find((l) => l.level && l.level <= st.open && inTrack(l, st.track) && l.phrases.some((i) => !passed(st, i)));
 }
 /** Nút chính của trang Hôm nay: ôn câu đến hạn trước, rồi mới học tiếp. */
 export function nextUp(st: State, all: LessonMeta[], now: Date): Next {

@@ -50,7 +50,7 @@ const entry = (w: LessonWord) => html`<header><h2 id="tra-tu" class="en" lang="e
 <h3>Ví dụ</h3><ul>${w.ex.map(([en, vi], i) => html`<li>${ear(i, en)}<div><p lang="en">${en}</p><p class="mute">${vi}</p></div></li>`)}</ul>
 <h3>Hay đi cùng</h3><ul class="with" lang="en">${w.with.map((x) => html`<li>${x}</li>`)}</ul>
 ${w.note && html`<div class="tip"><p><b>Lưu ý:</b> ${w.note}</p></div>`}
-${w.more?.length && html`<p class="more-in">Gặp lại trong bài: ${w.more.map((l, i) => html`${i > 0 && ', '}<a href="${opt.href(l.id)}">${l.name}</a>`)}</p>`}</div>`;
+${w.more?.length && html`<p class="more-in">Gặp lại trong bài: ${w.more.map((l, i) => html`${i > 0 && ', '}${opt.href(l.id) ? html`<a href="${opt.href(l.id)}">${l.name}</a>` : l.name}`)}</p>`}</div>`;
 
 /** Đọc một câu trong ô, nút đang đọc sáng lên. Không có giọng đọc thì báo ngay trong ô. */
 async function read(say: Say, from?: HTMLElement) {
