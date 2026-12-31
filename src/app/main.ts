@@ -62,7 +62,7 @@ const begun = () => !!(Object.keys(state.items).length || Object.keys(state.done
 /* ---------- Ba trang chính ---------- */
 /** Dòng đầu trang trên điện thoại, có nút sáng tối ở góc phải. Trên máy tính nút nằm ở menu. */
 const brand = html`<div class="brand head"><p>${site.name}</p>${themeButton}</div>`;
-const head = (name: string) => html`<div class="head"><h1>${name}</h1>${themeButton}</div>`;
+const head = (name: string, tool?: Safe) => html`<div class="head"><div class="name"><h1>${name}</h1>${tool}</div>${themeButton}</div>`;
 /** Màn hình chào mỗi lần vào trang: linh vật nói một câu của bài sắp học, người học vào bài để biết cách đáp lại. */
 const greet = (l: LessonMeta, kind: string, hook: string, rest: Safe) => html`<section class="greet ${kind}"><div class="sky">${brand}
   <div class="hello ${l.hi.en.length > 40 ? 'long' : l.hi.en.length > 17 ? 'mid' : ''}"><strong lang="en">${l.hi.en}</strong><span>${l.hi.vi}</span><button class="hear" data-a="hello" data-v="${l.id}" aria-label="Nghe câu này">${icons.sound}</button></div>
@@ -152,13 +152,12 @@ function progressPage() {
   const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(d0); d.setDate(d.getDate() - 6 + i); const x = state.days[P.dayKey(d)]; return { d, n: x ? x.n + x.r : 0 }; });
   const top = Math.max(P.GOAL, ...week.map((w) => w.n)), names = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   const num = (k: string, name: string, n: number) => html`<div><dt><i class="${k}"></i>${name}</dt><dd>${n}</dd></div>`;
-  return html`<section class="pad stack stats">${head('Tiến độ')}${noteBox()}
+  return html`<section class="pad stack stats">${head('Tiến độ', html`<button class="icon reset" data-a="reset" aria-haspopup="dialog" aria-label="Xóa tiến độ" title="Xóa tiến độ">${icons.reset}</button>`)}${noteBox()}
   <div class="stack panel"><div class="mix" aria-hidden="true"><i class="m3" style="width:${pc(t.firm)}%"></i><i class="m2" style="width:${pc(t.passed)}%"></i><i class="m1" style="width:${pc(t.learning)}%"></i></div>
   <dl class="nums">${num('m3', 'Nhớ chắc', t.firm)}${num('m2', 'Đã qua', t.passed)}${num('m1', 'Đang học', t.learning)}${num('', 'Chưa học', t.fresh)}</dl>
   <h2>7 ngày qua</h2><ol class="week">${week.map((w) => html`<li><span>${w.n || ''}</span><i style="height:${(w.n / top) * 72}px"></i><small>${names[w.d.getDay()]}</small></li>`)}</ol></div>
   <div class="stack">${account()}
-  <div class="split wrap"><button class="btn quiet reset" data-a="reset" aria-haspopup="dialog">${icons.reset}Xóa tiến độ</button>${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button>`}</div>
-  ${preview && html`<p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>`}</div></section>`;
+  ${preview && html`<button class="btn quiet" data-a="skip">Tua sang ngày mai</button><p class="mute">Bản xem thử. Nội dung chưa có người giỏi tiếng Anh soát.</p>`}</div></section>`;
 }
 
 /** Hộp hỏi lại trước khi xóa tiến độ. Nằm ngoài #app để trang vẽ lại không làm mất hộp. */

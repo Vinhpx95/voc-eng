@@ -41,7 +41,7 @@ button:disabled{opacity:.3;cursor:default}
 .btn.big{min-height:60px;font-size:18px;width:100%}
 .btn.go{background:var(--primary);color:var(--onprimary)}.btn.me{background:var(--accent);color:var(--onaccent);box-shadow:var(--shadow)}
 .btn.ok{background:var(--ok);color:var(--onok)}.btn.no{background:var(--bad-bg);color:var(--bad-ink)}
-@media(hover:hover){.menu .theme:hover{background:var(--soft)}.btn.go:hover{background:var(--primary-hover)}.btn.me:hover{background:var(--accent-hover)}.btn.quiet:hover{box-shadow:inset 0 0 0 2px var(--tone)}.btn.ok:hover{box-shadow:inset 0 0 0 2px var(--onok)}.btn.no:hover{box-shadow:inset 0 0 0 2px var(--bad)}}
+@media(hover:hover){.menu .theme:hover,.reset:hover{background:var(--soft)}.btn.go:hover{background:var(--primary-hover)}.btn.me:hover{background:var(--accent-hover)}.btn.quiet:hover{box-shadow:inset 0 0 0 2px var(--tone)}.btn.ok:hover{box-shadow:inset 0 0 0 2px var(--onok)}.btn.no:hover{box-shadow:inset 0 0 0 2px var(--bad)}}
 .btn:active,.main:active{transform:translateY(1px)}
 
 .google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;border-radius:16px;background:#fff;color:#1f1f1f;border:1px solid #747775;font-size:18px;font-weight:600}
@@ -163,7 +163,7 @@ nav a[aria-current]{color:var(--link);font-weight:600}
 .tip{background:var(--hint-bg);border-radius:16px;padding:14px 16px;display:grid;gap:6px;font-size:16px}s{color:var(--bad-ink)}
 .word strong{font-weight:600}
 /* Hộp hỏi lại trước khi xóa tiến độ */
-.reset{gap:8px}.reset svg{width:22px;height:22px}
+.head .name{display:flex;align-items:center;gap:4px}.reset{flex:none;margin:-12px 0;border-radius:50%;color:var(--mute)}
 .ask{width:min(400px,100% - 40px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 12px 40px light-dark(#2d374838,#000b)}
 .ask::backdrop{background:#0b1514a6}.ask .in{display:grid;gap:12px;padding:24px 20px 20px;text-align:center}.ask h2{font-size:22px;line-height:1.3}.ask p{text-wrap:balance}
 .ask .mark{justify-self:center;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--bad-bg);color:var(--bad-ink)}
