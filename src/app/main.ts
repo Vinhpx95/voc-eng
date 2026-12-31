@@ -313,15 +313,39 @@ function draw() {
   dict.redrawn();
 }
 
+/* Nút Back của máy luôn về trang Bài học, bấm lần nữa thì rời web. Muốn vậy lịch sử chỉ giữ tối đa hai trang:
+   Bài học nằm dưới, trang đang xem nằm trên. Dấu home ở trang trên cho biết ngay dưới nó đã là trang Bài học. */
+const HOME = '#bai-hoc', onHome = () => location.hash === HOME, rooted = () => !!history.state?.home;
+history.scrollRestoration = 'manual'; // trang nào mở ra cũng ở đầu trang, xem draw()
+/** Vào thẳng một trang từ ngoài: chèn trang Bài học xuống dưới. */
+function root() {
+  if (onHome() || rooted()) return;
+  const here = location.href;
+  history.replaceState(null, '', HOME); history.pushState({ home: true }, '', here);
+}
+/** Sang trang khác trong web. */
+function go(hash: string) {
+  if (hash === location.hash) return;
+  if (hash === HOME && rooted()) { history.back(); return; } // hashchange sẽ vẽ trang
+  if (onHome()) history.pushState({ home: true }, '', hash); else history.replaceState(hash === HOME ? null : history.state, '', hash);
+  void route();
+}
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); go(a.hash);
+});
+
 let ticket = 0;
 async function route() {
+  root();
   const h = location.hash.slice(1), turn = ++ticket;
   stopAll(); ask.close?.(); note = ''; undo = null; viReset(); heard = false; levelUp = 0; opens = false; unfold = false; dropMine();
   if (h === 'on' || h.startsWith('hoc-')) {
     try {
       const meta = h === 'on' ? undefined : lessonById(h.slice(4));
       const ids = P.due(state, lessons, now()).slice(0, P.REVIEW_MAX);
-      if (h === 'on' ? !ids.length : !meta) { location.replace('#hom-nay'); return; }
+      if (h === 'on' ? !ids.length : !meta) { go('#hom-nay'); return; }
       if (meta && !P.reached(state, lessons, meta)) {
         session = null; want = meta; tab = meta.pack ?? (meta.level! > state.open ? '' : String(meta.level)); view = 'chua-toi'; draw(); cloud.syncIfChanged();
         return;
