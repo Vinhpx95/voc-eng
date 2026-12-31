@@ -5,7 +5,7 @@ import '../styles/shop.css';
 import khen from '../../linh-vat/svg/khen.svg?raw';
 import tra from '../../linh-vat/svg/tra.svg?raw';
 import { icons, themeButton } from '../app/html';
-import { canPay, coffee, count, demo, sellable, full, saved, shop, vnd } from '../lib/shop';
+import { coffee, count, demo, sellable, full, saved, shop, vnd } from '../lib/shop';
 import { base, site } from '../site';
 const at = (f: string) => `${base}xem-thu/${f}`, guy = (s: string) => s.replace('<svg ', '<svg aria-hidden="true" ');
 const svg = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -78,7 +78,7 @@ const faq = [
       <div class="faq">{faq.map(([q, a]) => <details><summary>{q}<Fragment set:html={icons.down.s} /></summary><p>{a}</p></details>)}</div>
     </section>
 
-    {canPay && <section class="wide sec" id="ca-phe"><div class="cafe">
+    <section class="wide sec" id="ca-phe"><div class="cafe">
       <div class="guy" set:html={guy(tra)} />
       <div class="words"><h2>Mời tác giả cà phê</h2><p>{site.name} mở cho mọi người học miễn phí, không quảng cáo. Nếu trang giúp bạn nói thêm được vài câu, mời tác giả một ly nhé. Tiền này dùng để giữ web chạy và làm thêm bài mới.</p></div>
       <form><fieldset><legend class="sr">Chọn mức mời</legend>
@@ -86,7 +86,7 @@ const faq = [
         <label><input type="radio" name="muc" value="" /><span><strong>Số khác</strong>Tùy bạn</span></label></fieldset>
         <label class="other" hidden>Số tiền bạn muốn mời<span><input type="text" inputmode="numeric" autocomplete="off" placeholder="100.000" />đ</span><small role="alert"></small></label>
         <button class="btn me">Mời cà phê</button></form>
-    </div></section>}
+    </div></section>
   </main>
 
   <dialog class="ask sheet-pay" aria-labelledby="hop-ten"><div class="in"></div></dialog>

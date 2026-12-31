@@ -9,5 +9,35 @@ service cloud.firestore {
         && request.resource.data.state is string
         && request.resource.data.state.size() < 900000;
     }
+
+    // Đơn mua tài liệu, mã {uid}_{gói}. Người mua chỉ thấy đơn của mình, chỉ tạo đơn chờ và báo đã chuyển khoản.
+    // Đã gửi, chưa thấy tiền, hủy: do script của chủ trang ghi (gui-tai-lieu/), không qua các quy tắc này.
+    function mine(id) {
+      return request.auth != null && request.auth.token.email_verified == true && id.split('_')[0] == request.auth.uid;
+    }
+    function valid(id) {
+      let d = request.resource.data;
+      return d.uid == request.auth.uid && d.email == request.auth.token.email
+        && d.pack in ['lam-quen', 'di-du-hoc', 'di-lam', 'full'] && id == request.auth.uid + '_' + d.pack
+        && d.price is int && d.price > 0 && d.price < 10000000
+        && d.code is string && d.code.matches('[A-Z0-9]{6}')
+        && d.transfer is string && d.transfer.size() <= 50
+        && d.name is string && d.name.size() <= 100
+        && d.status == 'pending' && d.createdAt == request.time && d.updatedAt == request.time;
+    }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    match /orders/{id} {
+      allow get: if mine(id);
+      allow create: if mine(id) && valid(id)
+        && request.resource.data.keys().hasOnly(['uid', 'pack', 'email', 'name', 'price', 'code', 'transfer', 'status', 'createdAt', 'updatedAt']);
+      allow update: if mine(id) && (
+        // Bấm "Tôi đã chuyển khoản"
+        (resource.data.status in ['pending', 'unpaid'] && request.resource.data.status == 'reported'
+          && changed().hasOnly(['status', 'reportedAt', 'updatedAt'])
+          && request.resource.data.reportedAt == request.time && request.resource.data.updatedAt == request.time)
+        // Mở lại đơn đã hủy, hoặc đơn chờ có giá cũ
+        || (resource.data.status in ['pending', 'cancelled'] && valid(id)
+          && changed().hasOnly(['email', 'name', 'price', 'code', 'transfer', 'status', 'createdAt', 'updatedAt'])));
+    }
   }
 }

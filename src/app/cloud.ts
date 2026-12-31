@@ -35,8 +35,13 @@ export function prepare(): Promise<any> {
   })().catch((e) => { sdk = null; throw e; }));
 }
 
+/** Tài khoản Google đang thật sự đăng nhập, hỏi thẳng Firebase chứ không tin bản nhớ ở máy. */
+export async function account() {
+  const { auth } = await prepare(), u = auth.currentUser, me = user();
+  return u && me && me.uid === u.uid ? { uid: u.uid as string, email: (u.email ?? '') as string, name: me.name ?? '' } : null;
+}
 const url = (uid: string) => `https://firestore.googleapis.com/v1/projects/${firebase!.projectId}/databases/(default)/documents/users/${uid}`;
-async function call(path: string, init: RequestInit = {}) {
+export async function call(path: string, init: RequestInit = {}) {
   const { auth } = await prepare();
   return fetch(path, { ...init, headers: { Authorization: `Bearer ${await auth.currentUser.getIdToken()}`, 'Content-Type': 'application/json' } });
 }

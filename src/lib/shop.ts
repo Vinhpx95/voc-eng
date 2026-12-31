@@ -1,11 +1,22 @@
 // Trang bán tài liệu: gói, giá, mức mời cà phê và chỗ điền tài khoản nhận tiền. Repo này công khai, không để file bán ở đây.
 import { preview } from '../site';
 
-/** Tài khoản nhận tiền do chủ trang tự điền. Còn trống thì trang chưa nhận tiền: gói ghi "Sắp mở bán", phần mời cà phê ẩn đi. */
-export const pay = { bankId: '', bankName: '', accountNo: '', accountName: '' };
-/** Bản xem mẫu: mở mọi bước bằng thông tin giả, mã QR có chữ MẪU. */
+/** Tài khoản nhận tiền do chủ trang tự điền. bankId là mã ngân hàng của VietQR, ví dụ VCB, TCB, MB, ACB.
+ *  Bốn ô dưới đây là mẫu, phải thay đủ cả bốn. Còn sót một ô thì trang vẫn hiện mã QR mẫu, nhắc đừng chuyển tiền, và chưa mở bán. */
+const blank = { bankId: 'MA_NGAN_HANG', bankName: 'Tên ngân hàng', accountNo: '0000000000', accountName: 'TEN CHU TAI KHOAN' };
+const own: typeof blank = {
+  bankId: 'MA_NGAN_HANG',
+  bankName: 'Tên ngân hàng',
+  accountNo: '0000000000',
+  accountName: 'TEN CHU TAI KHOAN',
+};
+/** Chỉ dùng khi dựng bản để thử: tài khoản giả, coi như mọi gói đã đủ file. */
+const trial = import.meta.env.PUBLIC_SHOP;
+export const pay: typeof blank = trial ? JSON.parse(trial) : own;
+/** Bản xem mẫu: mở mọi bước bằng thông tin giả. */
 export const demo = preview;
-export const canPay = demo || !!(pay.bankId && pay.accountNo && pay.accountName);
+/** Chưa có tài khoản thật. */
+export const sample = demo || (Object.keys(blank) as (keyof typeof blank)[]).some((k) => !pay[k].trim() || pay[k] === blank[k]);
 
 export type Topic = { name: string; lessons: string[]; extra?: string };
 export type Pack = { id: string; name: string; sub: string; price: number; code: string; tint: string; icon: string; topics: Topic[]; ready: boolean };
@@ -19,7 +30,7 @@ const T: Record<string, Topic> = {
   khachHang: { name: 'Khách hàng và bán hàng', lessons: ['Khách bảo chỉ xem thôi', 'Khách chùn lại vì tổng tiền', 'Gọi cho khách, hẹn gặp', 'Xin lỗi và sửa sai', 'Trừ nhầm tiền, khách nổi giận', 'Cầm micro nói về công ty', 'Chỗ khác chào giá rẻ hơn', 'Nhắc khéo khi khách im lặng', 'Khi khách đòi thêm', 'Mời đối tác đi ăn'] },
   congSo: { name: 'Công sở hằng ngày', lessons: ['Ngày đầu, chào cả nhóm', 'Chỉ việc cho người mới', 'Chuyện phiếm bên máy pha cà phê', 'Sắp đến giờ mà máy không cho vào', 'Báo trước khi trễ hẹn', 'Báo sự cố, nhận lỗi', 'Nghe máy hộ và báo lại', 'Sếp giao thêm, lịch đã kín', 'Xin nghỉ và bàn giao', 'Đánh giá sau một năm, xin tăng lương'] },
 };
-/** ready: đã có đủ file để gửi. Xếp theo giá tăng dần, gói cuối gồm cả ba gói trên. */
+/** ready: file đã nằm trong kho, và đã làm hết các bước ở gui-tai-lieu/HUONG-DAN.md. Đổi giá thì đổi cả ở gui-tai-lieu/Code.gs. Xếp theo giá tăng dần, gói cuối gồm cả ba gói trên. */
 const three: Pack[] = [
   { id: 'lam-quen', name: 'Làm quen', sub: 'Cho người mới tập nói: chuyện hàng xóm, bạn bè, mỗi ngày.', price: 39000, code: 'LAMQUEN', tint: 'talk', ready: false, topics: [T.hangNgay],
     icon: '<path d="M4 5h12a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H9l-5 4z"/><path d="M8.500 9h6M8.500 12h3.500"/>' },
@@ -30,9 +41,7 @@ const three: Pack[] = [
 ];
 export const full: Pack = { id: 'full', name: 'Full', sub: 'Trọn cả ba gói trên.', price: 119000, code: 'FULL', tint: 'study', ready: false, topics: three.flatMap((p) => p.topics),
   icon: '<path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/>' };
-/** Đơn hàng thật (lưu Firestore, báo mail cho chủ trang) chưa nối, nên web thật chưa mở nút mua dù gói đã đủ file. */
-const orders = false;
-export const sellable = (p: Pack) => demo || (orders && canPay && p.ready);
+export const sellable = (p: Pack) => demo || (!sample && (p.ready || !!trial));
 export const shop = [...three, full];
 export const count = (p: Pack) => p.topics.reduce((n, t) => n + t.lessons.length, 0);
 /** Mua lẻ ba gói rồi trừ giá gói Full. */
