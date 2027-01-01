@@ -5,10 +5,10 @@ import { preview } from '../site';
  *  Bốn ô dưới đây là mẫu, phải thay đủ cả bốn. Còn sót một ô thì trang vẫn hiện mã QR mẫu, nhắc đừng chuyển tiền, và chưa mở bán. */
 const blank = { bankId: 'MA_NGAN_HANG', bankName: 'Tên ngân hàng', accountNo: '0000000000', accountName: 'TEN CHU TAI KHOAN' };
 const own: typeof blank = {
-  bankId: 'MA_NGAN_HANG',
-  bankName: 'Tên ngân hàng',
-  accountNo: '0000000000',
-  accountName: 'TEN CHU TAI KHOAN',
+  bankId: 'TCB',
+  bankName: 'TECHCOMBANK',
+  accountNo: '19033882885018',
+  accountName: 'TA THI THANH HANG',
 };
 /** Chỉ dùng khi dựng bản để thử: tài khoản giả, coi như mọi gói đã đủ file. */
 const trial = import.meta.env.PUBLIC_SHOP;

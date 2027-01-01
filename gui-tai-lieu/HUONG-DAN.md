@@ -38,7 +38,7 @@ File nào xong trước thì tải lên trước. Thiếu file thì script khôn
 
 ## 4. Tạo khóa chỉ được đọc
 
-1. Trong R2, bấm **Manage API tokens**, rồi **Create Account API token**.
+1. Ở trang R2, khung **Account Details**, bấm **Manage** cạnh **API Tokens**, rồi **Create Account API token**.
 2. **Permissions** chọn **Object Read only**. **Specify bucket** chọn đúng `voc-lang-eng-tai-lieu`.
 3. **TTL** chọn **Forever**. Phần lọc địa chỉ IP để trống. Bấm tạo.
 4. Giữ trang kết quả đang mở, để chép **Access Key ID** và **Secret Access Key** ở bước 5. Secret chỉ hiện một lần.
@@ -84,7 +84,7 @@ Còn sót ô nào thì trang vẫn hiện mã mẫu và nhắc đừng chuyển 
 
 ## 8. Mở bán từng gói
 
-Khi file của một gói đã nằm trong kho, nhắn Claude mở bán gói đó. Trước khi mở, nên tự mua thử một lần với số tiền thật để thấy đủ các email.
+Khi file của một gói đã nằm trong kho, nhắn Claude mở bán gói đó. Trước khi mở, nên tự mua thử một lần với số tiền thật để thấy đủ các email: mở trang Tài liệu với địa chỉ có thêm `?mua-thu` ở cuối, các nút mua sẽ bấm được.
 
 ## Về sau
 

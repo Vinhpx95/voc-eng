@@ -120,7 +120,9 @@ box.addEventListener('click', (e) => {
   const d = b.dataset.do;
   if (d === 'close') box.close(); else if (d === 'login') void login(b); else if (d === 'paid') void paid(b); else if (d === 'qr') show('pay'); else if (d === 'again') void openOrder(); else tool(b, bill);
 });
-document.querySelectorAll<HTMLButtonElement>('[data-buy]').forEach((b) => { b.onclick = () => {
+/** Chủ trang mua thử trước khi mở bán: thêm ?mua-thu vào địa chỉ. Đơn và tiền là thật. */
+const early = !sample && new URLSearchParams(location.search).has('mua-thu');
+document.querySelectorAll<HTMLButtonElement>('[data-buy]').forEach((b) => { if (early && b.disabled) { b.disabled = false; b.textContent = 'Mua thử'; } b.onclick = () => {
   pack = shop.find((x) => x.id === b.dataset.buy)!; order = null;
   bill = { title: `Gói ${pack.name}`, price: pack.price, message: `VLE ${pack.code} K7M2QX` }; void openOrder();
 }; });
