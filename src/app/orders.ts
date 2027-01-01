@@ -1,10 +1,10 @@
 import { firebase } from '../firebase';
 import type { Pack } from '../lib/shop';
-import { account, call } from './cloud';
+import { account, call, commit } from './cloud';
 
 /** Đơn mua tài liệu ở Firestore, orders/{uid}_{gói}: mỗi người một đơn cho mỗi gói. Quy tắc ở firestore.rules, phần gửi thư ở gui-tai-lieu/.
- *  pending: đã hiện mã QR. reported: người mua báo đã chuyển. sent: đã gửi link. unpaid: chưa thấy tiền. cancelled: đã hủy. */
-export type Status = 'pending' | 'reported' | 'sent' | 'unpaid' | 'cancelled';
+ *  pending: đã hiện mã QR. reported: người mua báo đã chuyển. approved: chủ trang đã thấy tiền, script sắp gửi link. sent: đã gửi link. unpaid: chưa thấy tiền. cancelled: đã hủy. */
+export type Status = 'pending' | 'reported' | 'approved' | 'sent' | 'unpaid' | 'cancelled';
 export type Order = { id: string; status: Status; email: string; price: number; transfer: string };
 export class SignedOut extends Error {}
 
@@ -14,20 +14,15 @@ export async function codeOf(uid: string, pack: string) {
   const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${uid}:${pack}`)));
   return Array.from(b.slice(0, 6), (x) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
 }
-async function read(id: string): Promise<Order | null> {
+export async function read(id: string): Promise<Order | null> {
   const r = await call(`${api}/orders/${id}`);
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(`đọc đơn ${r.status}`);
   const f = (await r.json()).fields;
   return { id, status: f.status.stringValue, email: f.email.stringValue, price: Number(f.price.integerValue), transfer: f.transfer.stringValue };
 }
-/** Ghi vài trường. times: các trường lấy giờ của máy chủ, vì giờ trên máy người mua có thể sai. */
-async function write(id: string, data: Record<string, string | number>, times: string[], exists: boolean) {
-  const fields = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, typeof v === 'number' ? { integerValue: String(v) } : { stringValue: v }]));
-  const r = await call(`${api}:commit`, { method: 'POST', body: JSON.stringify({ writes: [{
-    update: { name: `${root}/orders/${id}`, fields }, updateMask: { fieldPaths: Object.keys(fields) },
-    updateTransforms: times.map((fieldPath) => ({ fieldPath, setToServerValue: 'REQUEST_TIME' })), currentDocument: { exists },
-  }] }) });
+export async function write(id: string, data: Record<string, string | number>, times: string[], exists: boolean) {
+  const r = await commit(`orders/${id}`, data, times, exists);
   if (!r.ok) throw new Error(`ghi đơn ${r.status}`);
 }
 /** Có mã QR là có đơn, để người mua quên báo thì chủ trang vẫn tra được theo nội dung chuyển khoản. */
@@ -41,6 +36,11 @@ export async function order(p: Pack): Promise<Order> {
   return { id, status: 'pending', email: me.email, price: p.price, transfer: body.transfer };
 }
 export async function report(o: Order): Promise<Order> {
-  await write(o.id, { status: 'reported' }, ['reportedAt', 'updatedAt'], true);
+  try { await write(o.id, { status: 'reported' }, ['reportedAt', 'updatedAt'], true); }
+  catch (e) { // chủ trang vừa xử lý đơn này trong lúc hộp mua đang mở
+    const now = await read(o.id).catch(() => null);
+    if (now && now.status !== o.status) return now;
+    throw e;
+  }
   return { ...o, status: 'reported' };
 }

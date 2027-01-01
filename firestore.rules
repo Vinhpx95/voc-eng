@@ -1,6 +1,11 @@
 rules_version = '2';
+// Kho mã này công khai nên không ghi email quản trị ở đây. Trước khi dán vào Firebase, thay EMAIL_QUAN_TRI.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'EMAIL_QUAN_TRI';
+    }
     // Mỗi người chỉ đọc, ghi, xóa được tiến độ của chính mình.
     match /users/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
@@ -10,8 +15,44 @@ service cloud.firestore {
         && request.resource.data.state.size() < 900000;
     }
 
+    // Lượt truy cập, mỗi ngày một tài liệu như 2027-01-01. Ai cũng cộng được, nhưng chỉ vào hôm nay (giờ Việt Nam)
+    // và mỗi lần mỗi con số tăng nhiều nhất một. Chỉ quản trị đọc được.
+    function two(n) { return n < 10 ? '0' + string(n) : string(n); }
+    function today(day) {
+      let vn = request.time + duration.value(7, 'h');
+      return day == string(vn.year()) + '-' + two(vn.month()) + '-' + two(vn.day());
+    }
+    function up(k) {
+      return (request.resource.data.get(k, 0) - (resource == null ? 0 : resource.data.get(k, 0))) in [0, 1];
+    }
+    match /visits/{day} {
+      allow read: if admin();
+      allow create, update: if today(day)
+        && request.resource.data.keys().hasOnly(['visits', 'fresh', 'learn', 's_tiktok', 's_facebook', 's_youtube', 's_instagram', 's_threads', 's_zalo', 's_google', 's_direct', 's_other'])
+        && up('visits') && up('fresh') && up('learn') && up('s_tiktok') && up('s_facebook') && up('s_youtube')
+        && up('s_instagram') && up('s_threads') && up('s_zalo') && up('s_google') && up('s_direct') && up('s_other');
+    }
+
+    // Người học đã đăng nhập, cho trang quản trị. Mỗi người chỉ ghi dòng của mình, nguồn chỉ ghi một lần.
+    function person() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['email', 'name', 'from', 'joined', 'last', 'lessons'])
+        && d.email == request.auth.token.email
+        && d.name is string && d.name.size() <= 100
+        && d.joined is timestamp && d.joined <= request.time && d.last == request.time
+        && d.lessons is int && d.lessons >= 0 && d.lessons <= 5000
+        && d.get('from', '') in ['', 'tiktok', 'facebook', 'youtube', 'instagram', 'threads', 'zalo', 'google', 'direct', 'other']
+        && (resource == null || d.get('from', '') == resource.data.get('from', ''));
+    }
+    match /people/{uid} {
+      allow read: if admin();
+      allow create, update: if request.auth != null && request.auth.uid == uid && person();
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
     // Đơn mua tài liệu, mã {uid}_{gói}. Người mua chỉ thấy đơn của mình, chỉ tạo đơn chờ và báo đã chuyển khoản.
-    // Đã gửi, chưa thấy tiền, hủy: do script của chủ trang ghi (gui-tai-lieu/), không qua các quy tắc này.
+    // Quản trị xem mọi đơn, và ghi được ba trạng thái: cho gửi link (approved), chưa thấy tiền, hủy.
+    // Đã gửi: do script của chủ trang ghi (gui-tai-lieu/), không qua các quy tắc này.
     function mine(id) {
       return request.auth != null && request.auth.token.email_verified == true && id.split('_')[0] == request.auth.uid;
     }
@@ -27,10 +68,13 @@ service cloud.firestore {
     }
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
     match /orders/{id} {
-      allow get: if mine(id);
+      allow get: if mine(id) || admin();
+      allow list: if admin();
       allow create: if mine(id) && valid(id)
         && request.resource.data.keys().hasOnly(['uid', 'pack', 'email', 'name', 'price', 'code', 'transfer', 'status', 'createdAt', 'updatedAt']);
-      allow update: if mine(id) && (
+      allow update: if (admin() && changed().hasOnly(['status', 'updatedAt'])
+          && request.resource.data.status in ['approved', 'unpaid', 'cancelled'] && request.resource.data.updatedAt == request.time)
+        || mine(id) && (
         // Bấm "Tôi đã chuyển khoản"
         (resource.data.status in ['pending', 'unpaid'] && request.resource.data.status == 'reported'
           && changed().hasOnly(['status', 'reportedAt', 'updatedAt'])

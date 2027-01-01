@@ -1,11 +1,12 @@
 import { emptyState, mergeStates, readState, same, unlock } from '../lib/progress';
 import { lessons, levels } from '../lib/catalog';
+import { vnDay } from '../lib/source';
 import { firebase } from '../firebase';
 import { adopt, changes, replace, state } from './store';
 
 /** Đăng nhập Google và lưu tiến độ ở Firestore, mỗi người một tài liệu users/{uid}. */
 const SDK = 'https://www.gstatic.com/firebasejs/12.8.0/';
-const USER = 'noi.user', OWNER = 'noi.owner';
+const USER = 'noi.user', OWNER = 'noi.owner', PERSON = 'noi.nguoi';
 const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const put = (k: string, v: string | null) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* trình duyệt chặn lưu */ } };
 
@@ -47,6 +48,25 @@ export async function call(path: string, init: RequestInit = {}) {
   return fetch(path, { ...init, headers: { Authorization: `Bearer ${await auth.currentUser.getIdToken()}`, 'Content-Type': 'application/json' } });
 }
 
+const root = `projects/${firebase?.projectId}/databases/(default)/documents`;
+/** Ghi vài trường của một tài liệu. times: các trường lấy giờ của máy chủ, vì giờ trên máy người dùng có thể sai. */
+export function commit(doc: string, data: Record<string, string | number | Date>, times: string[], exists: boolean) {
+  const fields = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v instanceof Date ? { timestampValue: v.toISOString() } : typeof v === 'number' ? { integerValue: String(v) } : { stringValue: v }]));
+  return call(`https://firestore.googleapis.com/v1/${root}:commit`, { method: 'POST', body: JSON.stringify({ writes: [{
+    update: { name: `${root}/${doc}`, fields }, updateMask: { fieldPaths: Object.keys(fields) },
+    updateTransforms: times.map((fieldPath) => ({ fieldPath, setToServerValue: 'REQUEST_TIME' })), currentDocument: { exists },
+  }] }) });
+}
+/** Một dòng cho danh sách Người học ở trang quản trị, people/{uid}. Ghi khi sang ngày mới hoặc xong thêm bài. Nguồn chỉ ghi lần đầu.
+ *  Lỗi thì thôi, lần lưu sau ghi lại: tiến độ học không phụ thuộc vào đây. */
+async function enroll(u: any) {
+  const lessons = Object.keys(state.done).length, old = get(PERSON), mark = `${u.uid} ${vnDay(Date.now())} ${lessons}`;
+  if (old === mark) return;
+  const made = Date.parse(u.metadata?.creationTime), data = { email: u.email ?? '', name: (user()?.name ?? '').slice(0, 100), joined: new Date(made || Date.now() - 6e4), lessons };
+  const add = () => commit(`people/${u.uid}`, { ...data, from: get('noi.from') ?? '' }, ['last'], false), renew = () => commit(`people/${u.uid}`, data, ['last'], true);
+  for (const f of old?.startsWith(`${u.uid} `) ? [renew, add] : [add, renew]) if ((await f()).ok) { put(PERSON, mark); return; }
+}
+
 /** Đọc bản trên mạng, gộp với máy này, ghi lại nếu khác. Máy khác vừa ghi xen vào thì làm lại. */
 async function exchange(uid: string) {
   for (let i = 0; i < 4; i++) {
@@ -77,7 +97,7 @@ export function sync(): Promise<boolean> {
       // Phiên đăng nhập đã hết: giữ tiến độ trên máy, chờ đăng nhập lại.
       if (auth.currentUser?.uid !== u.uid) { put(USER, null); status = 'idle'; return false; }
       if (user()?.uid === u.uid) keep(auth.currentUser); // người đăng nhập từ trước khi có ảnh đại diện
-      await exchange(u.uid); status = 'ok'; return true;
+      await exchange(u.uid); status = 'ok'; enroll(auth.currentUser).catch(() => {}); return true;
     } catch { status = 'fail'; return false; }
     finally { running = null; notify(); }
   })());

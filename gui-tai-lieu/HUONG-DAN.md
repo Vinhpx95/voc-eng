@@ -4,8 +4,10 @@ Làm một lần, khoảng 30 phút. Xong thì mỗi đơn chạy như sau:
 
 1. Khách chọn gói trên web, đăng nhập Google, quét mã chuyển khoản, bấm "Tôi đã chuyển khoản".
 2. Trong khoảng 5 phút bạn nhận email báo đơn, có số tiền, nội dung chuyển khoản và email người mua.
-3. Bạn mở app ngân hàng xem tiền đã vào chưa, rồi bấm **Xem đơn và gửi link** trong email.
-4. Bấm **Đã thấy tiền, gửi link tải**. Khách nhận link dùng được 24 giờ.
+3. Bạn mở app ngân hàng xem tiền đã vào chưa, rồi bấm **Xem đơn và gửi link** trong email. Trang quản trị mở ra đúng đơn đó.
+4. Bấm **Đã thấy tiền, gửi link**. Trong khoảng 5 phút khách nhận link, dùng được 24 giờ.
+
+Trang quản trị ở <https://vinhpx95.github.io/voc-eng/quan-tri/>, nên lưu vào dấu trang. Ở đó còn có lượt truy cập và danh sách người học.
 
 **Đừng gửi khóa hay mật khẩu cho ai, kể cả Claude.** Kho mã này công khai, nên cũng đừng ghi khóa vào file nào ở đây.
 
@@ -15,12 +17,12 @@ Người mua sẽ thấy địa chỉ Gmail này, nên dùng một Gmail riêng 
 
 Vào [Firebase](https://console.firebase.google.com/project/voc-lang-eng/settings/iam), mục **Users and permissions**. Nếu Gmail đó chưa có trong danh sách thì bấm **Add member**, chọn vai trò **Editor**. Mọi bước sau đều làm bằng Gmail này.
 
-## 2. Cho phép web lưu đơn
+## 2. Quy tắc Firestore
 
 1. Mở [quy tắc Firestore](https://console.firebase.google.com/project/voc-lang-eng/firestore/rules).
-2. Xóa hết nội dung cũ, dán toàn bộ file [firestore.rules](../firestore.rules), bấm **Publish**.
+2. Xóa hết nội dung cũ, dán toàn bộ file `soat/quy-tac-firestore.txt` trên máy bạn, bấm **Publish**.
 
-Phần lưu tiến độ học vẫn giữ nguyên quy tắc cũ.
+File đó là [firestore.rules](../firestore.rules) đã điền sẵn email quản trị. Kho mã công khai nên bản có email chỉ nằm trên máy bạn. Muốn đổi người quản trị thì sửa dòng `admin()` ngay trong Firebase, rồi **Publish**.
 
 ## 3. Tạo kho chứa file
 
@@ -64,7 +66,7 @@ Muốn nhận báo đơn ở email khác thì thêm `OWNER_EMAIL`. Muốn ngư�
 
 1. Bấm **Deploy**, **New deployment**, chọn loại **Web app**. **Execute as** chọn **Me**, **Who has access** chọn **Only myself**. Bấm **Deploy**.
 2. Google hỏi quyền thì chọn đúng Gmail ở bước 1. Màn hình báo "Google hasn't verified this app" là bình thường, vì đây là script của chính bạn. Bấm **Advanced**, rồi **Go to…**, rồi **Allow**.
-3. Chép **Web app URL**, lưu vào dấu trang. Đây là trang xem mọi đơn.
+3. Chép **Web app URL**, lưu vào dấu trang. Đây là trang dự phòng để xem đơn và gửi link ngay lập tức, hằng ngày bạn dùng trang quản trị trên web.
 4. Trong Editor, chọn hàm **setup** ở thanh trên, bấm **Run**. Xem phần **Execution log**: dòng nào cũng `OK` là xong. File zip nào chưa tải lên thì dòng đó báo `LỖI`, đúng như vậy.
 
 Muốn kiểm tra lại lúc nào cũng được: mở trang xem đơn, bấm **Kiểm tra cài đặt** ở cuối trang.
@@ -89,5 +91,5 @@ Khi file của một gói đã nằm trong kho, nhắn Claude mở bán gói đ�
 ## Về sau
 
 - **Đổi giá:** đổi ở cả `src/lib/shop.ts` và `Code.gs`.
-- **Sửa Code.gs:** dán bản mới, lưu, rồi vào **Deploy**, **Manage deployments**, bấm bút chì, chọn **New version**, bấm **Deploy**.
-- **Khách báo link hết hạn:** mở trang xem đơn, chọn đơn, bấm **Gửi lại link mới**.
+- **Sửa Code.gs:** dán bản mới rồi lưu là phần chạy 5 phút một lần dùng bản mới ngay. Muốn trang dự phòng cũng đổi theo thì vào **Deploy**, **Manage deployments**, bấm bút chì, chọn **New version**, bấm **Deploy**.
+- **Khách báo link hết hạn:** mở trang quản trị, tìm email của khách ở mục Đơn hàng, bấm **Gửi lại link mới**.

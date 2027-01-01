@@ -55,7 +55,8 @@ let bill: Bill;
 /** Gói đang chọn và đơn của nó. */
 let pack: Pack | null = null, order: Order | null = null, wrong = '';
 /** Không còn gì để báo: đơn đã báo rồi, hoặc trang đang hiện tài khoản mẫu. */
-const shut = () => order?.status === 'reported' || (sample && !demo);
+const told = () => order?.status === 'reported' || order?.status === 'approved';
+const shut = () => told() || (sample && !demo);
 const mail = () => html`<strong>${order?.email || 'email Google của bạn'}</strong>`;
 const spam = html`<p class="note">Không thấy thư? Xem mục Thư rác và Quảng cáo. Link tải dùng được 24 giờ, bạn nhớ lưu về máy.</p>`;
 const views = {
@@ -78,6 +79,7 @@ const views = {
   sent: () => html`${head('Đã gửi tài liệu')}<div class="mark">${icons.check}</div><p>Link tải ${pack?.name ? `gói ${pack.name}` : ''} đã được gửi tới ${mail()}.</p>${spam}
     <p class="mute">Link hết hạn mà bạn chưa kịp tải? Trả lời email đó, bên mình gửi lại link mới.</p><button type="button" class="btn go" data-do="close">Đã hiểu</button>`,
 };
+const stage = () => (order?.status === 'sent' ? 'sent' : told() ? 'done' : 'pay');
 function show(v: keyof typeof views) { body.innerHTML = String(views[v]()); box.scrollTop = 0; if (!box.open) box.showModal(); body.querySelector<HTMLElement>('header button')?.focus({ preventScroll: true }); wrong = ''; }
 
 /* ---------- Đơn hàng: chỉ tải phần đăng nhập khi có người chọn mua ---------- */
@@ -96,7 +98,7 @@ async function openOrder() {
     catch (e) { if (!(e instanceof O.SignedOut)) throw e; if (here()) show('login'); return; }
     if (!here()) return;
     order = o; bill = { ...bill, price: o.price, message: o.transfer };
-    show(o.status === 'sent' ? 'sent' : o.status === 'reported' ? 'done' : 'pay');
+    show(stage());
   } catch { if (here()) { wrong = 'Chưa mở được đơn. Bạn kiểm tra mạng rồi thử lại nhé.'; show('error'); } }
 }
 async function login(b: HTMLButtonElement) {
@@ -109,7 +111,7 @@ async function login(b: HTMLButtonElement) {
 async function paid(b: HTMLButtonElement) {
   if (!order) { show('done'); return; }
   b.disabled = true;
-  try { const [, O] = await tools(); order = await O.report(order); if (box.open) show('done'); }
+  try { const [, O] = await tools(); order = await O.report(order); if (box.open) show(stage()); }
   catch { if (box.open) { wrong = 'Chưa báo được. Bạn kiểm tra mạng rồi bấm lại nhé.'; show('pay'); } }
 }
 

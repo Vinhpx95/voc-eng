@@ -1,0 +1,24 @@
+---
+import Page from './_Page.astro';
+import '../styles/admin.css';
+import { meButton } from '../app/html';
+import { demo } from '../lib/shop';
+import { base, site } from '../site';
+---
+<Page title={`Quản trị | ${site.name}`} description="Trang riêng của chủ trang." secret>
+
+  <main class="adm">
+    <header class="adm-top"><div class="inner">
+      <div class="row"><a class="adm-logo" href={base}><img src={`${base}favicon.svg`} width="34" height="34" alt="" />{site.name}</a><Fragment set:html={meButton().s} /></div>
+      <h1>Quản trị</h1><div class="stamp"><p id="luc">&nbsp;</p><button type="button" id="moi" hidden>Làm mới</button></div>
+    </div></header>
+    <nav class="adm-tabs" aria-label="Các phần" hidden></nav>
+    <div class="inner page">
+      {demo && <p class="demo">Bản mẫu, mọi số liệu và tên đều là giả</p>}
+      <div class="adm-find" hidden><input id="tim" type="search" autocomplete="off" enterkeyhint="search" /></div>
+      <div id="so-lieu"></div>
+    </div>
+    <p class="adm-say" role="status" hidden></p>
+  </main>
+</Page>
+<script>import '../app/admin';</script>

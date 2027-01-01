@@ -14,6 +14,7 @@ import { allVi, chips, line, sentence, type Dict } from './line';
 import khen from '../../linh-vat/svg/khen.svg?raw';
 import tra from '../../linh-vat/svg/tra.svg?raw';
 import vay from '../../linh-vat/svg/vay.svg?raw';
+import { learned } from './visit';
 import { now, onOtherTab, replace, reset, save, skipDay, state } from './store';
 
 const pose = (svg: string) => new Safe(svg.replace('<svg ', '<svg class="mascot" aria-hidden="true" '));
@@ -508,7 +509,7 @@ const act: Record<string, (v: string) => void> = {
   answer(v) {
     const s = session!, again = !!state.done[s.lesson!.id]; stopAll(); note = ''; remember();
     s.answer(v === '1', now()); opens = s.step === 'done' && !again; advanced(); draw(); partner();
-    if (s.step === 'done') cloud.syncIfChanged();
+    if (s.step === 'done') { learned(); cloud.syncIfChanged(); }
   },
   undo() { stopAll(); note = ''; undo?.(); undo = null; draw(); },
 };

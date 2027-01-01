@@ -6,7 +6,7 @@ import '@fontsource-variable/lexend/wght.css';
 import '../styles/global.css';
 import '../styles/me.css';
 import { base, site } from '../site';
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, secret = false } = Astro.props;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -16,7 +16,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!site.launched && <meta name="robots" content="noindex" />}
+    {(secret || !site.launched) && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -26,7 +26,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
     {/* Đặt kiểu sáng tối trước khi trang hiện ra để không chớp màu. Nút bấm nằm ở app/theme.ts. */}
     <script is:inline>{ let t; try { t = localStorage.getItem('noi.theme') } catch {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') }</script>
-    <script>import '../app/theme'; import '../app/me';</script>
+    <script>import '../app/theme'; import '../app/me'; import '../app/visit';</script>
   </head>
   <body><slot /></body>
 </html>
