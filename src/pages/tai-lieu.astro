@@ -4,7 +4,7 @@ import Page from './_Page.astro';
 import '../styles/shop.css';
 import khen from '../../linh-vat/svg/khen.svg?raw';
 import { icons, meButton } from '../app/html';
-import { count, demo, sellable, full, saved, shop, vnd } from '../lib/shop';
+import { count, drills, demo, sellable, full, saved, shop, vnd } from '../lib/shop';
 import { base, site } from '../site';
 const at = (f: string) => `${base}xem-thu/${f}`, guy = (s: string) => s.replace('<svg ', '<svg aria-hidden="true" ');
 const svg = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -49,13 +49,13 @@ const faq = [
     <section class="wide sec" id="goi"><h2>Chọn gói hợp với bạn</h2>
       <ul class="packs">{shop.map((p) => { const big = p === full, open = sellable(p); return (
         <li class:list={['pack', big && 'full']} id={p.id}>
-          <div class="top-line"><span class={`ico ${p.tint}`} set:html={svg(p.icon)} /><div><h3>{p.name}</h3><p class="n">{count(p)} bài</p></div><p class="price">{vnd(p.price)}</p></div>
+          <div class="top-line"><span class={`ico ${p.tint}`} set:html={svg(p.icon)} /><div><h3>{p.name}</h3><p class="n">{count(p)} bài và {`${drills(p)} buổi luyện`.replaceAll(' ', '\u00a0')}</p></div><p class="price">{vnd(p.price)}</p></div>
           <p class="sub">{p.sub}</p>
           {big ? <p class="save">Tiết kiệm {vnd(saved)}</p> : p.topics.length > 1 && <ul class="topics">{p.topics.map((t) => <li>{t.name}</li>)}</ul>}
           {big && <div class="guy" set:html={guy(khen)} />}
           <button type="button" class:list={['btn', big ? 'me' : 'go']} data-buy={p.id} disabled={!open}>{open ? `Chọn gói ${p.name}` : 'Sắp mở bán'}</button>
           {!big && <details><summary>Xem tên {count(p)} bài<Fragment set:html={icons.down.s} /></summary>
-            {p.topics.map((t) => <div class="names">{p.topics.length > 1 && <h4>{t.name}</h4>}<ol>{t.lessons.map((l) => <li>{l}</li>)}</ol>{t.extra && <p>{t.extra}</p>}</div>)}</details>}
+            {p.topics.map((t) => <div class="names">{p.topics.length > 1 && <h4>{t.name}</h4>}<ol>{t.lessons.map((l) => <li>{l}</li>)}</ol><p>Thêm {t.extra.join(' ')}</p></div>)}</details>}
         </li>); })}</ul>
     </section>
 
