@@ -1,4 +1,4 @@
-import{t as e}from"./tra.Bk3tYl9r.js";import{c,i,o,r,t}from"./pay.Bxbshunk.js";import{c as s,n,r as a,t as l}from"./html.BmuRV17r.js";var u=e=>({title:`Mời cà phê`,price:e,message:i.message}),d=new l(e.replace(`<svg `,`<svg aria-hidden="true" `)),f=()=>n`${t(`Mời tách cà phê`,!0)}<div class="guy">${d}</div>
+import{t as e}from"./tra.Bk3tYl9r.js";import{c,i,o,r,t}from"./pay.CXyEIwgm.js";import{c as s,n,r as a,t as l}from"./html.BmuRV17r.js";var u=e=>({title:`Mời cà phê`,price:e,message:i.message}),d=new l(e.replace(`<svg `,`<svg aria-hidden="true" `)),f=()=>n`${t(`Mời tách cà phê`,!0)}<div class="guy">${d}</div>
   <p>${s.name} miễn phí, không quảng cáo. Nếu trang giúp bạn nói thêm được vài câu, mời tác giả một tách nhé.</p>
   <form><fieldset><legend class="sr">Chọn mức mời</legend>${i.tiers.map((e,i)=>n`<label><input type="radio" name="muc" value="${e.price}" ${new l(i===1?`checked`:``)}><span><strong>${c(e.price)}</strong>${e.name}</span></label>`)}
     <label><input type="radio" name="muc" value=""><span><strong>Số khác</strong>Tùy bạn</span></label></fieldset>
